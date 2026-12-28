@@ -1,0 +1,366 @@
+{
+  "source": "/home/b-bah/Projects/aqi-forecast/data/processed/hourly_observations.parquet",
+  "output": "/home/b-bah/Projects/aqi-forecast/data/processed/daily_station_aqi.parquet",
+  "daily_rows": 151515,
+  "hourly_rows_read": 3636360,
+  "unique_station_ids": [
+    "103",
+    "104",
+    "105",
+    "106",
+    "107",
+    "108",
+    "113",
+    "114",
+    "115",
+    "117",
+    "118",
+    "119",
+    "122",
+    "124",
+    "125",
+    "301",
+    "1420",
+    "1421",
+    "1422",
+    "1423",
+    "1424",
+    "1425",
+    "1426",
+    "1427",
+    "1428",
+    "1429",
+    "1430",
+    "1431",
+    "1432",
+    "1434",
+    "1435",
+    "1560",
+    "1561",
+    "1562",
+    "1563",
+    "5024",
+    "5395"
+  ],
+  "unique_stations": 37,
+  "date_range": {
+    "start": "2010-01-01",
+    "end": "2026-09-30"
+  },
+  "valid_aqi_days": 115544,
+  "insufficient_data_days": 35971,
+  "invalid_timestamp_rows": 0,
+  "duplicate_station_timestamp_rows": 0,
+  "missing_measurement_counts": {
+    "PM2.5": 875542,
+    "PM10": 1098839,
+    "NO2": 748446,
+    "SO2": 1199530,
+    "CO": 994043,
+    "O3": 853854,
+    "NH3": 1401797
+  },
+  "invalid_numeric_conversion_counts": {
+    "PM2.5": 0,
+    "PM10": 0,
+    "NO2": 0,
+    "SO2": 0,
+    "CO": 0,
+    "O3": 0,
+    "NH3": 0
+  },
+  "negative_concentration_counts": {
+    "PM2.5": 0,
+    "PM10": 0,
+    "NO2": 0,
+    "SO2": 0,
+    "CO": 0,
+    "O3": 0,
+    "NH3": 0
+  },
+  "non_finite_concentration_counts": {
+    "PM2.5": 0,
+    "PM10": 0,
+    "NO2": 0,
+    "SO2": 0,
+    "CO": 0,
+    "O3": 0,
+    "NH3": 0
+  },
+  "daily_rows_by_year": {
+    "2010": 2190,
+    "2011": 2925,
+    "2012": 3416,
+    "2013": 3650,
+    "2014": 3591,
+    "2015": 3650,
+    "2016": 3660,
+    "2017": 13140,
+    "2018": 13140,
+    "2019": 13140,
+    "2020": 13176,
+    "2021": 13140,
+    "2022": 13140,
+    "2023": 13140,
+    "2024": 13176,
+    "2025": 13140,
+    "2026": 10101
+  },
+  "daily_rows_by_station_id": {
+    "103": 3560,
+    "104": 3560,
+    "105": 3560,
+    "106": 3560,
+    "107": 3560,
+    "108": 3560,
+    "113": 6117,
+    "114": 6117,
+    "115": 6117,
+    "117": 6058,
+    "118": 6117,
+    "119": 6117,
+    "122": 5632,
+    "124": 5632,
+    "125": 5632,
+    "301": 5143,
+    "1420": 3560,
+    "1421": 3560,
+    "1422": 273,
+    "1423": 3560,
+    "1424": 3560,
+    "1425": 3560,
+    "1426": 3560,
+    "1427": 3560,
+    "1428": 3560,
+    "1429": 3560,
+    "1430": 3560,
+    "1431": 3560,
+    "1432": 3560,
+    "1434": 3560,
+    "1435": 3560,
+    "1560": 3560,
+    "1561": 3560,
+    "1562": 3560,
+    "1563": 3560,
+    "5024": 3560,
+    "5395": 3560
+  },
+  "methodology": {
+    "standard": "CPCB National Air Quality Index",
+    "breakpoint_reference": {
+      "title": "CPCB Final Report on AQI",
+      "table": "Table 3.11, Breakpoints for AQI Scale 0-500",
+      "page": 35,
+      "url": "https://oldwebsite.cpcb.gov.in/displaypdf.php?id=bmF0aW9uYWwtYWlyLXF1YWxpdHktaW5kZXgvRklOQUwtUkVQT1JUX0FRSV8ucGRm"
+    },
+    "calculation_reference": {
+      "title": "CPCB How is AQI calculated?",
+      "url": "https://airquality.cpcb.gov.in/ccr_docs/How_AQI_Calculated.pdf",
+      "guidance": [
+        "24-hour average for PM2.5, PM10, NO2, SO2, and NH3.",
+        "8-hour average for CO and O3.",
+        "At least 16 hours of data are necessary for a pollutant sub-index.",
+        "The guidance does not state a separate eight-sample completeness threshold for CO/O3.",
+        "AQI needs at least three pollutant sub-indices, including PM2.5 or PM10.",
+        "AQI is the worst (maximum) valid pollutant sub-index."
+      ]
+    },
+    "pollutants": {
+      "PM2.5": {
+        "source_column": "PM2.5 (µg/m³)",
+        "averaging_hours": 24,
+        "concentration_breakpoints": [
+          0.0,
+          30.0,
+          60.0,
+          90.0,
+          120.0,
+          250.0
+        ],
+        "index_breakpoints": [
+          0.0,
+          50.0,
+          100.0,
+          200.0,
+          300.0,
+          400.0
+        ]
+      },
+      "PM10": {
+        "source_column": "PM10 (µg/m³)",
+        "averaging_hours": 24,
+        "concentration_breakpoints": [
+          0.0,
+          50.0,
+          100.0,
+          250.0,
+          350.0,
+          430.0
+        ],
+        "index_breakpoints": [
+          0.0,
+          50.0,
+          100.0,
+          200.0,
+          300.0,
+          400.0
+        ]
+      },
+      "NO2": {
+        "source_column": "NO2 (µg/m³)",
+        "averaging_hours": 24,
+        "concentration_breakpoints": [
+          0.0,
+          40.0,
+          80.0,
+          180.0,
+          280.0,
+          400.0
+        ],
+        "index_breakpoints": [
+          0.0,
+          50.0,
+          100.0,
+          200.0,
+          300.0,
+          400.0
+        ]
+      },
+      "SO2": {
+        "source_column": "SO2 (µg/m³)",
+        "averaging_hours": 24,
+        "concentration_breakpoints": [
+          0.0,
+          40.0,
+          80.0,
+          380.0,
+          800.0,
+          1600.0
+        ],
+        "index_breakpoints": [
+          0.0,
+          50.0,
+          100.0,
+          200.0,
+          300.0,
+          400.0
+        ]
+      },
+      "CO": {
+        "source_column": "CO (mg/m³)",
+        "averaging_hours": 8,
+        "concentration_breakpoints": [
+          0.0,
+          1.0,
+          2.0,
+          10.0,
+          17.0,
+          34.0
+        ],
+        "index_breakpoints": [
+          0.0,
+          50.0,
+          100.0,
+          200.0,
+          300.0,
+          400.0
+        ]
+      },
+      "O3": {
+        "source_column": "Ozone (µg/m³)",
+        "averaging_hours": 8,
+        "concentration_breakpoints": [
+          0.0,
+          50.0,
+          100.0,
+          168.0,
+          208.0,
+          748.0
+        ],
+        "index_breakpoints": [
+          0.0,
+          50.0,
+          100.0,
+          200.0,
+          300.0,
+          400.0
+        ]
+      },
+      "NH3": {
+        "source_column": "NH3 (µg/m³)",
+        "averaging_hours": 24,
+        "concentration_breakpoints": [
+          0.0,
+          200.0,
+          400.0,
+          800.0,
+          1200.0,
+          1800.0
+        ],
+        "index_breakpoints": [
+          0.0,
+          50.0,
+          100.0,
+          200.0,
+          300.0,
+          400.0
+        ]
+      }
+    },
+    "index_categories": {
+      "Good": [
+        0,
+        50
+      ],
+      "Satisfactory": [
+        51,
+        100
+      ],
+      "Moderate": [
+        101,
+        200
+      ],
+      "Poor": [
+        201,
+        300
+      ],
+      "Very Poor": [
+        301,
+        400
+      ],
+      "Severe": [
+        401,
+        500
+      ]
+    },
+    "sub_index_formula": "ILO + ((IHI - ILO) / (BHI - BLO)) * (concentration - BLO)",
+    "completeness_decisions": {
+      "rolling_windows": "Trailing, right-closed time windows ending at each timestamp; no future values.",
+      "24_hour_pollutants": "At least 16 valid non-negative hourly values in the trailing 24-hour window.",
+      "8_hour_pollutants": "Use the mean of available valid observations in the trailing 8-hour window; calculate a sub-index only when at least 16 valid observations occur in the trailing 24-hour window. CPCB guidance states the 16-hour sub-index minimum but no separate 8-of-8 requirement."
+    },
+    "open_ended_severe_band": "CPCB Table 3.11 defines a lower severe threshold followed by '+', without a finite upper concentration breakpoint. Concentrations above that final breakpoint are assigned the published scale maximum, AQI 500.",
+    "daily_rollup": {
+      "cutoff_time": "23:00",
+      "timezone": "Asia/Kolkata",
+      "selection": "Latest available hourly AQI at or before the cutoff per station and local date.",
+      "missing_cutoff": "Omit a station-date with no observation at or before 23:00 IST.",
+      "source_timestamp_handling": "Interpret timezone-naive source timestamps as Asia/Kolkata; convert timezone-aware timestamps to Asia/Kolkata."
+    },
+    "dominant_pollutant_ties": "For tied maximum sub-indices, select the first in the documented pollutant order.",
+    "pollutant_order": [
+      "PM2.5",
+      "PM10",
+      "NO2",
+      "SO2",
+      "CO",
+      "O3",
+      "NH3"
+    ],
+    "negative_or_nonfinite_concentrations": "Excluded from rolling averages and reported as invalid concentration values.",
+    "missing_values": "Not imputed.",
+    "duplicates": "Duplicate station/timestamp rows cause an explicit error; none are discarded.",
+    "outlier_handling": "No automatic outlier removal.",
+    "rounding": "Sub-indices and overall AQI are retained as interpolated numeric values without rounding."
+  }
+}

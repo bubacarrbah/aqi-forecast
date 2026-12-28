@@ -1,0 +1,389 @@
+{
+  "archive": "/home/b-bah/Projects/aqi-forecast/data/raw/delhi_cpcb_hourly_2010_2026.zip",
+  "output": "/home/b-bah/Projects/aqi-forecast/data/processed/hourly_observations.parquet",
+  "station_year_files_discovered": 431,
+  "station_year_files_processed": 426,
+  "station_year_files_skipped_no_observations": 5,
+  "files_skipped_by_reason": {
+    "header_only": 5
+  },
+  "rows_ingested": 3636360,
+  "unique_stations": 37,
+  "unique_station_ids": [
+    "103",
+    "104",
+    "105",
+    "106",
+    "107",
+    "108",
+    "113",
+    "114",
+    "115",
+    "117",
+    "118",
+    "119",
+    "122",
+    "124",
+    "125",
+    "301",
+    "1420",
+    "1421",
+    "1422",
+    "1423",
+    "1424",
+    "1425",
+    "1426",
+    "1427",
+    "1428",
+    "1429",
+    "1430",
+    "1431",
+    "1432",
+    "1434",
+    "1435",
+    "1560",
+    "1561",
+    "1562",
+    "1563",
+    "5024",
+    "5395"
+  ],
+  "date_range": {
+    "start": "2010-01-01T00:00:00",
+    "end": "2026-09-30T23:00:00"
+  },
+  "duplicate_station_timestamp_count": 0,
+  "invalid_timestamp_count": 0,
+  "missing_value_counts": {
+    "PM2.5 (µg/m³)": 875542,
+    "PM10 (µg/m³)": 1098839,
+    "NO (µg/m³)": 795800,
+    "NO2 (µg/m³)": 748446,
+    "NOx (ppb)": 772623,
+    "NH3 (µg/m³)": 1401797,
+    "SO2 (µg/m³)": 1199530,
+    "CO (mg/m³)": 994043,
+    "Ozone (µg/m³)": 853854,
+    "Benzene (µg/m³)": 1484594,
+    "Toluene (µg/m³)": 1583510,
+    "Xylene (µg/m³)": 3370144,
+    "O Xylene (µg/m³)": 3452260,
+    "Eth-Benzene (µg/m³)": 3174913,
+    "MP-Xylene (µg/m³)": 3128944,
+    "AT (°C)": 1785388,
+    "RH (%)": 1238064,
+    "WS (m/s)": 1322319,
+    "WD (deg)": 1265391,
+    "RF (mm)": 2164920,
+    "TOT-RF (mm)": 525773,
+    "SR (W/mt2)": 1304776,
+    "BP (mmHg)": 1635481,
+    "VWS (m/s)": 3166711
+  },
+  "invalid_numeric_conversion_counts": {
+    "PM2.5 (µg/m³)": 0,
+    "PM10 (µg/m³)": 0,
+    "NO (µg/m³)": 0,
+    "NO2 (µg/m³)": 0,
+    "NOx (ppb)": 0,
+    "NH3 (µg/m³)": 0,
+    "SO2 (µg/m³)": 0,
+    "CO (mg/m³)": 0,
+    "Ozone (µg/m³)": 0,
+    "Benzene (µg/m³)": 0,
+    "Toluene (µg/m³)": 0,
+    "Xylene (µg/m³)": 0,
+    "O Xylene (µg/m³)": 0,
+    "Eth-Benzene (µg/m³)": 0,
+    "MP-Xylene (µg/m³)": 0,
+    "AT (°C)": 0,
+    "RH (%)": 0,
+    "WS (m/s)": 0,
+    "WD (deg)": 0,
+    "RF (mm)": 0,
+    "TOT-RF (mm)": 0,
+    "SR (W/mt2)": 0,
+    "BP (mmHg)": 0,
+    "VWS (m/s)": 0
+  },
+  "per_year_observation_counts": {
+    "2010": 52560,
+    "2011": 70200,
+    "2012": 81984,
+    "2013": 87600,
+    "2014": 86184,
+    "2015": 87600,
+    "2016": 87840,
+    "2017": 315360,
+    "2018": 315360,
+    "2019": 315360,
+    "2020": 316224,
+    "2021": 315360,
+    "2022": 315360,
+    "2023": 315360,
+    "2024": 316224,
+    "2025": 315360,
+    "2026": 242424
+  },
+  "per_station_observation_counts": [
+    {
+      "station_id": "103",
+      "station_name": "CRRI_Mathura_Road",
+      "agency": "IITM",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "104",
+      "station_name": "Burari_Crossing",
+      "agency": "IITM",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "105",
+      "station_name": "North_Campus_DU",
+      "agency": "IITM",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "106",
+      "station_name": "IGI_Airport_(T3)",
+      "agency": "IITM",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "107",
+      "station_name": "Pusa",
+      "agency": "IITM",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "108",
+      "station_name": "Aya_Nagar",
+      "agency": "IITM",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "113",
+      "station_name": "Shadipur",
+      "agency": "CPCB",
+      "observation_count": 146808
+    },
+    {
+      "station_id": "114",
+      "station_name": "IHBAS_Dilshad_Garden",
+      "agency": "CPCB",
+      "observation_count": 146808
+    },
+    {
+      "station_id": "115",
+      "station_name": "NSIT_Dwarka",
+      "agency": "CPCB",
+      "observation_count": 146808
+    },
+    {
+      "station_id": "117",
+      "station_name": "ITO",
+      "agency": "CPCB",
+      "observation_count": 145392
+    },
+    {
+      "station_id": "118",
+      "station_name": "DTU",
+      "agency": "CPCB",
+      "observation_count": 146808
+    },
+    {
+      "station_id": "119",
+      "station_name": "Sirifort",
+      "agency": "CPCB",
+      "observation_count": 146808
+    },
+    {
+      "station_id": "122",
+      "station_name": "Mandir_Marg",
+      "agency": "DPCC",
+      "observation_count": 135168
+    },
+    {
+      "station_id": "124",
+      "station_name": "R_K_Puram",
+      "agency": "DPCC",
+      "observation_count": 135168
+    },
+    {
+      "station_id": "125",
+      "station_name": "Punjabi_Bagh",
+      "agency": "DPCC",
+      "observation_count": 135168
+    },
+    {
+      "station_id": "1420",
+      "station_name": "Ashok_Vihar",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1421",
+      "station_name": "Dr._Karni_Singh_Shooting_Range",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1422",
+      "station_name": "Dwarka_Sector_8",
+      "agency": "DPCC",
+      "observation_count": 6552
+    },
+    {
+      "station_id": "1423",
+      "station_name": "Jahangirpuri",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1424",
+      "station_name": "Jawaharlal_Nehru_Stadium",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1425",
+      "station_name": "Major_Dhyan_Chand_National_Stadium",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1426",
+      "station_name": "Narela",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1427",
+      "station_name": "Najafgarh",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1428",
+      "station_name": "Okhla_Phase-2",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1429",
+      "station_name": "Nehru_Nagar",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1430",
+      "station_name": "Rohini",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1431",
+      "station_name": "Patparganj",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1432",
+      "station_name": "Sonia_Vihar",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1434",
+      "station_name": "Wazirpur",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1435",
+      "station_name": "Vivek_Vihar",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1560",
+      "station_name": "Bawana",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1561",
+      "station_name": "Mundka",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1562",
+      "station_name": "Sri_Aurobindo_Marg",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "1563",
+      "station_name": "Pusa",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "301",
+      "station_name": "Anand_Vihar",
+      "agency": "DPCC",
+      "observation_count": 123432
+    },
+    {
+      "station_id": "5024",
+      "station_name": "Alipur",
+      "agency": "DPCC",
+      "observation_count": 85440
+    },
+    {
+      "station_id": "5395",
+      "station_name": "Lodhi_Road",
+      "agency": "IITM",
+      "observation_count": 85440
+    }
+  ],
+  "measurement_columns": [
+    "PM2.5 (µg/m³)",
+    "PM10 (µg/m³)",
+    "NO (µg/m³)",
+    "NO2 (µg/m³)",
+    "NOx (ppb)",
+    "NH3 (µg/m³)",
+    "SO2 (µg/m³)",
+    "CO (mg/m³)",
+    "Ozone (µg/m³)",
+    "Benzene (µg/m³)",
+    "Toluene (µg/m³)",
+    "Xylene (µg/m³)",
+    "O Xylene (µg/m³)",
+    "Eth-Benzene (µg/m³)",
+    "MP-Xylene (µg/m³)",
+    "AT (°C)",
+    "RH (%)",
+    "WS (m/s)",
+    "WD (deg)",
+    "RF (mm)",
+    "TOT-RF (mm)",
+    "SR (W/mt2)",
+    "BP (mmHg)",
+    "VWS (m/s)"
+  ],
+  "missing_value_tokens": [
+    "",
+    "n/a",
+    "na",
+    "nan",
+    "none",
+    "null"
+  ],
+  "timestamp_source_column_preserved": "Timestamp",
+  "parsed_timestamp_column": "timestamp",
+  "duplicate_rows_retained": true
+}
