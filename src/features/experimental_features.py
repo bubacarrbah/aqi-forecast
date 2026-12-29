@@ -120,12 +120,15 @@ for _pollutant in POLLUTANT_NAMES:
     )
 
 
-def _validate_baseline_dataset(dataset: pd.DataFrame) -> pd.DataFrame:
+def _validate_baseline_dataset(
+    dataset: pd.DataFrame, *, require_target: bool = True
+) -> pd.DataFrame:
     required = {
         *IDENTIFIER_COLUMNS,
-        TARGET_COLUMN,
         *BASELINE_FEATURE_NAMES,
     }
+    if require_target:
+        required.add(TARGET_COLUMN)
     missing = sorted(required - set(dataset.columns))
     if missing:
         raise ValueError(f"Forecasting dataset is missing columns: {missing}")
@@ -139,7 +142,10 @@ def _validate_baseline_dataset(dataset: pd.DataFrame) -> pd.DataFrame:
         raise ValueError("Forecasting dataset contains an invalid date.")
     if frame.duplicated(list(IDENTIFIER_COLUMNS)).any():
         raise ValueError("Forecasting dataset contains duplicate station/date rows.")
-    for column in (*BASELINE_FEATURE_NAMES, TARGET_COLUMN):
+    numeric_columns = list(BASELINE_FEATURE_NAMES)
+    if require_target:
+        numeric_columns.append(TARGET_COLUMN)
+    for column in numeric_columns:
         frame[column] = pd.to_numeric(frame[column], errors="raise")
     return frame
 
@@ -376,8 +382,12 @@ def _build_from_hourly_summaries(
     baseline_dataset: pd.DataFrame,
     hourly_means: pd.DataFrame,
     hourly_variability: pd.DataFrame,
+    *,
+    require_target: bool = True,
 ) -> pd.DataFrame:
-    frame = _validate_baseline_dataset(baseline_dataset)
+    frame = _validate_baseline_dataset(
+        baseline_dataset, require_target=require_target
+    )
     means = _normalize_hourly_summary(
         hourly_means,
         list(HOURLY_FEATURE_COLUMNS.values()),
@@ -469,6 +479,21 @@ def build_experimental_features(
         baseline_dataset,
         hourly_means,
         hourly_variability,
+    )
+
+
+def build_experimental_predictors(
+    baseline_predictors: pd.DataFrame,
+    hourly_observations: pd.DataFrame,
+) -> pd.DataFrame:
+    """Add experimental predictors without requiring or processing a target."""
+    hourly_means = aggregate_hourly_features(hourly_observations)
+    hourly_variability = aggregate_hourly_variability(hourly_observations)
+    return _build_from_hourly_summaries(
+        baseline_predictors,
+        hourly_means,
+        hourly_variability,
+        require_target=False,
     )
 
 

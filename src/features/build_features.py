@@ -191,8 +191,10 @@ def aggregate_hourly_features(hourly_observations: pd.DataFrame) -> pd.DataFrame
     return result
 
 
-def _calendar_features(station_frame: pd.DataFrame) -> pd.DataFrame:
-    """Build calendar-day-aligned AQI lags, rolling means, and next-day target."""
+def _calendar_features(
+    station_frame: pd.DataFrame, *, include_target: bool = True
+) -> pd.DataFrame:
+    """Build calendar-day-aligned AQI predictors and optionally the offline target."""
     dates = pd.DatetimeIndex(station_frame["date"])
     calendar = pd.date_range(dates.min(), dates.max(), freq="D")
     calendar_aqi = station_frame.set_index("date")["aqi"].reindex(calendar)
@@ -206,7 +208,8 @@ def _calendar_features(station_frame: pd.DataFrame) -> pd.DataFrame:
         features[f"aqi_rolling_mean_{window}d"] = shifted_aqi.rolling(
             window=window, min_periods=1
         ).mean()
-    features["aqi_next_day"] = calendar_aqi.shift(-1)
+    if include_target:
+        features["aqi_next_day"] = calendar_aqi.shift(-1)
     return features.reindex(dates).reset_index(drop=True)
 
 
@@ -223,6 +226,16 @@ def build_features(
     """
     hourly_features = aggregate_hourly_features(hourly_observations)
     return _build_from_hourly_features(daily_aqi, hourly_features)
+
+
+def build_predictor_features(
+    daily_aqi: pd.DataFrame, hourly_observations: pd.DataFrame
+) -> pd.DataFrame:
+    """Build target-independent baseline predictors from daily AQI and hourly data."""
+    hourly_features = aggregate_hourly_features(hourly_observations)
+    return _build_from_hourly_features(
+        daily_aqi, hourly_features, include_target=False
+    )
 
 
 def get_feature_names() -> list[str]:
@@ -401,7 +414,10 @@ def build_dataset(
 
 
 def _build_from_hourly_features(
-    daily_aqi: pd.DataFrame, hourly_features: pd.DataFrame
+    daily_aqi: pd.DataFrame,
+    hourly_features: pd.DataFrame,
+    *,
+    include_target: bool = True,
 ) -> pd.DataFrame:
     """Build final rows from pre-aggregated hourly daily features."""
     daily = _validate_daily_aqi(daily_aqi)
@@ -412,7 +428,9 @@ def _build_from_hourly_features(
         station_frame = station_frame.sort_values("date", kind="stable").reset_index(
             drop=True
         )
-        calendar_features = _calendar_features(station_frame)
+        calendar_features = _calendar_features(
+            station_frame, include_target=include_target
+        )
         result = station_frame.copy()
         for column in calendar_features:
             result[column] = calendar_features[column].to_numpy()
@@ -428,17 +446,15 @@ def _build_from_hourly_features(
     features["month"] = features["date"].dt.month.astype("int8")
     features["day_of_week"] = features["date"].dt.day_of_week.astype("int8")
     features["day_of_year"] = features["date"].dt.day_of_year.astype("int16")
-    features["target_status"] = np.where(
-        features["aqi_next_day"].notna(), "valid", "missing_next_day_target"
-    )
-    return features[
-        [
-            *IDENTITY_COLUMNS,
-            *get_feature_names(),
-            "aqi_next_day",
-            "target_status",
-        ]
-    ].sort_values(["station_id", "date"], kind="stable").reset_index(drop=True)
+    output_columns = [*IDENTITY_COLUMNS, *get_feature_names()]
+    if include_target:
+        features["target_status"] = np.where(
+            features["aqi_next_day"].notna(), "valid", "missing_next_day_target"
+        )
+        output_columns.extend(["aqi_next_day", "target_status"])
+    return features[output_columns].sort_values(
+        ["station_id", "date"], kind="stable"
+    ).reset_index(drop=True)
 
 
 def main() -> None:
