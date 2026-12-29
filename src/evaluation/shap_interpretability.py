@@ -41,6 +41,10 @@ from src.features.experimental_features import (
     EXPERIMENTAL_FEATURE_NAMES,
 )
 from src.models.xgboost_model import build_xgboost_pipeline
+from src.models.candidate_03 import (
+    PREDICTION_REPRODUCTION_ATOL,
+    PREDICTION_REPRODUCTION_RTOL,
+)
 
 
 LOGGER = logging.getLogger(__name__)
@@ -85,7 +89,6 @@ FEATURE_GROUPS = {
     "experimental": tuple(EXPERIMENTAL_FEATURE_NAMES),
 }
 SEVERE_UNDERPREDICTION_THRESHOLD = 75.0
-PREDICTION_REPRODUCTION_ATOL = 1e-5
 SHAP_RECONSTRUCTION_ATOL = 1e-3
 CORRELATION_THRESHOLD = 0.80
 DEPENDENCE_PLOT_COUNT = 5
@@ -882,7 +885,7 @@ def run_shap_interpretability(
             np.allclose(
                 recreated,
                 saved,
-                rtol=1e-6,
+                rtol=PREDICTION_REPRODUCTION_RTOL,
                 atol=PREDICTION_REPRODUCTION_ATOL,
             )
         ),

@@ -28,6 +28,7 @@ from src.features.experimental_features import (
 from src.models.baseline import (
     DEFAULT_VALIDATION_PREDICTIONS as DEFAULT_PERSISTENCE_VALIDATION_PREDICTIONS,
 )
+from src.models.candidate_03 import FEATURE_NAMES as CANDIDATE_03_FEATURE_NAMES
 from src.models.experimental_xgboost_evaluation import (
     DEFAULT_PREDICTIONS as DEFAULT_FIXED_XGBOOST_VALIDATION_PREDICTIONS,
 )
@@ -79,7 +80,7 @@ PREDICTION_COLUMNS = (
     PREDICTION_COLUMN,
     CURRENT_AQI_COLUMN,
 )
-PREDICTOR_COLUMNS = tuple([*get_feature_names(), *EXPERIMENTAL_FEATURE_NAMES])
+PREDICTOR_COLUMNS = CANDIDATE_03_FEATURE_NAMES
 
 SEARCH_SEED = 42
 SEARCH_ITERATIONS = 32
