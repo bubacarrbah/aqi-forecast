@@ -3,6 +3,8 @@ pandas
 pyarrow
 pytest
 scikit-learn
+xgboost==3.5.0
+shap==0.54.1
 matplotlib
 seaborn
 jupyterlab
