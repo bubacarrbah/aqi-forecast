@@ -1,0 +1,831 @@
+{
+  "title": "TreeSHAP interpretation of tuned XGBoost AQI forecasts",
+  "methodology": {
+    "model": "Selected tuned XGBoost candidate reconstructed from its frozen configuration because the repository contains no serialized fitted booster.",
+    "candidate_id": "candidate_03",
+    "training_origin_period": "2018-01-01 through 2023-12-31",
+    "training_valid_target_rows": 71669,
+    "validation_period": "2024 origin dates",
+    "validation_target_rows": 12567,
+    "2024_origin_rows_without_valid_targets_excluded": 609,
+    "2025_or_2026_origin_rows_loaded": false,
+    "feature_count": 41,
+    "ordered_feature_names": [
+      "aqi_current_day",
+      "aqi_lag_1d",
+      "aqi_lag_2d",
+      "aqi_lag_3d",
+      "aqi_lag_7d",
+      "aqi_rolling_mean_3d",
+      "aqi_rolling_mean_7d",
+      "pm25_mean_origin_day",
+      "pm10_mean_origin_day",
+      "no2_mean_origin_day",
+      "so2_mean_origin_day",
+      "co_mean_origin_day",
+      "ozone_mean_origin_day",
+      "nh3_mean_origin_day",
+      "temperature_mean_origin_day",
+      "humidity_mean_origin_day",
+      "wind_speed_mean_origin_day",
+      "month",
+      "day_of_week",
+      "day_of_year",
+      "aqi_change_1d",
+      "aqi_change_from_rolling_mean_3d",
+      "aqi_relative_change_1d",
+      "pm25_change_1d",
+      "pm25_change_from_rolling_mean_3d",
+      "pm10_change_1d",
+      "pm10_change_from_rolling_mean_3d",
+      "no2_change_1d",
+      "no2_change_from_rolling_mean_3d",
+      "so2_change_1d",
+      "so2_change_from_rolling_mean_3d",
+      "co_change_1d",
+      "co_change_from_rolling_mean_3d",
+      "ozone_change_1d",
+      "ozone_change_from_rolling_mean_3d",
+      "pm25_std_origin_day",
+      "pm10_std_origin_day",
+      "no2_std_origin_day",
+      "so2_std_origin_day",
+      "co_std_origin_day",
+      "ozone_std_origin_day"
+    ],
+    "target": "aqi_next_day",
+    "target_and_target_derived_predictors_excluded": true,
+    "model_parameters": {
+      "n_estimators": 336,
+      "learning_rate": 0.02,
+      "max_depth": 5,
+      "min_child_weight": 8,
+      "subsample": 0.7,
+      "colsample_bytree": 0.6,
+      "reg_lambda": 10,
+      "objective": "reg:squarederror",
+      "eval_metric": "mae",
+      "tree_method": "hist",
+      "random_state": 42,
+      "n_jobs": -1,
+      "reg_alpha": 0.5,
+      "gamma": 0
+    },
+    "preprocessing": "Existing XGBoost pipeline's numeric ColumnTransformer passthrough; no imputation, scaling, or categorical transformation. Native XGBoost missing-value handling is preserved.",
+    "reconstructed_model_prediction_match": {
+      "saved_prediction_rows": 12567,
+      "max_absolute_difference": 0.0,
+      "mean_absolute_difference": 0.0,
+      "absolute_tolerance": 1e-05,
+      "passed": true
+    },
+    "tree_shap": {
+      "explainer": "shap.TreeExplainer over the fitted XGBoost regressor.",
+      "feature_perturbation": "tree_path_dependent",
+      "model_output": "raw",
+      "random_seed": 42,
+      "sampling": "No sampling; all valid 2024 targets are explained.",
+      "additivity_check": {
+        "rows": 12567,
+        "feature_count": 41,
+        "max_absolute_error": 0.0005344229284673929,
+        "mean_absolute_error": 8.653715829805239e-05,
+        "atol": 0.001,
+        "passed": true
+      },
+      "identity": "expected_value + sum(feature SHAP values) = XGBoost raw prediction."
+    },
+    "versions": {
+      "shap": "0.54.1",
+      "xgboost": "3.5.0",
+      "scikit_learn": "1.10.0"
+    },
+    "severe_case_selection": {
+      "category_rule": "CPCB Severe: AQI >400 and <=500.",
+      "underprediction_threshold": "predicted AQI - actual AQI <= -75.",
+      "details": {
+        "severe_observation_count": 1021,
+        "severe_underprediction_threshold_aqi": 75.0,
+        "relatively_accurate_selection": "Severe target observation with minimum absolute prediction error; ties resolved by station/date row order.",
+        "substantial_underprediction_selection": "Most negative prediction error among Severe cases with prediction error <= -75 AQI.",
+        "cases": {
+          "relatively_accurate_severe": {
+            "station_id": "1423",
+            "origin_date": "2024-11-04T00:00:00+05:30",
+            "target_date": "2024-11-05T00:00:00+05:30",
+            "actual_aqi": 500.0,
+            "predicted_aqi": 500.0404052734375,
+            "prediction_error_predicted_minus_actual": 0.0404052734375,
+            "base_value": 221.87168884277344,
+            "shap_sum": 278.16889203712344,
+            "top_negative_prediction_contributors": [
+              {
+                "feature": "pm25_change_from_rolling_mean_3d",
+                "feature_value": 63.21428571428558,
+                "shap_value": -0.9485512375831604
+              },
+              {
+                "feature": "temperature_mean_origin_day",
+                "feature_value": 27.020416666666666,
+                "shap_value": -0.8798673748970032
+              },
+              {
+                "feature": "so2_change_from_rolling_mean_3d",
+                "feature_value": -16.70611111111112,
+                "shap_value": -0.5696426033973694
+              },
+              {
+                "feature": "no2_std_origin_day",
+                "feature_value": 15.301883278997327,
+                "shap_value": -0.4745735824108124
+              },
+              {
+                "feature": "co_mean_origin_day",
+                "feature_value": 3.67125,
+                "shap_value": -0.2906062602996826
+              },
+              {
+                "feature": "aqi_change_from_rolling_mean_3d",
+                "feature_value": 0.0,
+                "shap_value": -0.12914787232875824
+              },
+              {
+                "feature": "day_of_week",
+                "feature_value": 0.0,
+                "shap_value": -0.08581283688545227
+              },
+              {
+                "feature": "so2_change_1d",
+                "feature_value": -4.593333333333334,
+                "shap_value": -0.06441144645214081
+              },
+              {
+                "feature": "nh3_mean_origin_day",
+                "feature_value": 46.30833333333334,
+                "shap_value": -0.017680037766695023
+              }
+            ],
+            "top_positive_prediction_contributors": [
+              {
+                "feature": "aqi_current_day",
+                "feature_value": 500.0,
+                "shap_value": 74.49189758300781
+              },
+              {
+                "feature": "pm25_mean_origin_day",
+                "feature_value": 307.2916666666667,
+                "shap_value": 66.98127746582031
+              },
+              {
+                "feature": "pm10_mean_origin_day",
+                "feature_value": 573.75,
+                "shap_value": 39.77439498901367
+              },
+              {
+                "feature": "aqi_rolling_mean_7d",
+                "feature_value": 452.2244784201306,
+                "shap_value": 28.062223434448242
+              },
+              {
+                "feature": "day_of_year",
+                "feature_value": 309.0,
+                "shap_value": 21.494464874267578
+              },
+              {
+                "feature": "aqi_rolling_mean_3d",
+                "feature_value": 500.0,
+                "shap_value": 9.077066421508789
+              },
+              {
+                "feature": "co_std_origin_day",
+                "feature_value": 1.880761438076749,
+                "shap_value": 7.8076066970825195
+              },
+              {
+                "feature": "aqi_lag_2d",
+                "feature_value": 500.0,
+                "shap_value": 4.175185680389404
+              },
+              {
+                "feature": "co_change_1d",
+                "feature_value": 1.1175000000000002,
+                "shap_value": 3.891376495361328
+              },
+              {
+                "feature": "wind_speed_mean_origin_day",
+                "feature_value": 0.31708333333333333,
+                "shap_value": 3.1287271976470947
+              }
+            ],
+            "interpretation_limit": "SHAP decomposes this model prediction relative to its expected value; it does not explain the actual pollution outcome or establish causation."
+          },
+          "substantially_underestimated_severe": {
+            "station_id": "118",
+            "origin_date": "2024-06-10T00:00:00+05:30",
+            "target_date": "2024-06-11T00:00:00+05:30",
+            "actual_aqi": 500.0,
+            "predicted_aqi": 180.7698974609375,
+            "prediction_error_predicted_minus_actual": -319.2301025390625,
+            "base_value": 221.87168884277344,
+            "shap_sum": -41.101886726683006,
+            "top_negative_prediction_contributors": [
+              {
+                "feature": "pm25_mean_origin_day",
+                "feature_value": 59.47869565217391,
+                "shap_value": -27.342504501342773
+              },
+              {
+                "feature": "aqi_current_day",
+                "feature_value": 136.22376811594205,
+                "shap_value": -19.245872497558594
+              },
+              {
+                "feature": "co_std_origin_day",
+                "feature_value": 0.19057074839787855,
+                "shap_value": -6.2062296867370605
+              },
+              {
+                "feature": "pm10_mean_origin_day",
+                "feature_value": 154.33565217391305,
+                "shap_value": -5.472430229187012
+              },
+              {
+                "feature": "pm25_std_origin_day",
+                "feature_value": 18.632222163950235,
+                "shap_value": -3.5408942699432373
+              },
+              {
+                "feature": "aqi_change_from_rolling_mean_3d",
+                "feature_value": -53.610259661835784,
+                "shap_value": -1.860492467880249
+              },
+              {
+                "feature": "aqi_lag_1d",
+                "feature_value": 142.26305555555552,
+                "shap_value": -1.8252646923065186
+              },
+              {
+                "feature": "aqi_rolling_mean_3d",
+                "feature_value": 189.83402777777783,
+                "shap_value": -1.3420840501785278
+              },
+              {
+                "feature": "aqi_lag_2d",
+                "feature_value": 193.83694444444444,
+                "shap_value": -0.9082630276679993
+              },
+              {
+                "feature": "temperature_mean_origin_day",
+                "feature_value": null,
+                "shap_value": -0.7227757573127747
+              }
+            ],
+            "top_positive_prediction_contributors": [
+              {
+                "feature": "aqi_rolling_mean_7d",
+                "feature_value": 259.30476343101344,
+                "shap_value": 14.827816009521484
+              },
+              {
+                "feature": "no2_std_origin_day",
+                "feature_value": 24.810043603084548,
+                "shap_value": 3.8785061836242676
+              },
+              {
+                "feature": "day_of_week",
+                "feature_value": 0.0,
+                "shap_value": 3.798044443130493
+              },
+              {
+                "feature": "no2_change_1d",
+                "feature_value": 13.300833333333337,
+                "shap_value": 3.290820837020874
+              },
+              {
+                "feature": "no2_change_from_rolling_mean_3d",
+                "feature_value": 13.270833333333222,
+                "shap_value": 0.952928900718689
+              },
+              {
+                "feature": "ozone_change_1d",
+                "feature_value": 11.737499999999983,
+                "shap_value": 0.9155626893043518
+              },
+              {
+                "feature": "ozone_std_origin_day",
+                "feature_value": 24.628944144520553,
+                "shap_value": 0.8522889018058777
+              },
+              {
+                "feature": "aqi_relative_change_1d",
+                "feature_value": -0.042451551571342824,
+                "shap_value": 0.6877233386039734
+              },
+              {
+                "feature": "co_change_1d",
+                "feature_value": 0.01791666666666658,
+                "shap_value": 0.5117238163948059
+              },
+              {
+                "feature": "pm10_std_origin_day",
+                "feature_value": 45.35667795135142,
+                "shap_value": 0.5021891593933105
+              }
+            ],
+            "interpretation_limit": "SHAP decomposes this model prediction relative to its expected value; it does not explain the actual pollution outcome or establish causation."
+          }
+        }
+      }
+    },
+    "feature_group_definitions": {
+      "historical_aqi": [
+        "aqi_current_day",
+        "aqi_lag_1d",
+        "aqi_lag_2d",
+        "aqi_lag_3d",
+        "aqi_lag_7d",
+        "aqi_rolling_mean_3d",
+        "aqi_rolling_mean_7d"
+      ],
+      "pollutant_origin_day": [
+        "pm25_mean_origin_day",
+        "pm10_mean_origin_day",
+        "no2_mean_origin_day",
+        "so2_mean_origin_day",
+        "co_mean_origin_day",
+        "ozone_mean_origin_day",
+        "nh3_mean_origin_day"
+      ],
+      "weather_origin_day": [
+        "temperature_mean_origin_day",
+        "humidity_mean_origin_day",
+        "wind_speed_mean_origin_day"
+      ],
+      "calendar": [
+        "month",
+        "day_of_week",
+        "day_of_year"
+      ],
+      "experimental": [
+        "aqi_change_1d",
+        "aqi_change_from_rolling_mean_3d",
+        "aqi_relative_change_1d",
+        "pm25_change_1d",
+        "pm25_change_from_rolling_mean_3d",
+        "pm10_change_1d",
+        "pm10_change_from_rolling_mean_3d",
+        "no2_change_1d",
+        "no2_change_from_rolling_mean_3d",
+        "so2_change_1d",
+        "so2_change_from_rolling_mean_3d",
+        "co_change_1d",
+        "co_change_from_rolling_mean_3d",
+        "ozone_change_1d",
+        "ozone_change_from_rolling_mean_3d",
+        "pm25_std_origin_day",
+        "pm10_std_origin_day",
+        "no2_std_origin_day",
+        "so2_std_origin_day",
+        "co_std_origin_day",
+        "ozone_std_origin_day"
+      ]
+    },
+    "correlated_predictors": {
+      "threshold_absolute_pearson": 0.8,
+      "pairs_meeting_threshold": 28,
+      "interpretation": "With correlated predictors, SHAP attribution may be shared or redistributed among features; feature importance is not causal."
+    },
+    "limitations": [
+      "The repository contains no serialized fitted tuned-XGBoost booster; the module reconstructs it from the exact frozen configuration and 2018\u20132023 training data, then requires a close match to the saved 2024 predictions.",
+      "The existing 2024 predictions were previously examined in project evaluation; 2024 is not a pristine holdout.",
+      "2024-12-31 origin rows use their exact D+1 target dated 2025-01-01, following the project's existing 2024 partition convention; no 2025-origin features or rows are loaded.",
+      "Tree-path-dependent SHAP is model- and background-path-dependent and is not a causal explanation.",
+      "CPCB Severe AQI is capped at 500, so concentration severity beyond that cap is not represented by the numeric target."
+    ]
+  },
+  "findings": {
+    "global_top_features": [
+      {
+        "rank": 1,
+        "feature": "pm25_mean_origin_day",
+        "mean_abs_shap": 32.21627708635895,
+        "mean_shap": -1.8137815992247923,
+        "shap_standard_deviation": 35.378192069329934
+      },
+      {
+        "rank": 2,
+        "feature": "aqi_current_day",
+        "mean_abs_shap": 27.27761527711321,
+        "mean_shap": 0.9464254505000452,
+        "shap_standard_deviation": 33.813370918548124
+      },
+      {
+        "rank": 3,
+        "feature": "aqi_rolling_mean_7d",
+        "mean_abs_shap": 16.649442748418515,
+        "mean_shap": 0.3851166207288796,
+        "shap_standard_deviation": 18.467284246004535
+      },
+      {
+        "rank": 4,
+        "feature": "pm10_mean_origin_day",
+        "mean_abs_shap": 10.853784849993987,
+        "mean_shap": 2.250018237836268,
+        "shap_standard_deviation": 13.444962020581245
+      },
+      {
+        "rank": 5,
+        "feature": "day_of_year",
+        "mean_abs_shap": 9.573747489724765,
+        "mean_shap": 0.17704179618472646,
+        "shap_standard_deviation": 11.576456606652666
+      },
+      {
+        "rank": 6,
+        "feature": "aqi_rolling_mean_3d",
+        "mean_abs_shap": 4.0626344989226055,
+        "mean_shap": 0.278608540260995,
+        "shap_standard_deviation": 4.82210325684656
+      },
+      {
+        "rank": 7,
+        "feature": "co_std_origin_day",
+        "mean_abs_shap": 3.512331607525195,
+        "mean_shap": -0.5087358181737781,
+        "shap_standard_deviation": 4.268065886241525
+      },
+      {
+        "rank": 8,
+        "feature": "no2_change_1d",
+        "mean_abs_shap": 3.475344796732841,
+        "mean_shap": 0.08769303934699842,
+        "shap_standard_deviation": 4.221550751821131
+      },
+      {
+        "rank": 9,
+        "feature": "co_change_1d",
+        "mean_abs_shap": 2.7314474533808624,
+        "mean_shap": -0.061649754734297374,
+        "shap_standard_deviation": 3.494600898392792
+      },
+      {
+        "rank": 10,
+        "feature": "humidity_mean_origin_day",
+        "mean_abs_shap": 1.595765907389517,
+        "mean_shap": -0.0988631967738966,
+        "shap_standard_deviation": 2.440172170514123
+      }
+    ],
+    "feature_group_summary": [
+      {
+        "cohort": "all_2024_targets",
+        "feature_group": "historical_aqi",
+        "feature_count": 7,
+        "rows": 12567,
+        "mean_absolute_shap_sum": 52.11286139731423,
+        "share_of_total_mean_absolute_shap_percent": 38.78082094434485,
+        "mean_signed_shap_sum": 0.5091907391192587
+      },
+      {
+        "cohort": "all_2024_targets",
+        "feature_group": "pollutant_origin_day",
+        "feature_count": 7,
+        "rows": 12567,
+        "mean_absolute_shap_sum": 43.64568280721927,
+        "share_of_total_mean_absolute_shap_percent": 32.479801810070526,
+        "mean_signed_shap_sum": 0.5767615391157124
+      },
+      {
+        "cohort": "all_2024_targets",
+        "feature_group": "weather_origin_day",
+        "feature_count": 3,
+        "rows": 12567,
+        "mean_absolute_shap_sum": 4.570715678194108,
+        "share_of_total_mean_absolute_shap_percent": 3.4013888616120163,
+        "mean_signed_shap_sum": 0.1721791100349584
+      },
+      {
+        "cohort": "all_2024_targets",
+        "feature_group": "calendar",
+        "feature_count": 3,
+        "rows": 12567,
+        "mean_absolute_shap_sum": 12.159083499794633,
+        "share_of_total_mean_absolute_shap_percent": 9.048423506393291,
+        "mean_signed_shap_sum": 0.042717366597737255
+      },
+      {
+        "cohort": "all_2024_targets",
+        "feature_group": "experimental",
+        "feature_count": 21,
+        "rows": 12567,
+        "mean_absolute_shap_sum": 21.889578817996586,
+        "share_of_total_mean_absolute_shap_percent": 16.289564877579327,
+        "mean_signed_shap_sum": -0.8210086710855715
+      },
+      {
+        "cohort": "2024_severe_targets",
+        "feature_group": "historical_aqi",
+        "feature_count": 7,
+        "rows": 1021,
+        "mean_absolute_shap_sum": 96.3253646788231,
+        "share_of_total_mean_absolute_shap_percent": 41.24150813623739,
+        "mean_signed_shap_sum": 94.23604552874279
+      },
+      {
+        "cohort": "2024_severe_targets",
+        "feature_group": "pollutant_origin_day",
+        "feature_count": 7,
+        "rows": 1021,
+        "mean_absolute_shap_sum": 80.09751164097219,
+        "share_of_total_mean_absolute_shap_percent": 34.29358600455686,
+        "mean_signed_shap_sum": 78.88978066858401
+      },
+      {
+        "cohort": "2024_severe_targets",
+        "feature_group": "weather_origin_day",
+        "feature_count": 3,
+        "rows": 1021,
+        "mean_absolute_shap_sum": 7.510312394796115,
+        "share_of_total_mean_absolute_shap_percent": 3.215524911516513,
+        "mean_signed_shap_sum": 1.7791772833389088
+      },
+      {
+        "cohort": "2024_severe_targets",
+        "feature_group": "calendar",
+        "feature_count": 3,
+        "rows": 1021,
+        "mean_absolute_shap_sum": 17.7441733324176,
+        "share_of_total_mean_absolute_shap_percent": 7.597131568613626,
+        "mean_signed_shap_sum": 13.75231568226691
+      },
+      {
+        "cohort": "2024_severe_targets",
+        "feature_group": "experimental",
+        "feature_count": 21,
+        "rows": 1021,
+        "mean_absolute_shap_sum": 31.886755833019635,
+        "share_of_total_mean_absolute_shap_percent": 13.65224937907561,
+        "mean_signed_shap_sum": 8.523938850577752
+      }
+    ],
+    "severe_event_comparison": {
+      "severe_observation_count": 1021,
+      "severe_underprediction_threshold_aqi": 75.0,
+      "relatively_accurate_selection": "Severe target observation with minimum absolute prediction error; ties resolved by station/date row order.",
+      "substantial_underprediction_selection": "Most negative prediction error among Severe cases with prediction error <= -75 AQI.",
+      "cases": {
+        "relatively_accurate_severe": {
+          "station_id": "1423",
+          "origin_date": "2024-11-04T00:00:00+05:30",
+          "target_date": "2024-11-05T00:00:00+05:30",
+          "actual_aqi": 500.0,
+          "predicted_aqi": 500.0404052734375,
+          "prediction_error_predicted_minus_actual": 0.0404052734375,
+          "base_value": 221.87168884277344,
+          "shap_sum": 278.16889203712344,
+          "top_negative_prediction_contributors": [
+            {
+              "feature": "pm25_change_from_rolling_mean_3d",
+              "feature_value": 63.21428571428558,
+              "shap_value": -0.9485512375831604
+            },
+            {
+              "feature": "temperature_mean_origin_day",
+              "feature_value": 27.020416666666666,
+              "shap_value": -0.8798673748970032
+            },
+            {
+              "feature": "so2_change_from_rolling_mean_3d",
+              "feature_value": -16.70611111111112,
+              "shap_value": -0.5696426033973694
+            },
+            {
+              "feature": "no2_std_origin_day",
+              "feature_value": 15.301883278997327,
+              "shap_value": -0.4745735824108124
+            },
+            {
+              "feature": "co_mean_origin_day",
+              "feature_value": 3.67125,
+              "shap_value": -0.2906062602996826
+            },
+            {
+              "feature": "aqi_change_from_rolling_mean_3d",
+              "feature_value": 0.0,
+              "shap_value": -0.12914787232875824
+            },
+            {
+              "feature": "day_of_week",
+              "feature_value": 0.0,
+              "shap_value": -0.08581283688545227
+            },
+            {
+              "feature": "so2_change_1d",
+              "feature_value": -4.593333333333334,
+              "shap_value": -0.06441144645214081
+            },
+            {
+              "feature": "nh3_mean_origin_day",
+              "feature_value": 46.30833333333334,
+              "shap_value": -0.017680037766695023
+            }
+          ],
+          "top_positive_prediction_contributors": [
+            {
+              "feature": "aqi_current_day",
+              "feature_value": 500.0,
+              "shap_value": 74.49189758300781
+            },
+            {
+              "feature": "pm25_mean_origin_day",
+              "feature_value": 307.2916666666667,
+              "shap_value": 66.98127746582031
+            },
+            {
+              "feature": "pm10_mean_origin_day",
+              "feature_value": 573.75,
+              "shap_value": 39.77439498901367
+            },
+            {
+              "feature": "aqi_rolling_mean_7d",
+              "feature_value": 452.2244784201306,
+              "shap_value": 28.062223434448242
+            },
+            {
+              "feature": "day_of_year",
+              "feature_value": 309.0,
+              "shap_value": 21.494464874267578
+            },
+            {
+              "feature": "aqi_rolling_mean_3d",
+              "feature_value": 500.0,
+              "shap_value": 9.077066421508789
+            },
+            {
+              "feature": "co_std_origin_day",
+              "feature_value": 1.880761438076749,
+              "shap_value": 7.8076066970825195
+            },
+            {
+              "feature": "aqi_lag_2d",
+              "feature_value": 500.0,
+              "shap_value": 4.175185680389404
+            },
+            {
+              "feature": "co_change_1d",
+              "feature_value": 1.1175000000000002,
+              "shap_value": 3.891376495361328
+            },
+            {
+              "feature": "wind_speed_mean_origin_day",
+              "feature_value": 0.31708333333333333,
+              "shap_value": 3.1287271976470947
+            }
+          ],
+          "interpretation_limit": "SHAP decomposes this model prediction relative to its expected value; it does not explain the actual pollution outcome or establish causation."
+        },
+        "substantially_underestimated_severe": {
+          "station_id": "118",
+          "origin_date": "2024-06-10T00:00:00+05:30",
+          "target_date": "2024-06-11T00:00:00+05:30",
+          "actual_aqi": 500.0,
+          "predicted_aqi": 180.7698974609375,
+          "prediction_error_predicted_minus_actual": -319.2301025390625,
+          "base_value": 221.87168884277344,
+          "shap_sum": -41.101886726683006,
+          "top_negative_prediction_contributors": [
+            {
+              "feature": "pm25_mean_origin_day",
+              "feature_value": 59.47869565217391,
+              "shap_value": -27.342504501342773
+            },
+            {
+              "feature": "aqi_current_day",
+              "feature_value": 136.22376811594205,
+              "shap_value": -19.245872497558594
+            },
+            {
+              "feature": "co_std_origin_day",
+              "feature_value": 0.19057074839787855,
+              "shap_value": -6.2062296867370605
+            },
+            {
+              "feature": "pm10_mean_origin_day",
+              "feature_value": 154.33565217391305,
+              "shap_value": -5.472430229187012
+            },
+            {
+              "feature": "pm25_std_origin_day",
+              "feature_value": 18.632222163950235,
+              "shap_value": -3.5408942699432373
+            },
+            {
+              "feature": "aqi_change_from_rolling_mean_3d",
+              "feature_value": -53.610259661835784,
+              "shap_value": -1.860492467880249
+            },
+            {
+              "feature": "aqi_lag_1d",
+              "feature_value": 142.26305555555552,
+              "shap_value": -1.8252646923065186
+            },
+            {
+              "feature": "aqi_rolling_mean_3d",
+              "feature_value": 189.83402777777783,
+              "shap_value": -1.3420840501785278
+            },
+            {
+              "feature": "aqi_lag_2d",
+              "feature_value": 193.83694444444444,
+              "shap_value": -0.9082630276679993
+            },
+            {
+              "feature": "temperature_mean_origin_day",
+              "feature_value": null,
+              "shap_value": -0.7227757573127747
+            }
+          ],
+          "top_positive_prediction_contributors": [
+            {
+              "feature": "aqi_rolling_mean_7d",
+              "feature_value": 259.30476343101344,
+              "shap_value": 14.827816009521484
+            },
+            {
+              "feature": "no2_std_origin_day",
+              "feature_value": 24.810043603084548,
+              "shap_value": 3.8785061836242676
+            },
+            {
+              "feature": "day_of_week",
+              "feature_value": 0.0,
+              "shap_value": 3.798044443130493
+            },
+            {
+              "feature": "no2_change_1d",
+              "feature_value": 13.300833333333337,
+              "shap_value": 3.290820837020874
+            },
+            {
+              "feature": "no2_change_from_rolling_mean_3d",
+              "feature_value": 13.270833333333222,
+              "shap_value": 0.952928900718689
+            },
+            {
+              "feature": "ozone_change_1d",
+              "feature_value": 11.737499999999983,
+              "shap_value": 0.9155626893043518
+            },
+            {
+              "feature": "ozone_std_origin_day",
+              "feature_value": 24.628944144520553,
+              "shap_value": 0.8522889018058777
+            },
+            {
+              "feature": "aqi_relative_change_1d",
+              "feature_value": -0.042451551571342824,
+              "shap_value": 0.6877233386039734
+            },
+            {
+              "feature": "co_change_1d",
+              "feature_value": 0.01791666666666658,
+              "shap_value": 0.5117238163948059
+            },
+            {
+              "feature": "pm10_std_origin_day",
+              "feature_value": 45.35667795135142,
+              "shap_value": 0.5021891593933105
+            }
+          ],
+          "interpretation_limit": "SHAP decomposes this model prediction relative to its expected value; it does not explain the actual pollution outcome or establish causation."
+        }
+      }
+    },
+    "mean_prediction": 222.35152892655552,
+    "mean_expected_value": 221.87168884277344,
+    "mean_absolute_prediction_error": 38.7833664307993
+  },
+  "outputs": {
+    "directory": "./reports/interpretability/shap",
+    "shap_values": "./reports/interpretability/shap/shap_values_2024.csv",
+    "feature_values": "./reports/interpretability/shap/feature_values_2024.csv",
+    "global_importance": "./reports/interpretability/shap/global_shap_importance.csv",
+    "feature_groups": "./reports/interpretability/shap/feature_group_summary.csv",
+    "feature_effect_distributions": "./reports/interpretability/shap/feature_effect_distributions.csv",
+    "directional_quantiles": "./reports/interpretability/shap/feature_directional_quantiles.csv",
+    "correlated_pairs": "./reports/interpretability/shap/correlated_predictor_pairs.csv",
+    "severe_event_comparison": "./reports/interpretability/shap/severe_event_comparison.json",
+    "severe_event_local_shap": "./reports/interpretability/shap/severe_event_local_shap.csv",
+    "plots": [
+      "./reports/interpretability/shap/plots/shap_summary_beeswarm.png",
+      "./reports/interpretability/shap/plots/shap_global_bar.png",
+      "./reports/interpretability/shap/plots/dependence_01_pm25_mean_origin_day.png",
+      "./reports/interpretability/shap/plots/dependence_02_aqi_current_day.png",
+      "./reports/interpretability/shap/plots/dependence_03_aqi_rolling_mean_7d.png",
+      "./reports/interpretability/shap/plots/dependence_04_pm10_mean_origin_day.png",
+      "./reports/interpretability/shap/plots/dependence_05_day_of_year.png",
+      "./reports/interpretability/shap/plots/local_relatively_accurate_severe.png",
+      "./reports/interpretability/shap/plots/local_substantially_underestimated_severe.png"
+    ]
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "baseline_dataset": "./data/processed/forecasting_dataset.parquet",
+  "hourly_input": "./data/processed/hourly_observations.parquet",
+  "experimental_dataset": "./data/processed/experimental_forecasting_dataset.parquet",
+  "dataset_rows": 151515,
+  "experimental_feature_count": 21,
+  "baseline_feature_count": 20,
+  "expanded_feature_count": 41,
+  "feature_definitions": {
+    "aqi_change_1d": "aqi_current_day on D minus aqi_lag_1d, which is AQI on exact date D-1.",
+    "aqi_change_from_rolling_mean_3d": "aqi_current_day on D minus aqi_rolling_mean_3d, the mean of available AQI values on D-3 through D-1; date D is excluded.",
+    "aqi_relative_change_1d": "(aqi_current_day on D - AQI on exact date D-1) / AQI on exact date D-1. Missing when the denominator is missing or zero.",
+    "pm25_change_1d": "pm25_mean_origin_day on D minus that pollutant's origin-day mean on exact calendar date D-1.",
+    "pm25_change_from_rolling_mean_3d": "pm25_mean_origin_day on D minus the mean of available pm25_mean_origin_day values on D-3 through D-1; date D is excluded.",
+    "pm25_std_origin_day": "Sample standard deviation (ddof=1) of hourly PM2.5 (\u00b5g/m\u00b3) readings from local date D through 23:00 IST inclusive; missing unless at least two valid measurements are available.",
+    "pm10_change_1d": "pm10_mean_origin_day on D minus that pollutant's origin-day mean on exact calendar date D-1.",
+    "pm10_change_from_rolling_mean_3d": "pm10_mean_origin_day on D minus the mean of available pm10_mean_origin_day values on D-3 through D-1; date D is excluded.",
+    "pm10_std_origin_day": "Sample standard deviation (ddof=1) of hourly PM10 (\u00b5g/m\u00b3) readings from local date D through 23:00 IST inclusive; missing unless at least two valid measurements are available.",
+    "no2_change_1d": "no2_mean_origin_day on D minus that pollutant's origin-day mean on exact calendar date D-1.",
+    "no2_change_from_rolling_mean_3d": "no2_mean_origin_day on D minus the mean of available no2_mean_origin_day values on D-3 through D-1; date D is excluded.",
+    "no2_std_origin_day": "Sample standard deviation (ddof=1) of hourly NO2 (\u00b5g/m\u00b3) readings from local date D through 23:00 IST inclusive; missing unless at least two valid measurements are available.",
+    "so2_change_1d": "so2_mean_origin_day on D minus that pollutant's origin-day mean on exact calendar date D-1.",
+    "so2_change_from_rolling_mean_3d": "so2_mean_origin_day on D minus the mean of available so2_mean_origin_day values on D-3 through D-1; date D is excluded.",
+    "so2_std_origin_day": "Sample standard deviation (ddof=1) of hourly SO2 (\u00b5g/m\u00b3) readings from local date D through 23:00 IST inclusive; missing unless at least two valid measurements are available.",
+    "co_change_1d": "co_mean_origin_day on D minus that pollutant's origin-day mean on exact calendar date D-1.",
+    "co_change_from_rolling_mean_3d": "co_mean_origin_day on D minus the mean of available co_mean_origin_day values on D-3 through D-1; date D is excluded.",
+    "co_std_origin_day": "Sample standard deviation (ddof=1) of hourly CO (mg/m\u00b3) readings from local date D through 23:00 IST inclusive; missing unless at least two valid measurements are available.",
+    "ozone_change_1d": "ozone_mean_origin_day on D minus that pollutant's origin-day mean on exact calendar date D-1.",
+    "ozone_change_from_rolling_mean_3d": "ozone_mean_origin_day on D minus the mean of available ozone_mean_origin_day values on D-3 through D-1; date D is excluded.",
+    "ozone_std_origin_day": "Sample standard deviation (ddof=1) of hourly Ozone (\u00b5g/m\u00b3) readings from local date D through 23:00 IST inclusive; missing unless at least two valid measurements are available."
+  },
+  "feature_families": {
+    "aqi_trends": [
+      "aqi_change_1d",
+      "aqi_change_from_rolling_mean_3d",
+      "aqi_relative_change_1d"
+    ],
+    "pollutant_trends": [
+      "pm25_change_1d",
+      "pm25_change_from_rolling_mean_3d",
+      "pm10_change_1d",
+      "pm10_change_from_rolling_mean_3d",
+      "no2_change_1d",
+      "no2_change_from_rolling_mean_3d",
+      "so2_change_1d",
+      "so2_change_from_rolling_mean_3d",
+      "co_change_1d",
+      "co_change_from_rolling_mean_3d",
+      "ozone_change_1d",
+      "ozone_change_from_rolling_mean_3d"
+    ],
+    "hourly_pollutant_variability": [
+      "pm25_std_origin_day",
+      "pm10_std_origin_day",
+      "no2_std_origin_day",
+      "so2_std_origin_day",
+      "co_std_origin_day",
+      "ozone_std_origin_day"
+    ]
+  },
+  "missingness_scope": "Valid-target training (2018\u20132023) and validation (2024) rows only; 2025 test and 2026 forward-evaluation data are not summarized for feature selection.",
+  "missingness_by_partition": {
+    "training": {
+      "aqi_change_1d": {
+        "rows": 71669,
+        "missing_count": 2947,
+        "missing_percent": 4.111959145516193
+      },
+      "aqi_change_from_rolling_mean_3d": {
+        "rows": 71669,
+        "missing_count": 1793,
+        "missing_percent": 2.501779011846126
+      },
+      "aqi_relative_change_1d": {
+        "rows": 71669,
+        "missing_count": 2947,
+        "missing_percent": 4.111959145516193
+      },
+      "pm25_change_1d": {
+        "rows": 71669,
+        "missing_count": 716,
+        "missing_percent": 0.9990372406479788
+      },
+      "pm25_change_from_rolling_mean_3d": {
+        "rows": 71669,
+        "missing_count": 457,
+        "missing_percent": 0.637653657787886
+      },
+      "pm10_change_1d": {
+        "rows": 71669,
+        "missing_count": 3936,
+        "missing_percent": 5.491914216746432
+      },
+      "pm10_change_from_rolling_mean_3d": {
+        "rows": 71669,
+        "missing_count": 3711,
+        "missing_percent": 5.17797094978303
+      },
+      "no2_change_1d": {
+        "rows": 71669,
+        "missing_count": 1351,
+        "missing_percent": 1.8850549051891332
+      },
+      "no2_change_from_rolling_mean_3d": {
+        "rows": 71669,
+        "missing_count": 1071,
+        "missing_percent": 1.4943699507457897
+      },
+      "so2_change_1d": {
+        "rows": 71669,
+        "missing_count": 12338,
+        "missing_percent": 17.215253456864197
+      },
+      "so2_change_from_rolling_mean_3d": {
+        "rows": 71669,
+        "missing_count": 12147,
+        "missing_percent": 16.948750505797484
+      },
+      "co_change_1d": {
+        "rows": 71669,
+        "missing_count": 1158,
+        "missing_percent": 1.6157613473049715
+      },
+      "co_change_from_rolling_mean_3d": {
+        "rows": 71669,
+        "missing_count": 883,
+        "missing_percent": 1.2320529099052588
+      },
+      "ozone_change_1d": {
+        "rows": 71669,
+        "missing_count": 2124,
+        "missing_percent": 2.963624440134507
+      },
+      "ozone_change_from_rolling_mean_3d": {
+        "rows": 71669,
+        "missing_count": 1867,
+        "missing_percent": 2.6050314640918666
+      },
+      "pm25_std_origin_day": {
+        "rows": 71669,
+        "missing_count": 350,
+        "missing_percent": 0.4883561930541796
+      },
+      "pm10_std_origin_day": {
+        "rows": 71669,
+        "missing_count": 3578,
+        "missing_percent": 4.992395596422442
+      },
+      "no2_std_origin_day": {
+        "rows": 71669,
+        "missing_count": 962,
+        "missing_percent": 1.342281879194631
+      },
+      "so2_std_origin_day": {
+        "rows": 71669,
+        "missing_count": 12042,
+        "missing_percent": 16.802243647881234
+      },
+      "co_std_origin_day": {
+        "rows": 71669,
+        "missing_count": 806,
+        "missing_percent": 1.1246145474333396
+      },
+      "ozone_std_origin_day": {
+        "rows": 71669,
+        "missing_count": 1773,
+        "missing_percent": 2.4738729436716014
+      }
+    },
+    "validation": {
+      "aqi_change_1d": {
+        "rows": 12567,
+        "missing_count": 445,
+        "missing_percent": 3.5410201320919867
+      },
+      "aqi_change_from_rolling_mean_3d": {
+        "rows": 12567,
+        "missing_count": 265,
+        "missing_percent": 2.108697382032307
+      },
+      "aqi_relative_change_1d": {
+        "rows": 12567,
+        "missing_count": 445,
+        "missing_percent": 3.5410201320919867
+      },
+      "pm25_change_1d": {
+        "rows": 12567,
+        "missing_count": 157,
+        "missing_percent": 1.2493037319964988
+      },
+      "pm25_change_from_rolling_mean_3d": {
+        "rows": 12567,
+        "missing_count": 124,
+        "missing_percent": 0.9867112278188906
+      },
+      "pm10_change_1d": {
+        "rows": 12567,
+        "missing_count": 59,
+        "missing_percent": 0.4694835680751174
+      },
+      "pm10_change_from_rolling_mean_3d": {
+        "rows": 12567,
+        "missing_count": 26,
+        "missing_percent": 0.20689106389750936
+      },
+      "no2_change_1d": {
+        "rows": 12567,
+        "missing_count": 58,
+        "missing_percent": 0.4615262194636747
+      },
+      "no2_change_from_rolling_mean_3d": {
+        "rows": 12567,
+        "missing_count": 28,
+        "missing_percent": 0.22280576112039466
+      },
+      "so2_change_1d": {
+        "rows": 12567,
+        "missing_count": 2127,
+        "missing_percent": 16.92528049653855
+      },
+      "so2_change_from_rolling_mean_3d": {
+        "rows": 12567,
+        "missing_count": 2101,
+        "missing_percent": 16.718389432641047
+      },
+      "co_change_1d": {
+        "rows": 12567,
+        "missing_count": 144,
+        "missing_percent": 1.1458582000477442
+      },
+      "co_change_from_rolling_mean_3d": {
+        "rows": 12567,
+        "missing_count": 119,
+        "missing_percent": 0.9469244847616773
+      },
+      "ozone_change_1d": {
+        "rows": 12567,
+        "missing_count": 180,
+        "missing_percent": 1.43232275005968
+      },
+      "ozone_change_from_rolling_mean_3d": {
+        "rows": 12567,
+        "missing_count": 141,
+        "missing_percent": 1.1219861542134162
+      },
+      "pm25_std_origin_day": {
+        "rows": 12567,
+        "missing_count": 114,
+        "missing_percent": 0.907137741704464
+      },
+      "pm10_std_origin_day": {
+        "rows": 12567,
+        "missing_count": 13,
+        "missing_percent": 0.10344553194875468
+      },
+      "no2_std_origin_day": {
+        "rows": 12567,
+        "missing_count": 19,
+        "missing_percent": 0.15118962361741067
+      },
+      "so2_std_origin_day": {
+        "rows": 12567,
+        "missing_count": 2095,
+        "missing_percent": 16.67064534097239
+      },
+      "co_std_origin_day": {
+        "rows": 12567,
+        "missing_count": 113,
+        "missing_percent": 0.8991803930930214
+      },
+      "ozone_std_origin_day": {
+        "rows": 12567,
+        "missing_count": 133,
+        "missing_percent": 1.0583273653218748
+      }
+    }
+  },
+  "hourly_variability": {
+    "source_columns_available": [
+      "CO (mg/m\u00b3)",
+      "NO2 (\u00b5g/m\u00b3)",
+      "Ozone (\u00b5g/m\u00b3)",
+      "PM10 (\u00b5g/m\u00b3)",
+      "PM2.5 (\u00b5g/m\u00b3)",
+      "SO2 (\u00b5g/m\u00b3)"
+    ],
+    "sample_standard_deviation_ddof": 1,
+    "minimum_valid_hourly_observations": 2,
+    "missing_when_fewer_than_two_valid_observations": true,
+    "invalid_timestamps_skipped": 0,
+    "source_columns_by_feature": {
+      "pm25_std_origin_day": "PM2.5 (\u00b5g/m\u00b3)",
+      "pm10_std_origin_day": "PM10 (\u00b5g/m\u00b3)",
+      "no2_std_origin_day": "NO2 (\u00b5g/m\u00b3)",
+      "so2_std_origin_day": "SO2 (\u00b5g/m\u00b3)",
+      "co_std_origin_day": "CO (mg/m\u00b3)",
+      "ozone_std_origin_day": "Ozone (\u00b5g/m\u00b3)"
+    }
+  },
+  "temporal_availability": {
+    "forecast_origin": "23:00 Asia/Kolkata on station/date D",
+    "aqi_features_use_only_D_and_prior_calendar_dates": true,
+    "pollutant_trends_use_D_and_prior_calendar_dates_only": true,
+    "hourly_variability_uses_D_through_23_00_ist_inclusive": true,
+    "exact_calendar_date_matching_used_for_one_day_trends": true,
+    "preceding_3_day_windows_exclude_D": true,
+    "no_future_observation_filling_or_interpolation": true,
+    "missing_values_remain_missing": true,
+    "station_grouping_applied": true,
+    "D_plus_1_pollutant_measurements_used": false,
+    "target_column_used_to_calculate_predictors": false
+  },
+  "development_data_policy": {
+    "training_period": "2018\u20132023",
+    "validation_period": "2024",
+    "test_2025_used_for_feature_selection": false,
+    "forward_2026_used_for_feature_selection": false
+  }
+}

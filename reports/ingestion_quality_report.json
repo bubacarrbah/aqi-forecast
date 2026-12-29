@@ -1,6 +1,6 @@
 {
-  "archive": "/home/b-bah/Projects/aqi-forecast/data/raw/delhi_cpcb_hourly_2010_2026.zip",
-  "output": "/home/b-bah/Projects/aqi-forecast/data/processed/hourly_observations.parquet",
+  "archive": "./data/raw/delhi_cpcb_hourly_2010_2026.zip",
+  "output": "./data/processed/hourly_observations.parquet",
   "station_year_files_discovered": 431,
   "station_year_files_processed": 426,
   "station_year_files_skipped_no_observations": 5,

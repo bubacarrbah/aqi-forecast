@@ -1,0 +1,169 @@
+{
+  "primary_modeling_period": {
+    "start": "2018-01-01",
+    "end": "2025-12-31"
+  },
+  "forward_evaluation_period": {
+    "start": "2026-01-01",
+    "end": "2026-09-30"
+  },
+  "supervised_rows_only": true,
+  "imputation_applied": false,
+  "random_shuffling_applied": false,
+  "scalers_fitted": false,
+  "partitions": {
+    "training": {
+      "rows_with_valid_targets": 71669,
+      "unique_stations": 36,
+      "date_range": {
+        "start": "2018-01-01",
+        "end": "2023-12-31"
+      },
+      "target_statistics": {
+        "mean": 221.89880608322187,
+        "median": 187.22222222222223,
+        "standard_deviation": 131.8206095202013,
+        "minimum": 11.954545454545455,
+        "maximum": 500.0
+      },
+      "rows_with_valid_aqi_current_day": 70150,
+      "predictor_missingness_percent": {
+        "aqi_current_day": 2.1194658778551396,
+        "aqi_lag_1d": 2.9273465515076253,
+        "aqi_lag_2d": 3.2552428525582893,
+        "aqi_lag_3d": 3.460352453641044,
+        "aqi_lag_7d": 3.9417321296515926,
+        "aqi_rolling_mean_3d": 0.650211388466422,
+        "aqi_rolling_mean_7d": 0.21627202835256526,
+        "pm25_mean_origin_day": 0.453473607836024,
+        "pm10_mean_origin_day": 4.96728013506537,
+        "no2_mean_origin_day": 1.2990274735241178,
+        "so2_mean_origin_day": 16.77712818652416,
+        "co_mean_origin_day": 1.0562446804057541,
+        "ozone_mean_origin_day": 2.4055030766440164,
+        "nh3_mean_origin_day": 19.390531471068385,
+        "temperature_mean_origin_day": 33.586348351449026,
+        "humidity_mean_origin_day": 18.87426920983968,
+        "wind_speed_mean_origin_day": 21.61185449776054,
+        "month": 0.0,
+        "day_of_week": 0.0,
+        "day_of_year": 0.0
+      }
+    },
+    "validation": {
+      "rows_with_valid_targets": 12567,
+      "unique_stations": 36,
+      "date_range": {
+        "start": "2024-01-01",
+        "end": "2024-12-31"
+      },
+      "target_statistics": {
+        "mean": 220.99508051109814,
+        "median": 184.78472222222223,
+        "standard_deviation": 128.08488940966618,
+        "minimum": 21.312499999999986,
+        "maximum": 500.0
+      },
+      "rows_with_valid_aqi_current_day": 12337,
+      "predictor_missingness_percent": {
+        "aqi_current_day": 1.8301901806318137,
+        "aqi_lag_1d": 2.602052995941752,
+        "aqi_lag_2d": 2.7850720140049336,
+        "aqi_lag_3d": 2.896474894565131,
+        "aqi_lag_7d": 3.015835123736771,
+        "aqi_rolling_mean_3d": 0.4774409166865601,
+        "aqi_rolling_mean_7d": 0.11140288056019733,
+        "pm25_mean_origin_day": 0.8753083472586933,
+        "pm10_mean_origin_day": 0.095488183337312,
+        "no2_mean_origin_day": 0.12731757778308267,
+        "so2_mean_origin_day": 16.638815946526616,
+        "co_mean_origin_day": 0.8753083472586933,
+        "ozone_mean_origin_day": 1.0424126680989894,
+        "nh3_mean_origin_day": 17.490252247950984,
+        "temperature_mean_origin_day": 32.84793506803533,
+        "humidity_mean_origin_day": 19.606906978594733,
+        "wind_speed_mean_origin_day": 23.15588445929816,
+        "month": 0.0,
+        "day_of_week": 0.0,
+        "day_of_year": 0.0
+      }
+    },
+    "testing": {
+      "rows_with_valid_targets": 12729,
+      "unique_stations": 36,
+      "date_range": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "target_statistics": {
+        "mean": 209.26185842719622,
+        "median": 166.1111111111111,
+        "standard_deviation": 129.004027596754,
+        "minimum": 23.05833333333333,
+        "maximum": 500.0
+      },
+      "rows_with_valid_aqi_current_day": 12506,
+      "predictor_missingness_percent": {
+        "aqi_current_day": 1.751905098593762,
+        "aqi_lag_1d": 2.1604210857097965,
+        "aqi_lag_2d": 2.3253986958912716,
+        "aqi_lag_3d": 2.4746641527221303,
+        "aqi_lag_7d": 2.710346452981381,
+        "aqi_rolling_mean_3d": 0.31424306701233407,
+        "aqi_rolling_mean_7d": 0.05499253672715846,
+        "pm25_mean_origin_day": 0.07856076675308352,
+        "pm10_mean_origin_day": 0.23568230025925052,
+        "no2_mean_origin_day": 0.23568230025925052,
+        "so2_mean_origin_day": 16.796291931809254,
+        "co_mean_origin_day": 3.480241967161599,
+        "ozone_mean_origin_day": 2.5610809961505225,
+        "nh3_mean_origin_day": 19.121690627700527,
+        "temperature_mean_origin_day": 32.86196873281483,
+        "humidity_mean_origin_day": 19.365229004635083,
+        "wind_speed_mean_origin_day": 22.342682064576948,
+        "month": 0.0,
+        "day_of_week": 0.0,
+        "day_of_year": 0.0
+      }
+    },
+    "forward_evaluation": {
+      "rows_with_valid_targets": 9409,
+      "unique_stations": 36,
+      "date_range": {
+        "start": "2026-01-01",
+        "end": "2026-09-29"
+      },
+      "target_statistics": {
+        "mean": 175.08454482232716,
+        "median": 150.33333333333334,
+        "standard_deviation": 94.32958303489507,
+        "minimum": 25.00000000000004,
+        "maximum": 500.0
+      },
+      "rows_with_valid_aqi_current_day": 9210,
+      "predictor_missingness_percent": {
+        "aqi_current_day": 2.114996280157296,
+        "aqi_lag_1d": 2.8164523328727813,
+        "aqi_lag_2d": 2.9121054309703474,
+        "aqi_lag_3d": 2.9546179190137103,
+        "aqi_lag_7d": 3.5179083855882665,
+        "aqi_rolling_mean_3d": 0.573918588585397,
+        "aqi_rolling_mean_7d": 0.10628122010840685,
+        "pm25_mean_origin_day": 0.03188436603252205,
+        "pm10_mean_origin_day": 0.0637687320650441,
+        "no2_mean_origin_day": 0.053140610054203424,
+        "so2_mean_origin_day": 16.622382824954833,
+        "co_mean_origin_day": 0.053140610054203424,
+        "ozone_mean_origin_day": 0.15942183016261027,
+        "nh3_mean_origin_day": 16.558614092889787,
+        "temperature_mean_origin_day": 28.217663938782017,
+        "humidity_mean_origin_day": 19.555744499946858,
+        "wind_speed_mean_origin_day": 19.651397598044426,
+        "month": 0.0,
+        "day_of_week": 0.0,
+        "day_of_year": 0.0
+      }
+    }
+  },
+  "dataset": "./data/processed/forecasting_dataset.parquet"
+}

@@ -1,0 +1,967 @@
+{
+  "title": "Temporal TreeSHAP stability for frozen tuned XGBoost AQI forecasts",
+  "methodology": {
+    "candidate_id": "candidate_03",
+    "model": "Candidate 03 XGBoost regressor, reconstructed separately per year.",
+    "target": "aqi_next_day",
+    "training_years": "2018 through the year before each validation period",
+    "evaluation_years": [
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "evaluation_target_date_limit": "2024-12-31",
+    "2024_final_origin_date": "2024-12-30",
+    "future_target_exclusion": "The 2024-12-31 origin is excluded because its exact next-day target is dated 2025-01-01. The dataset and saved prediction reference are read only through 2024-12-30 origins.",
+    "one_day_target_purge": "For 2021\u20132023, training origins end December 30 of the prior year; training target dates are verified to precede validation target dates. The 2024 model uses all 2018\u20132023 origins as the existing final-training partition; its last training target is 2024-01-01, before the first 2024 validation target date of 2024-01-02.",
+    "feature_count": 41,
+    "ordered_features": [
+      "aqi_current_day",
+      "aqi_lag_1d",
+      "aqi_lag_2d",
+      "aqi_lag_3d",
+      "aqi_lag_7d",
+      "aqi_rolling_mean_3d",
+      "aqi_rolling_mean_7d",
+      "pm25_mean_origin_day",
+      "pm10_mean_origin_day",
+      "no2_mean_origin_day",
+      "so2_mean_origin_day",
+      "co_mean_origin_day",
+      "ozone_mean_origin_day",
+      "nh3_mean_origin_day",
+      "temperature_mean_origin_day",
+      "humidity_mean_origin_day",
+      "wind_speed_mean_origin_day",
+      "month",
+      "day_of_week",
+      "day_of_year",
+      "aqi_change_1d",
+      "aqi_change_from_rolling_mean_3d",
+      "aqi_relative_change_1d",
+      "pm25_change_1d",
+      "pm25_change_from_rolling_mean_3d",
+      "pm10_change_1d",
+      "pm10_change_from_rolling_mean_3d",
+      "no2_change_1d",
+      "no2_change_from_rolling_mean_3d",
+      "so2_change_1d",
+      "so2_change_from_rolling_mean_3d",
+      "co_change_1d",
+      "co_change_from_rolling_mean_3d",
+      "ozone_change_1d",
+      "ozone_change_from_rolling_mean_3d",
+      "pm25_std_origin_day",
+      "pm10_std_origin_day",
+      "no2_std_origin_day",
+      "so2_std_origin_day",
+      "co_std_origin_day",
+      "ozone_std_origin_day"
+    ],
+    "predictor_target_leakage_check": "Target and target-derived columns are excluded by the existing model pipeline and exact frozen predictor list; only origin-date predictors are passed to XGBoost.",
+    "preprocessing": "Existing numeric passthrough preprocessing; no imputation or scaling. XGBoost native missing-value handling is retained.",
+    "model_parameters": {
+      "n_estimators": 336,
+      "learning_rate": 0.02,
+      "max_depth": 5,
+      "min_child_weight": 8,
+      "subsample": 0.7,
+      "colsample_bytree": 0.6,
+      "reg_lambda": 10,
+      "objective": "reg:squarederror",
+      "eval_metric": "mae",
+      "tree_method": "hist",
+      "random_state": 42,
+      "n_jobs": -1,
+      "reg_alpha": 0.5,
+      "gamma": 0
+    },
+    "boosting_rounds": 336,
+    "tree_shap": {
+      "explainer": "shap.TreeExplainer",
+      "feature_perturbation": "tree_path_dependent",
+      "model_output": "raw",
+      "additivity_tolerance": 0.001,
+      "identity": "expected value + sum of feature SHAP values reconstructs the raw XGBoost prediction."
+    },
+    "2024_saved_prediction_reconstruction": {
+      "rows": 12532,
+      "max_absolute_difference": 0.0,
+      "passed": true,
+      "absolute_tolerance": 1e-05
+    },
+    "2025_or_2026_origin_data_loaded": false,
+    "feature_group_definitions": {
+      "historical_aqi": [
+        "aqi_current_day",
+        "aqi_lag_1d",
+        "aqi_lag_2d",
+        "aqi_lag_3d",
+        "aqi_lag_7d",
+        "aqi_rolling_mean_3d",
+        "aqi_rolling_mean_7d"
+      ],
+      "pollutant_origin_day": [
+        "pm25_mean_origin_day",
+        "pm10_mean_origin_day",
+        "no2_mean_origin_day",
+        "so2_mean_origin_day",
+        "co_mean_origin_day",
+        "ozone_mean_origin_day",
+        "nh3_mean_origin_day"
+      ],
+      "weather_origin_day": [
+        "temperature_mean_origin_day",
+        "humidity_mean_origin_day",
+        "wind_speed_mean_origin_day"
+      ],
+      "calendar": [
+        "month",
+        "day_of_week",
+        "day_of_year"
+      ],
+      "experimental": [
+        "aqi_change_1d",
+        "aqi_change_from_rolling_mean_3d",
+        "aqi_relative_change_1d",
+        "pm25_change_1d",
+        "pm25_change_from_rolling_mean_3d",
+        "pm10_change_1d",
+        "pm10_change_from_rolling_mean_3d",
+        "no2_change_1d",
+        "no2_change_from_rolling_mean_3d",
+        "so2_change_1d",
+        "so2_change_from_rolling_mean_3d",
+        "co_change_1d",
+        "co_change_from_rolling_mean_3d",
+        "ozone_change_1d",
+        "ozone_change_from_rolling_mean_3d",
+        "pm25_std_origin_day",
+        "pm10_std_origin_day",
+        "no2_std_origin_day",
+        "so2_std_origin_day",
+        "co_std_origin_day",
+        "ozone_std_origin_day"
+      ]
+    },
+    "periods": {
+      "2021": {
+        "training_origin_start": "2018-01-01",
+        "training_origin_end": "2020-12-30",
+        "training_target_end": "2020-12-31",
+        "validation_origin_start": "2021-01-01",
+        "validation_origin_end": "2021-12-31",
+        "validation_target_start": "2021-01-02",
+        "validation_target_end": "2022-01-01",
+        "training_rows_with_valid_targets": 34884,
+        "validation_rows_with_valid_targets": 12104,
+        "training_model_parameters": {
+          "n_estimators": 336,
+          "learning_rate": 0.02,
+          "max_depth": 5,
+          "min_child_weight": 8,
+          "subsample": 0.7,
+          "colsample_bytree": 0.6,
+          "reg_lambda": 10,
+          "objective": "reg:squarederror",
+          "eval_metric": "mae",
+          "tree_method": "hist",
+          "random_state": 42,
+          "n_jobs": -1,
+          "reg_alpha": 0.5,
+          "gamma": 0
+        },
+        "boosting_rounds": 336,
+        "prediction_reconstruction_vs_saved_2024": null,
+        "shap_additivity": {
+          "rows": 12104,
+          "feature_count": 41,
+          "max_absolute_error": 0.0006084758788347244,
+          "mean_absolute_error": 8.0023468900037e-05,
+          "atol": 0.001,
+          "passed": true
+        },
+        "severe_rows": 1152,
+        "non_severe_rows": 10952
+      },
+      "2022": {
+        "training_origin_start": "2018-01-01",
+        "training_origin_end": "2021-12-30",
+        "training_target_end": "2021-12-31",
+        "validation_origin_start": "2022-01-01",
+        "validation_origin_end": "2022-12-31",
+        "validation_target_start": "2022-01-02",
+        "validation_target_end": "2023-01-01",
+        "training_rows_with_valid_targets": 46989,
+        "validation_rows_with_valid_targets": 12410,
+        "training_model_parameters": {
+          "n_estimators": 336,
+          "learning_rate": 0.02,
+          "max_depth": 5,
+          "min_child_weight": 8,
+          "subsample": 0.7,
+          "colsample_bytree": 0.6,
+          "reg_lambda": 10,
+          "objective": "reg:squarederror",
+          "eval_metric": "mae",
+          "tree_method": "hist",
+          "random_state": 42,
+          "n_jobs": -1,
+          "reg_alpha": 0.5,
+          "gamma": 0
+        },
+        "boosting_rounds": 336,
+        "prediction_reconstruction_vs_saved_2024": null,
+        "shap_additivity": {
+          "rows": 12410,
+          "feature_count": 41,
+          "max_absolute_error": 0.000570343341678381,
+          "mean_absolute_error": 8.832948747424294e-05,
+          "atol": 0.001,
+          "passed": true
+        },
+        "severe_rows": 703,
+        "non_severe_rows": 11707
+      },
+      "2023": {
+        "training_origin_start": "2018-01-01",
+        "training_origin_end": "2022-12-30",
+        "training_target_end": "2022-12-31",
+        "validation_origin_start": "2023-01-01",
+        "validation_origin_end": "2023-12-31",
+        "validation_target_start": "2023-01-02",
+        "validation_target_end": "2024-01-01",
+        "training_rows_with_valid_targets": 59399,
+        "validation_rows_with_valid_targets": 12236,
+        "training_model_parameters": {
+          "n_estimators": 336,
+          "learning_rate": 0.02,
+          "max_depth": 5,
+          "min_child_weight": 8,
+          "subsample": 0.7,
+          "colsample_bytree": 0.6,
+          "reg_lambda": 10,
+          "objective": "reg:squarederror",
+          "eval_metric": "mae",
+          "tree_method": "hist",
+          "random_state": 42,
+          "n_jobs": -1,
+          "reg_alpha": 0.5,
+          "gamma": 0
+        },
+        "boosting_rounds": 336,
+        "prediction_reconstruction_vs_saved_2024": null,
+        "shap_additivity": {
+          "rows": 12236,
+          "feature_count": 41,
+          "max_absolute_error": 0.0005342215299606323,
+          "mean_absolute_error": 7.776978226829003e-05,
+          "atol": 0.001,
+          "passed": true
+        },
+        "severe_rows": 1081,
+        "non_severe_rows": 11155
+      },
+      "2024": {
+        "training_origin_start": "2018-01-01",
+        "training_origin_end": "2023-12-31",
+        "training_target_end": "2024-01-01",
+        "validation_origin_start": "2024-01-01",
+        "validation_origin_end": "2024-12-30",
+        "validation_target_start": "2024-01-02",
+        "validation_target_end": "2024-12-31",
+        "training_rows_with_valid_targets": 71669,
+        "validation_rows_with_valid_targets": 12532,
+        "training_model_parameters": {
+          "n_estimators": 336,
+          "learning_rate": 0.02,
+          "max_depth": 5,
+          "min_child_weight": 8,
+          "subsample": 0.7,
+          "colsample_bytree": 0.6,
+          "reg_lambda": 10,
+          "objective": "reg:squarederror",
+          "eval_metric": "mae",
+          "tree_method": "hist",
+          "random_state": 42,
+          "n_jobs": -1,
+          "reg_alpha": 0.5,
+          "gamma": 0
+        },
+        "boosting_rounds": 336,
+        "prediction_reconstruction_vs_saved_2024": {
+          "rows": 12532,
+          "max_absolute_difference": 0.0,
+          "passed": true,
+          "absolute_tolerance": 1e-05
+        },
+        "shap_additivity": {
+          "rows": 12532,
+          "feature_count": 41,
+          "max_absolute_error": 0.0005344229284673929,
+          "mean_absolute_error": 8.650873566290117e-05,
+          "atol": 0.001,
+          "passed": true
+        },
+        "severe_rows": 1021,
+        "non_severe_rows": 11511
+      }
+    },
+    "versions": {
+      "shap": "0.54.1",
+      "xgboost": "3.5.0",
+      "scikit_learn": "1.10.0"
+    },
+    "stability_heuristic": "Material mean-absolute-SHAP change is flagged when the maximum year-to-year value divided by the minimum positive value is at least 2; this is descriptive, not a statistical significance test."
+  },
+  "findings": {
+    "median_pairwise_spearman_rank_correlation": 0.9654181184668992,
+    "rank_stability_description": "Feature ranking is comparatively consistent across these years.",
+    "top_features_by_year": {
+      "2021": [
+        {
+          "feature": "aqi_current_day",
+          "mean_abs_shap": 34.16026279687656,
+          "rank": 1
+        },
+        {
+          "feature": "pm25_mean_origin_day",
+          "mean_abs_shap": 28.474585243688974,
+          "rank": 2
+        },
+        {
+          "feature": "aqi_rolling_mean_7d",
+          "mean_abs_shap": 17.246448438971623,
+          "rank": 3
+        },
+        {
+          "feature": "day_of_year",
+          "mean_abs_shap": 11.117365601248574,
+          "rank": 4
+        },
+        {
+          "feature": "pm10_mean_origin_day",
+          "mean_abs_shap": 10.33371821104141,
+          "rank": 5
+        },
+        {
+          "feature": "co_std_origin_day",
+          "mean_abs_shap": 3.740513883339168,
+          "rank": 6
+        },
+        {
+          "feature": "no2_change_1d",
+          "mean_abs_shap": 3.110976313788656,
+          "rank": 7
+        },
+        {
+          "feature": "aqi_lag_1d",
+          "mean_abs_shap": 2.9646167887253725,
+          "rank": 8
+        },
+        {
+          "feature": "aqi_rolling_mean_3d",
+          "mean_abs_shap": 2.6015324502580146,
+          "rank": 9
+        },
+        {
+          "feature": "co_change_1d",
+          "mean_abs_shap": 2.476014021523056,
+          "rank": 10
+        }
+      ],
+      "2022": [
+        {
+          "feature": "pm25_mean_origin_day",
+          "mean_abs_shap": 28.64438232994476,
+          "rank": 1
+        },
+        {
+          "feature": "aqi_current_day",
+          "mean_abs_shap": 27.436187730402068,
+          "rank": 2
+        },
+        {
+          "feature": "aqi_rolling_mean_7d",
+          "mean_abs_shap": 17.28931868965081,
+          "rank": 3
+        },
+        {
+          "feature": "day_of_year",
+          "mean_abs_shap": 10.988777866595672,
+          "rank": 4
+        },
+        {
+          "feature": "pm10_mean_origin_day",
+          "mean_abs_shap": 9.941782102265263,
+          "rank": 5
+        },
+        {
+          "feature": "co_std_origin_day",
+          "mean_abs_shap": 3.7346041402538903,
+          "rank": 6
+        },
+        {
+          "feature": "no2_change_1d",
+          "mean_abs_shap": 3.1455623119115996,
+          "rank": 7
+        },
+        {
+          "feature": "aqi_lag_1d",
+          "mean_abs_shap": 3.0933513785747317,
+          "rank": 8
+        },
+        {
+          "feature": "co_change_1d",
+          "mean_abs_shap": 2.6332448832750472,
+          "rank": 9
+        },
+        {
+          "feature": "aqi_rolling_mean_3d",
+          "mean_abs_shap": 2.53035085070943,
+          "rank": 10
+        }
+      ],
+      "2023": [
+        {
+          "feature": "aqi_current_day",
+          "mean_abs_shap": 31.913793686392733,
+          "rank": 1
+        },
+        {
+          "feature": "pm25_mean_origin_day",
+          "mean_abs_shap": 28.835874659040027,
+          "rank": 2
+        },
+        {
+          "feature": "aqi_rolling_mean_7d",
+          "mean_abs_shap": 17.273879620901468,
+          "rank": 3
+        },
+        {
+          "feature": "pm10_mean_origin_day",
+          "mean_abs_shap": 10.162372914306179,
+          "rank": 4
+        },
+        {
+          "feature": "day_of_year",
+          "mean_abs_shap": 9.379504472261232,
+          "rank": 5
+        },
+        {
+          "feature": "co_std_origin_day",
+          "mean_abs_shap": 3.860653657697158,
+          "rank": 6
+        },
+        {
+          "feature": "aqi_lag_1d",
+          "mean_abs_shap": 3.187939173405492,
+          "rank": 7
+        },
+        {
+          "feature": "no2_change_1d",
+          "mean_abs_shap": 3.0158356842755127,
+          "rank": 8
+        },
+        {
+          "feature": "co_change_1d",
+          "mean_abs_shap": 2.59391578283796,
+          "rank": 9
+        },
+        {
+          "feature": "aqi_rolling_mean_3d",
+          "mean_abs_shap": 2.048788711479914,
+          "rank": 10
+        }
+      ],
+      "2024": [
+        {
+          "feature": "pm25_mean_origin_day",
+          "mean_abs_shap": 32.20189597401078,
+          "rank": 1
+        },
+        {
+          "feature": "aqi_current_day",
+          "mean_abs_shap": 27.26481853955475,
+          "rank": 2
+        },
+        {
+          "feature": "aqi_rolling_mean_7d",
+          "mean_abs_shap": 16.6549452456849,
+          "rank": 3
+        },
+        {
+          "feature": "pm10_mean_origin_day",
+          "mean_abs_shap": 10.863202627949832,
+          "rank": 4
+        },
+        {
+          "feature": "day_of_year",
+          "mean_abs_shap": 9.517872804361227,
+          "rank": 5
+        },
+        {
+          "feature": "aqi_rolling_mean_3d",
+          "mean_abs_shap": 4.067673324659333,
+          "rank": 6
+        },
+        {
+          "feature": "co_std_origin_day",
+          "mean_abs_shap": 3.5146343106791766,
+          "rank": 7
+        },
+        {
+          "feature": "no2_change_1d",
+          "mean_abs_shap": 3.4702389646246514,
+          "rank": 8
+        },
+        {
+          "feature": "co_change_1d",
+          "mean_abs_shap": 2.7250367876403407,
+          "rank": 9
+        },
+        {
+          "feature": "humidity_mean_origin_day",
+          "mean_abs_shap": 1.5958280263495024,
+          "rank": 10
+        }
+      ]
+    },
+    "key_feature_consistency": [
+      {
+        "feature": "pm25_mean_origin_day",
+        "mean_abs_shap_2021": 28.474585243688974,
+        "mean_abs_shap_2022": 28.64438232994476,
+        "mean_abs_shap_2023": 28.835874659040027,
+        "mean_abs_shap_2024": 32.20189597401078,
+        "rank_2021": 2,
+        "rank_2022": 1,
+        "rank_2023": 2,
+        "rank_2024": 1,
+        "mean_rank": 1.5,
+        "rank_range": 1,
+        "importance_max_to_min_ratio": 1.130899561781955,
+        "material_importance_change": false
+      },
+      {
+        "feature": "aqi_current_day",
+        "mean_abs_shap_2021": 34.16026279687656,
+        "mean_abs_shap_2022": 27.436187730402068,
+        "mean_abs_shap_2023": 31.913793686392733,
+        "mean_abs_shap_2024": 27.26481853955475,
+        "rank_2021": 1,
+        "rank_2022": 2,
+        "rank_2023": 1,
+        "rank_2024": 2,
+        "mean_rank": 1.5,
+        "rank_range": 1,
+        "importance_max_to_min_ratio": 1.2529062956101529,
+        "material_importance_change": false
+      },
+      {
+        "feature": "day_of_year",
+        "mean_abs_shap_2021": 11.117365601248574,
+        "mean_abs_shap_2022": 10.988777866595672,
+        "mean_abs_shap_2023": 9.379504472261232,
+        "mean_abs_shap_2024": 9.517872804361227,
+        "rank_2021": 4,
+        "rank_2022": 4,
+        "rank_2023": 5,
+        "rank_2024": 5,
+        "mean_rank": 4.5,
+        "rank_range": 1,
+        "importance_max_to_min_ratio": 1.1852828296128926,
+        "material_importance_change": false
+      }
+    ],
+    "material_importance_change_count": 8,
+    "material_importance_changes": [
+      {
+        "feature": "so2_change_from_rolling_mean_3d",
+        "mean_rank": 33.5,
+        "rank_range": 4,
+        "importance_max_to_min_ratio": 3.3556629215580633
+      },
+      {
+        "feature": "aqi_lag_7d",
+        "mean_rank": 21.5,
+        "rank_range": 13,
+        "importance_max_to_min_ratio": 3.2803675778068015
+      },
+      {
+        "feature": "co_mean_origin_day",
+        "mean_rank": 33.75,
+        "rank_range": 4,
+        "importance_max_to_min_ratio": 3.127882424058268
+      },
+      {
+        "feature": "so2_std_origin_day",
+        "mean_rank": 39.5,
+        "rank_range": 3,
+        "importance_max_to_min_ratio": 3.06134872093254
+      },
+      {
+        "feature": "nh3_mean_origin_day",
+        "mean_rank": 36.0,
+        "rank_range": 8,
+        "importance_max_to_min_ratio": 2.73667005724311
+      },
+      {
+        "feature": "aqi_lag_3d",
+        "mean_rank": 27.75,
+        "rank_range": 6,
+        "importance_max_to_min_ratio": 2.177382529590219
+      },
+      {
+        "feature": "ozone_change_from_rolling_mean_3d",
+        "mean_rank": 31.5,
+        "rank_range": 4,
+        "importance_max_to_min_ratio": 2.044118363319123
+      },
+      {
+        "feature": "aqi_lag_1d",
+        "mean_rank": 8.5,
+        "rank_range": 4,
+        "importance_max_to_min_ratio": 2.020422040213388
+      }
+    ],
+    "severe_observations_by_year": {
+      "2021": 1152,
+      "2022": 703,
+      "2023": 1081,
+      "2024": 1021
+    },
+    "feature_group_shares": [
+      {
+        "year": 2021,
+        "cohort": "all",
+        "feature_group": "historical_aqi",
+        "feature_count": 7,
+        "observations": 12104,
+        "mean_absolute_shap_sum": 61.830297164332684,
+        "share_of_total_mean_absolute_shap_percent": 43.29224600043611,
+        "mean_signed_shap_sum": -0.20791121266870852
+      },
+      {
+        "year": 2021,
+        "cohort": "all",
+        "feature_group": "pollutant_origin_day",
+        "feature_count": 7,
+        "observations": 12104,
+        "mean_absolute_shap_sum": 39.494175322843525,
+        "share_of_total_mean_absolute_shap_percent": 27.652973252200418,
+        "mean_signed_shap_sum": -0.6227649804077019
+      },
+      {
+        "year": 2021,
+        "cohort": "all",
+        "feature_group": "weather_origin_day",
+        "feature_count": 3,
+        "observations": 12104,
+        "mean_absolute_shap_sum": 5.234549141818469,
+        "share_of_total_mean_absolute_shap_percent": 3.6651188744359104,
+        "mean_signed_shap_sum": -0.614015665490339
+      },
+      {
+        "year": 2021,
+        "cohort": "all",
+        "feature_group": "calendar",
+        "feature_count": 3,
+        "observations": 12104,
+        "mean_absolute_shap_sum": 14.019904471026823,
+        "share_of_total_mean_absolute_shap_percent": 9.816435972305714,
+        "mean_signed_shap_sum": 0.22169414180127917
+      },
+      {
+        "year": 2021,
+        "cohort": "all",
+        "feature_group": "experimental",
+        "feature_count": 21,
+        "observations": 12104,
+        "mean_absolute_shap_sum": 22.241793258613402,
+        "share_of_total_mean_absolute_shap_percent": 15.573225900621873,
+        "mean_signed_shap_sum": 0.15117055634135917
+      },
+      {
+        "year": 2022,
+        "cohort": "all",
+        "feature_group": "historical_aqi",
+        "feature_count": 7,
+        "observations": 12410,
+        "mean_absolute_shap_sum": 53.63429848273309,
+        "share_of_total_mean_absolute_shap_percent": 40.02847716093804,
+        "mean_signed_shap_sum": 1.8600928711722358
+      },
+      {
+        "year": 2022,
+        "cohort": "all",
+        "feature_group": "pollutant_origin_day",
+        "feature_count": 7,
+        "observations": 12410,
+        "mean_absolute_shap_sum": 39.215716998465446,
+        "share_of_total_mean_absolute_shap_percent": 29.26756714694878,
+        "mean_signed_shap_sum": 0.7874695262957171
+      },
+      {
+        "year": 2022,
+        "cohort": "all",
+        "feature_group": "weather_origin_day",
+        "feature_count": 3,
+        "observations": 12410,
+        "mean_absolute_shap_sum": 4.4666547195648665,
+        "share_of_total_mean_absolute_shap_percent": 3.333564369923822,
+        "mean_signed_shap_sum": -0.20937973046314048
+      },
+      {
+        "year": 2022,
+        "cohort": "all",
+        "feature_group": "calendar",
+        "feature_count": 3,
+        "observations": 12410,
+        "mean_absolute_shap_sum": 14.024729068635159,
+        "share_of_total_mean_absolute_shap_percent": 10.46696914275738,
+        "mean_signed_shap_sum": -0.5854130356828757
+      },
+      {
+        "year": 2022,
+        "cohort": "all",
+        "feature_group": "experimental",
+        "feature_count": 21,
+        "observations": 12410,
+        "mean_absolute_shap_sum": 22.64895531514296,
+        "share_of_total_mean_absolute_shap_percent": 16.903422179431992,
+        "mean_signed_shap_sum": 0.03979695747142882
+      },
+      {
+        "year": 2023,
+        "cohort": "all",
+        "feature_group": "historical_aqi",
+        "feature_count": 7,
+        "observations": 12236,
+        "mean_absolute_shap_sum": 57.153397107386326,
+        "share_of_total_mean_absolute_shap_percent": 42.52313920288816,
+        "mean_signed_shap_sum": -1.582372401675605
+      },
+      {
+        "year": 2023,
+        "cohort": "all",
+        "feature_group": "pollutant_origin_day",
+        "feature_count": 7,
+        "observations": 12236,
+        "mean_absolute_shap_sum": 39.52305926675138,
+        "share_of_total_mean_absolute_shap_percent": 29.405855749331593,
+        "mean_signed_shap_sum": -0.2853394500822095
+      },
+      {
+        "year": 2023,
+        "cohort": "all",
+        "feature_group": "weather_origin_day",
+        "feature_count": 3,
+        "observations": 12236,
+        "mean_absolute_shap_sum": 4.132155744815491,
+        "share_of_total_mean_absolute_shap_percent": 3.0743970234114855,
+        "mean_signed_shap_sum": -0.13509049170094573
+      },
+      {
+        "year": 2023,
+        "cohort": "all",
+        "feature_group": "calendar",
+        "feature_count": 3,
+        "observations": 12236,
+        "mean_absolute_shap_sum": 11.827878762890535,
+        "share_of_total_mean_absolute_shap_percent": 8.80015118198946,
+        "mean_signed_shap_sum": 0.33449600303596055
+      },
+      {
+        "year": 2023,
+        "cohort": "all",
+        "feature_group": "experimental",
+        "feature_count": 21,
+        "observations": 12236,
+        "mean_absolute_shap_sum": 21.768913278685627,
+        "share_of_total_mean_absolute_shap_percent": 16.196456842379312,
+        "mean_signed_shap_sum": -1.2264937024744544
+      },
+      {
+        "year": 2024,
+        "cohort": "all",
+        "feature_group": "historical_aqi",
+        "feature_count": 7,
+        "observations": 12532,
+        "mean_absolute_shap_sum": 52.11149036611159,
+        "share_of_total_mean_absolute_shap_percent": 38.808631477037956,
+        "mean_signed_shap_sum": 0.3936104284904312
+      },
+      {
+        "year": 2024,
+        "cohort": "all",
+        "feature_group": "pollutant_origin_day",
+        "feature_count": 7,
+        "observations": 12532,
+        "mean_absolute_shap_sum": 43.64008498781421,
+        "share_of_total_mean_absolute_shap_percent": 32.49978006808388,
+        "mean_signed_shap_sum": 0.46431091662732765
+      },
+      {
+        "year": 2024,
+        "cohort": "all",
+        "feature_group": "weather_origin_day",
+        "feature_count": 3,
+        "observations": 12532,
+        "mean_absolute_shap_sum": 4.565616179465687,
+        "share_of_total_mean_absolute_shap_percent": 3.400119906946866,
+        "mean_signed_shap_sum": 0.16824361010652236
+      },
+      {
+        "year": 2024,
+        "cohort": "all",
+        "feature_group": "calendar",
+        "feature_count": 3,
+        "observations": 12532,
+        "mean_absolute_shap_sum": 12.097375208454677,
+        "share_of_total_mean_absolute_shap_percent": 9.00919495884693,
+        "mean_signed_shap_sum": -0.05283012157128786
+      },
+      {
+        "year": 2024,
+        "cohort": "all",
+        "feature_group": "experimental",
+        "feature_count": 21,
+        "observations": 12532,
+        "mean_absolute_shap_sum": 21.8635265141466,
+        "share_of_total_mean_absolute_shap_percent": 16.28227358908438,
+        "mean_signed_shap_sum": -0.877903737329736
+      }
+    ],
+    "feature_group_share_ranges": [
+      {
+        "cohort": "all",
+        "feature_group": "calendar",
+        "minimum_share_percent": 8.80015118198946,
+        "maximum_share_percent": 10.46696914275738,
+        "range_percentage_points": 1.6668179607679203
+      },
+      {
+        "cohort": "all",
+        "feature_group": "experimental",
+        "minimum_share_percent": 15.573225900621873,
+        "maximum_share_percent": 16.903422179431992,
+        "range_percentage_points": 1.330196278810119
+      },
+      {
+        "cohort": "all",
+        "feature_group": "historical_aqi",
+        "minimum_share_percent": 38.808631477037956,
+        "maximum_share_percent": 43.29224600043611,
+        "range_percentage_points": 4.483614523398153
+      },
+      {
+        "cohort": "all",
+        "feature_group": "pollutant_origin_day",
+        "minimum_share_percent": 27.652973252200418,
+        "maximum_share_percent": 32.49978006808388,
+        "range_percentage_points": 4.846806815883461
+      },
+      {
+        "cohort": "all",
+        "feature_group": "weather_origin_day",
+        "minimum_share_percent": 3.0743970234114855,
+        "maximum_share_percent": 3.6651188744359104,
+        "range_percentage_points": 0.590721851024425
+      },
+      {
+        "cohort": "non_severe",
+        "feature_group": "calendar",
+        "minimum_share_percent": 8.89273568658464,
+        "maximum_share_percent": 10.56455504013805,
+        "range_percentage_points": 1.6718193535534098
+      },
+      {
+        "cohort": "non_severe",
+        "feature_group": "experimental",
+        "minimum_share_percent": 15.85602943158038,
+        "maximum_share_percent": 17.31059145998405,
+        "range_percentage_points": 1.4545620284036698
+      },
+      {
+        "cohort": "non_severe",
+        "feature_group": "historical_aqi",
+        "minimum_share_percent": 38.40693935611136,
+        "maximum_share_percent": 43.238041763741776,
+        "range_percentage_points": 4.831102407630418
+      },
+      {
+        "cohort": "non_severe",
+        "feature_group": "pollutant_origin_day",
+        "minimum_share_percent": 27.249063648100552,
+        "maximum_share_percent": 32.20360487628863,
+        "range_percentage_points": 4.954541228188077
+      },
+      {
+        "cohort": "non_severe",
+        "feature_group": "weather_origin_day",
+        "minimum_share_percent": 3.051671326771157,
+        "maximum_share_percent": 3.7268785247986096,
+        "range_percentage_points": 0.6752071980274525
+      },
+      {
+        "cohort": "severe",
+        "feature_group": "calendar",
+        "minimum_share_percent": 7.597131568613626,
+        "maximum_share_percent": 9.53678566536127,
+        "range_percentage_points": 1.9396540967476446
+      },
+      {
+        "cohort": "severe",
+        "feature_group": "experimental",
+        "minimum_share_percent": 12.76547480003548,
+        "maximum_share_percent": 14.04368346082163,
+        "range_percentage_points": 1.2782086607861487
+      },
+      {
+        "cohort": "severe",
+        "feature_group": "historical_aqi",
+        "minimum_share_percent": 41.24150813623739,
+        "maximum_share_percent": 43.80752444600844,
+        "range_percentage_points": 2.566016309771051
+      },
+      {
+        "cohort": "severe",
+        "feature_group": "pollutant_origin_day",
+        "minimum_share_percent": 29.837517692716176,
+        "maximum_share_percent": 34.29358600455686,
+        "range_percentage_points": 4.456068311840681
+      },
+      {
+        "cohort": "severe",
+        "feature_group": "weather_origin_day",
+        "minimum_share_percent": 3.201793932298476,
+        "maximum_share_percent": 3.331091905335474,
+        "range_percentage_points": 0.12929797303699786
+      }
+    ],
+    "interpretation_limits": [
+      "SHAP describes how each fitted model uses its inputs; it does not identify causes of pollution.",
+      "Correlated predictors may share or redistribute SHAP attribution, so per-feature ranks can move even when predictive information is similar.",
+      "Validation periods differ in target, predictor, station and missingness distributions; attribution changes can reflect those cohort differences.",
+      "Importance stability does not prove calibration, accuracy, transportability or model reliability.",
+      "Severe target category is capped at AQI 500 and may contain relatively few observations in some years."
+    ]
+  },
+  "outputs": {
+    "directory": "./reports/interpretability/shap/temporal_stability",
+    "feature_importance": "./reports/interpretability/shap/temporal_stability/feature_importance_by_year.csv",
+    "rank_correlations": "./reports/interpretability/shap/temporal_stability/spearman_rank_correlations.csv",
+    "top_feature_overlap": "./reports/interpretability/shap/temporal_stability/top_feature_overlap.csv",
+    "feature_group_shares": "./reports/interpretability/shap/temporal_stability/feature_group_attribution_shares.csv",
+    "importance_stability": "./reports/interpretability/shap/temporal_stability/feature_importance_stability.csv",
+    "validation_cohorts": "./reports/interpretability/shap/temporal_stability/validation_cohort_summary.csv",
+    "numerical_shap_values": "./reports/interpretability/shap/temporal_stability/temporal_shap_values.csv",
+    "plots": [
+      "./reports/interpretability/shap/temporal_stability/plots/feature_importance_heatmap.png",
+      "./reports/interpretability/shap/temporal_stability/plots/key_feature_importance_by_year.png",
+      "./reports/interpretability/shap/temporal_stability/plots/feature_group_shares_by_year.png"
+    ]
+  }
+}

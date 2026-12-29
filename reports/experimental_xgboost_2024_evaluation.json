@@ -1,0 +1,500 @@
+{
+  "objective": "Compare XGBoost using the same 41 predictors as experimental Random Forest to isolate the expanded feature representation.",
+  "evaluation_period": "2024 validation only.",
+  "model_selection_policy": {
+    "training_period": "2018\u20132023 only",
+    "validation_2024_used_for_hyperparameter_tuning": false,
+    "test_2025_used": false,
+    "forward_2026_used": false,
+    "hyperparameter_tuning_performed": false
+  },
+  "feature_set": {
+    "count": 41,
+    "features": [
+      "aqi_current_day",
+      "aqi_lag_1d",
+      "aqi_lag_2d",
+      "aqi_lag_3d",
+      "aqi_lag_7d",
+      "aqi_rolling_mean_3d",
+      "aqi_rolling_mean_7d",
+      "pm25_mean_origin_day",
+      "pm10_mean_origin_day",
+      "no2_mean_origin_day",
+      "so2_mean_origin_day",
+      "co_mean_origin_day",
+      "ozone_mean_origin_day",
+      "nh3_mean_origin_day",
+      "temperature_mean_origin_day",
+      "humidity_mean_origin_day",
+      "wind_speed_mean_origin_day",
+      "month",
+      "day_of_week",
+      "day_of_year",
+      "aqi_change_1d",
+      "aqi_change_from_rolling_mean_3d",
+      "aqi_relative_change_1d",
+      "pm25_change_1d",
+      "pm25_change_from_rolling_mean_3d",
+      "pm10_change_1d",
+      "pm10_change_from_rolling_mean_3d",
+      "no2_change_1d",
+      "no2_change_from_rolling_mean_3d",
+      "so2_change_1d",
+      "so2_change_from_rolling_mean_3d",
+      "co_change_1d",
+      "co_change_from_rolling_mean_3d",
+      "ozone_change_1d",
+      "ozone_change_from_rolling_mean_3d",
+      "pm25_std_origin_day",
+      "pm10_std_origin_day",
+      "no2_std_origin_day",
+      "so2_std_origin_day",
+      "co_std_origin_day",
+      "ozone_std_origin_day"
+    ],
+    "original_feature_count": 20,
+    "experimental_feature_count": 21,
+    "target_column_excluded": true
+  },
+  "training": {
+    "valid_target_rows": 71669,
+    "baseline_model_training_rows": 71669,
+    "date_range": {
+      "start": "2018-01-01",
+      "end": "2023-12-31"
+    },
+    "xgboost_configuration": {
+      "n_estimators": 600,
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "min_child_weight": 3,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 1.0,
+      "objective": "reg:squarederror",
+      "eval_metric": "mae",
+      "tree_method": "hist",
+      "random_state": 42,
+      "n_jobs": -1,
+      "xgboost_version": "3.5.0",
+      "scikit_learn_version": "1.10.0"
+    },
+    "random_forest_configuration": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_split": 2,
+      "min_samples_leaf": 2,
+      "max_features": 1.0,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "linear_regression_configuration": {
+      "estimator": "sklearn.linear_model.LinearRegression",
+      "preprocessing": [
+        "SimpleImputer(strategy='median', keep_empty_features=True)",
+        "StandardScaler()"
+      ]
+    },
+    "preprocessing_scope": "XGBoost passes numeric predictors through with NaN preserved; Random Forest/Linear Regression median imputers fit on training rows only.",
+    "xgboost_infinite_value_handling": {
+      "training": {
+        "non_finite_targets_excluded": 0,
+        "infinite_predictor_values_converted_to_missing": {
+          "aqi_current_day": 0,
+          "aqi_lag_1d": 0,
+          "aqi_lag_2d": 0,
+          "aqi_lag_3d": 0,
+          "aqi_lag_7d": 0,
+          "aqi_rolling_mean_3d": 0,
+          "aqi_rolling_mean_7d": 0,
+          "pm25_mean_origin_day": 0,
+          "pm10_mean_origin_day": 0,
+          "no2_mean_origin_day": 0,
+          "so2_mean_origin_day": 0,
+          "co_mean_origin_day": 0,
+          "ozone_mean_origin_day": 0,
+          "nh3_mean_origin_day": 0,
+          "temperature_mean_origin_day": 0,
+          "humidity_mean_origin_day": 0,
+          "wind_speed_mean_origin_day": 0,
+          "month": 0,
+          "day_of_week": 0,
+          "day_of_year": 0,
+          "aqi_change_1d": 0,
+          "aqi_change_from_rolling_mean_3d": 0,
+          "aqi_relative_change_1d": 0,
+          "pm25_change_1d": 0,
+          "pm25_change_from_rolling_mean_3d": 0,
+          "pm10_change_1d": 0,
+          "pm10_change_from_rolling_mean_3d": 0,
+          "no2_change_1d": 0,
+          "no2_change_from_rolling_mean_3d": 0,
+          "so2_change_1d": 0,
+          "so2_change_from_rolling_mean_3d": 0,
+          "co_change_1d": 0,
+          "co_change_from_rolling_mean_3d": 0,
+          "ozone_change_1d": 0,
+          "ozone_change_from_rolling_mean_3d": 0,
+          "pm25_std_origin_day": 0,
+          "pm10_std_origin_day": 0,
+          "no2_std_origin_day": 0,
+          "so2_std_origin_day": 0,
+          "co_std_origin_day": 0,
+          "ozone_std_origin_day": 0
+        },
+        "infinite_predictor_values_converted_count": 0
+      },
+      "validation": {
+        "non_finite_targets_excluded": 0,
+        "infinite_predictor_values_converted_to_missing": {
+          "aqi_current_day": 0,
+          "aqi_lag_1d": 0,
+          "aqi_lag_2d": 0,
+          "aqi_lag_3d": 0,
+          "aqi_lag_7d": 0,
+          "aqi_rolling_mean_3d": 0,
+          "aqi_rolling_mean_7d": 0,
+          "pm25_mean_origin_day": 0,
+          "pm10_mean_origin_day": 0,
+          "no2_mean_origin_day": 0,
+          "so2_mean_origin_day": 0,
+          "co_mean_origin_day": 0,
+          "ozone_mean_origin_day": 0,
+          "nh3_mean_origin_day": 0,
+          "temperature_mean_origin_day": 0,
+          "humidity_mean_origin_day": 0,
+          "wind_speed_mean_origin_day": 0,
+          "month": 0,
+          "day_of_week": 0,
+          "day_of_year": 0,
+          "aqi_change_1d": 0,
+          "aqi_change_from_rolling_mean_3d": 0,
+          "aqi_relative_change_1d": 0,
+          "pm25_change_1d": 0,
+          "pm25_change_from_rolling_mean_3d": 0,
+          "pm10_change_1d": 0,
+          "pm10_change_from_rolling_mean_3d": 0,
+          "no2_change_1d": 0,
+          "no2_change_from_rolling_mean_3d": 0,
+          "so2_change_1d": 0,
+          "so2_change_from_rolling_mean_3d": 0,
+          "co_change_1d": 0,
+          "co_change_from_rolling_mean_3d": 0,
+          "ozone_change_1d": 0,
+          "ozone_change_from_rolling_mean_3d": 0,
+          "pm25_std_origin_day": 0,
+          "pm10_std_origin_day": 0,
+          "no2_std_origin_day": 0,
+          "so2_std_origin_day": 0,
+          "co_std_origin_day": 0,
+          "ozone_std_origin_day": 0
+        },
+        "infinite_predictor_values_converted_count": 0
+      },
+      "infinite_predictors_converted_to_nan": true,
+      "target_imputation": false
+    }
+  },
+  "validation_cohorts": {
+    "total_rows_in_2024_date_range": 13176,
+    "full_valid_target": {
+      "evaluated_rows": 12567,
+      "valid_target_rows": 12567,
+      "coverage_percent": 100.0,
+      "models": {
+        "experimental_xgboost": {
+          "valid_target_rows": 12567,
+          "evaluated_rows": 12567,
+          "missing_or_invalid_prediction_rows": 0,
+          "evaluation_coverage_percent": 100.0,
+          "metrics": {
+            "mae": 39.64638466564242,
+            "rmse": 55.23984009014978,
+            "r2": 0.8139868746091324
+          },
+          "mean_prediction_error": 0.8832768189302885,
+          "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+        },
+        "experimental_random_forest": {
+          "valid_target_rows": 12567,
+          "evaluated_rows": 12567,
+          "missing_or_invalid_prediction_rows": 0,
+          "evaluation_coverage_percent": 100.0,
+          "metrics": {
+            "mae": 39.02278169215481,
+            "rmse": 54.73131222403806,
+            "r2": 0.8173959161738859
+          },
+          "mean_prediction_error": 0.9970798962600209,
+          "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+        },
+        "baseline_random_forest": {
+          "valid_target_rows": 12567,
+          "evaluated_rows": 12567,
+          "missing_or_invalid_prediction_rows": 0,
+          "evaluation_coverage_percent": 100.0,
+          "metrics": {
+            "mae": 39.68479101338367,
+            "rmse": 55.31224026867535,
+            "r2": 0.8134989583158376
+          },
+          "mean_prediction_error": 1.769899425729799,
+          "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+        },
+        "linear_regression": {
+          "valid_target_rows": 12567,
+          "evaluated_rows": 12567,
+          "missing_or_invalid_prediction_rows": 0,
+          "evaluation_coverage_percent": 100.0,
+          "metrics": {
+            "mae": 40.561909381941874,
+            "rmse": 57.097705841856,
+            "r2": 0.801264211551793
+          },
+          "mean_prediction_error": 1.011052867700523,
+          "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+        }
+      }
+    },
+    "shared_all_models": {
+      "evaluated_rows": 12337,
+      "valid_target_rows": 12567,
+      "excluded_rows": 230,
+      "coverage_percent_of_valid_target_cohort": 98.16980981936818,
+      "within_cohort_coverage_percent": 100.0,
+      "station_date_and_actual_values_verified": true,
+      "models": {
+        "experimental_xgboost": {
+          "valid_target_rows": 12337,
+          "evaluated_rows": 12337,
+          "missing_or_invalid_prediction_rows": 0,
+          "evaluation_coverage_percent": 100.0,
+          "metrics": {
+            "mae": 39.52609462382756,
+            "rmse": 55.037924557487436,
+            "r2": 0.8161386714870773
+          },
+          "mean_prediction_error": 0.7097437979585983,
+          "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+        },
+        "experimental_random_forest": {
+          "valid_target_rows": 12337,
+          "evaluated_rows": 12337,
+          "missing_or_invalid_prediction_rows": 0,
+          "evaluation_coverage_percent": 100.0,
+          "metrics": {
+            "mae": 38.900614346106714,
+            "rmse": 54.54745999287035,
+            "r2": 0.8194009915599453
+          },
+          "mean_prediction_error": 0.8605529831227775,
+          "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+        },
+        "baseline_random_forest": {
+          "valid_target_rows": 12337,
+          "evaluated_rows": 12337,
+          "missing_or_invalid_prediction_rows": 0,
+          "evaluation_coverage_percent": 100.0,
+          "metrics": {
+            "mae": 39.555837548924316,
+            "rmse": 55.111429041649,
+            "r2": 0.8156472410133468
+          },
+          "mean_prediction_error": 1.59233554685946,
+          "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+        },
+        "linear_regression": {
+          "valid_target_rows": 12337,
+          "evaluated_rows": 12337,
+          "missing_or_invalid_prediction_rows": 0,
+          "evaluation_coverage_percent": 100.0,
+          "metrics": {
+            "mae": 40.19719804261968,
+            "rmse": 56.75743150187326,
+            "r2": 0.8044707366706576
+          },
+          "mean_prediction_error": 0.8909528925484589,
+          "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+        }
+      }
+    },
+    "audit_check": {
+      "training": {
+        "valid_target_rows": 71669,
+        "date_range": {
+          "start": "2018-01-01",
+          "end": "2023-12-31"
+        },
+        "matches_model_data_audit": true
+      },
+      "validation": {
+        "valid_target_rows": 12567,
+        "date_range": {
+          "start": "2024-01-01",
+          "end": "2024-12-31"
+        },
+        "matches_model_data_audit": true
+      }
+    }
+  },
+  "paired_experimental_xgboost_vs_experimental_random_forest": {
+    "paired_observations": 12337,
+    "experimental_improves": 6018,
+    "experimental_worsens": 6319,
+    "ties_within_1e-12_aqi_points": 0,
+    "mean_absolute_error_change_experimental_minus_baseline": 0.6254802777208482,
+    "median_absolute_error_change_experimental_minus_baseline": 0.24835363833545898,
+    "absolute_error_change_convention": "Negative means the experimental model has lower absolute error."
+  },
+  "severe_events": {
+    "category_definition": "CPCB Severe continuous AQI interval: >400 and <=500; exact 400 belongs to Very Poor.",
+    "full_valid_target_count": 1021,
+    "shared_cohort_count": 1015,
+    "full_cohort_metrics": {
+      "experimental_xgboost": {
+        "valid_target_rows": 1021,
+        "evaluated_rows": 1021,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 80.1207283012547,
+          "rmse": 97.77557061635501,
+          "r2": 0.0
+        },
+        "mean_prediction_error": -79.74337196163286,
+        "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+      },
+      "experimental_random_forest": {
+        "valid_target_rows": 1021,
+        "evaluated_rows": 1021,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 82.18575691600535,
+          "rmse": 98.62875415954002,
+          "r2": 0.0
+        },
+        "mean_prediction_error": -82.18575691600535,
+        "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+      },
+      "baseline_random_forest": {
+        "valid_target_rows": 1021,
+        "evaluated_rows": 1021,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 83.41818671109486,
+          "rmse": 98.6767719382811,
+          "r2": 0.0
+        },
+        "mean_prediction_error": -83.41818671109486,
+        "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+      },
+      "linear_regression": {
+        "valid_target_rows": 1021,
+        "evaluated_rows": 1021,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 79.45670887174914,
+          "rmse": 101.10071338455228,
+          "r2": 0.0
+        },
+        "mean_prediction_error": -72.06602550246178,
+        "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+      }
+    },
+    "shared_cohort_metrics": {
+      "experimental_xgboost": {
+        "valid_target_rows": 1015,
+        "evaluated_rows": 1015,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 79.9320432465652,
+          "rmse": 97.44714528667079,
+          "r2": 0.0
+        },
+        "mean_prediction_error": -79.55245622907366,
+        "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+      },
+      "experimental_random_forest": {
+        "valid_target_rows": 1015,
+        "evaluated_rows": 1015,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 81.99675437539918,
+          "rmse": 98.3271632803686,
+          "r2": 0.0
+        },
+        "mean_prediction_error": -81.99675437539918,
+        "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+      },
+      "baseline_random_forest": {
+        "valid_target_rows": 1015,
+        "evaluated_rows": 1015,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 83.30723489295754,
+          "rmse": 98.49244048376119,
+          "r2": 0.0
+        },
+        "mean_prediction_error": -83.30723489295754,
+        "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+      },
+      "linear_regression": {
+        "valid_target_rows": 1015,
+        "evaluated_rows": 1015,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 78.84696415702504,
+          "rmse": 100.37575117596454,
+          "r2": 0.0
+        },
+        "mean_prediction_error": -71.41259201905224,
+        "mean_prediction_error_convention": "predicted_aqi - actual_aqi; positive is overprediction, negative is underprediction."
+      }
+    }
+  },
+  "group_consistency_shared_cohort": {
+    "category": {
+      "groups_with_lower_experimental_xgboost_mae": 4,
+      "groups_with_higher_experimental_xgboost_mae": 2,
+      "groups_with_equal_mae": 0,
+      "total_groups": 6,
+      "interpretation": "Descriptive group counts only; they do not establish causal feature effects or model superiority outside this validation cohort."
+    },
+    "station": {
+      "groups_with_lower_experimental_xgboost_mae": 7,
+      "groups_with_higher_experimental_xgboost_mae": 29,
+      "groups_with_equal_mae": 0,
+      "total_groups": 36,
+      "interpretation": "Descriptive group counts only; they do not establish causal feature effects or model superiority outside this validation cohort."
+    },
+    "target_month": {
+      "groups_with_lower_experimental_xgboost_mae": 5,
+      "groups_with_higher_experimental_xgboost_mae": 7,
+      "groups_with_equal_mae": 0,
+      "total_groups": 12,
+      "interpretation": "Descriptive group counts only; they do not establish causal feature effects or model superiority outside this validation cohort."
+    },
+    "interpretation": "Descriptive MAE comparisons on groups with observations; no causal claims are made."
+  },
+  "diagnostic_csvs": {
+    "aqi_category_performance.csv": "./reports/diagnostics/experimental_xgboost_2024/aqi_category_performance.csv",
+    "station_performance.csv": "./reports/diagnostics/experimental_xgboost_2024/station_performance.csv",
+    "monthly_performance.csv": "./reports/diagnostics/experimental_xgboost_2024/monthly_performance.csv",
+    "paired_xgboost_random_forest_errors.csv": "./reports/diagnostics/experimental_xgboost_2024/paired_xgboost_random_forest_errors.csv"
+  },
+  "prediction_output": "./data/processed/experimental_xgboost_validation_predictions.parquet",
+  "limitations": [
+    "This is one fixed-configuration validation experiment; no hyperparameter tuning was performed.",
+    "2025 and 2026 were not loaded for model training, validation, or feature selection.",
+    "XGBoost handles predictor NaN natively; only infinite predictor values, if any, are converted to NaN and counted.",
+    "Group metrics and model-specific feature comparisons are descriptive, not causal."
+  ]
+}

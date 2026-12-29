@@ -1,0 +1,107 @@
+{
+  "model": "XGBRegressor",
+  "importance_type": "gain",
+  "importance_interpretation": "Gain importance describes model-specific predictive contribution; it does not establish causation or scientific importance.",
+  "features": [
+    {
+      "feature": "pm25_mean_origin_day",
+      "gain_importance": 2148327.5,
+      "rank": 1
+    },
+    {
+      "feature": "aqi_current_day",
+      "gain_importance": 1768363.25,
+      "rank": 2
+    },
+    {
+      "feature": "aqi_rolling_mean_7d",
+      "gain_importance": 220746.34375,
+      "rank": 3
+    },
+    {
+      "feature": "pm10_mean_origin_day",
+      "gain_importance": 158928.78125,
+      "rank": 4
+    },
+    {
+      "feature": "day_of_year",
+      "gain_importance": 89500.34375,
+      "rank": 5
+    },
+    {
+      "feature": "month",
+      "gain_importance": 75081.765625,
+      "rank": 6
+    },
+    {
+      "feature": "day_of_week",
+      "gain_importance": 66408.6015625,
+      "rank": 7
+    },
+    {
+      "feature": "aqi_rolling_mean_3d",
+      "gain_importance": 48421.234375,
+      "rank": 8
+    },
+    {
+      "feature": "aqi_lag_1d",
+      "gain_importance": 46433.71875,
+      "rank": 9
+    },
+    {
+      "feature": "humidity_mean_origin_day",
+      "gain_importance": 40337.9375,
+      "rank": 10
+    },
+    {
+      "feature": "aqi_lag_7d",
+      "gain_importance": 38626.19921875,
+      "rank": 11
+    },
+    {
+      "feature": "wind_speed_mean_origin_day",
+      "gain_importance": 36575.74609375,
+      "rank": 12
+    },
+    {
+      "feature": "aqi_lag_2d",
+      "gain_importance": 35500.96484375,
+      "rank": 13
+    },
+    {
+      "feature": "aqi_lag_3d",
+      "gain_importance": 35082.2265625,
+      "rank": 14
+    },
+    {
+      "feature": "temperature_mean_origin_day",
+      "gain_importance": 34311.09375,
+      "rank": 15
+    },
+    {
+      "feature": "co_mean_origin_day",
+      "gain_importance": 29951.478515625,
+      "rank": 16
+    },
+    {
+      "feature": "no2_mean_origin_day",
+      "gain_importance": 23545.55859375,
+      "rank": 17
+    },
+    {
+      "feature": "nh3_mean_origin_day",
+      "gain_importance": 20554.234375,
+      "rank": 18
+    },
+    {
+      "feature": "ozone_mean_origin_day",
+      "gain_importance": 19755.353515625,
+      "rank": 19
+    },
+    {
+      "feature": "so2_mean_origin_day",
+      "gain_importance": 19267.14453125,
+      "rank": 20
+    }
+  ]
+}
