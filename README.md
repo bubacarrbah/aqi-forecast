@@ -9,6 +9,16 @@ Streamlit dashboard.
 > an official CPCB service. The saved hourly dataset ends at **2026-09-30
 > 23:00 IST**. Automatic live CPCB ingestion is not implemented.
 
+## Live Demo
+
+Open Delhi Air Intelligence Dashboard
+
+**Live Dashboard:** https://delhi-air-intelligence-bbah.streamlit.app/
+
+**Backend API:** https://aqi-forecast-98ch.onrender.com
+
+The dashboard uses a FastAPI backend to generate next-day AQI forecasts using the Candidate 03 XGBoost model.
+
 ## Purpose
 
 Delhi air quality changes quickly, while station coverage and pollutant
