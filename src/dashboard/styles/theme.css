@@ -1,0 +1,189 @@
+:root {
+  --aqi-navy: #172a3a;
+  --aqi-teal: #167d83;
+  --aqi-muted: #657584;
+  --aqi-border: #e4eaed;
+  --aqi-surface: #ffffff;
+  --aqi-background: #f5f7f8;
+}
+
+.stApp {
+  background: var(--aqi-background);
+  color: var(--aqi-navy);
+}
+
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+[data-testid="stMainBlockContainer"] {
+  max-width: 1440px;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+h1, h2, h3, h4 {
+  color: var(--aqi-navy);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin-top: 0.3rem;
+}
+
+.aqi-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 1.4rem;
+}
+
+.aqi-brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #cfe1e1;
+  border-radius: 12px;
+  color: var(--aqi-teal);
+  background: #eaf3f3;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.aqi-brand-name {
+  color: var(--aqi-navy);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.aqi-brand-descriptor {
+  margin-top: 0.2rem;
+  color: var(--aqi-muted);
+  font-size: 0.66rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+
+.aqi-page-description {
+  margin-top: -0.7rem;
+  margin-bottom: 1.25rem;
+  color: var(--aqi-muted);
+  font-size: 1rem;
+}
+
+.aqi-status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-height: 1.75rem;
+  color: var(--aqi-navy);
+  font-size: 0.79rem;
+}
+
+.aqi-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.aqi-status-label {
+  font-weight: 650;
+}
+
+.aqi-status-pill {
+  padding: 0.12rem 0.42rem;
+  border-radius: 5px;
+  font-size: 0.68rem;
+  font-weight: 650;
+}
+
+.aqi-status-detail {
+  flex-basis: 100%;
+  margin-left: 0.9rem;
+  color: var(--aqi-muted);
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+[data-testid="stMetric"] {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--aqi-border);
+  border-radius: 9px;
+  background: var(--aqi-surface);
+}
+
+[data-testid="stMetricLabel"] {
+  color: var(--aqi-muted);
+  font-size: 0.78rem;
+}
+
+[data-testid="stMetricValue"] {
+  color: var(--aqi-navy);
+  font-size: 1.55rem;
+  font-weight: 680;
+}
+
+[data-testid="stSidebar"] {
+  background: #ffffff;
+  border-right: 1px solid var(--aqi-border);
+  color: var(--aqi-navy);
+}
+
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"],
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] h4 {
+  color: var(--aqi-muted);
+}
+
+.aqi-architecture-step {
+  display: flex;
+  min-height: 112px;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem;
+  border: 1px solid var(--aqi-border);
+  border-radius: 8px;
+  background: var(--aqi-surface);
+}
+
+.aqi-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.aqi-architecture-step span {
+  color: var(--aqi-teal);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.aqi-architecture-step strong {
+  color: var(--aqi-navy);
+  font-size: 0.9rem;
+}
+
+.aqi-architecture-step small {
+  color: var(--aqi-muted);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 800px) {
+  [data-testid="stMainBlockContainer"] {
+    padding: 1rem 1rem 2rem;
+  }
+
+  .aqi-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -375,6 +375,29 @@ def test_empty_latest_input_reports_station_as_ineligible() -> None:
     assert "latest_observation_stale" in reasons
 
 
+def test_report_names_missing_predictors_without_imputing_them() -> None:
+    frame = _hourly()
+    local_dates = pd.to_datetime(frame["timestamp"], utc=True).dt.tz_convert(IST)
+    origin_rows = local_dates.dt.normalize() == FORECAST_DATE
+    frame.loc[origin_rows, ["AT (°C)", "WS (m/s)"]] = np.nan
+
+    features, report = _build(frame)
+
+    missing = report.iloc[0]["missing_predictors"]
+    assert report.iloc[0]["eligible"]
+    assert missing == [
+        "temperature_mean_origin_day",
+        "wind_speed_mean_origin_day",
+    ]
+    assert report.iloc[0]["missing_predictor_count"] == 2
+    assert features.iloc[0]["temperature_mean_origin_day"] != features.iloc[0][
+        "temperature_mean_origin_day"
+    ]
+    assert features.iloc[0]["wind_speed_mean_origin_day"] != features.iloc[0][
+        "wind_speed_mean_origin_day"
+    ]
+
+
 @pytest.mark.parametrize(
     ("mutate", "message"),
     [

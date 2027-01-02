@@ -475,3 +475,4 @@ def test_packaged_artifact_predicts_from_live_features() -> None:
     assert len(result.predictions) == 1
     assert result.predictions["station_id"].tolist() == ["A"]
     assert np.isfinite(result.predictions[PREDICTION_COLUMN]).all()
+    assert len(service.model_artifact_sha256) == 64

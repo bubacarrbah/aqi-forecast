@@ -27,6 +27,7 @@ from src.models.candidate_03_inference import (
     DEFAULT_MODEL_PATH,
     PREDICTION_COLUMN,
     Candidate03Predictor,
+    configured_artifact_paths,
     load_candidate_03,
 )
 
@@ -68,6 +69,25 @@ def _inference_frame() -> pd.DataFrame:
     frame["station_id"] = "station-1"
     frame["date"] = pd.Timestamp("2024-01-01", tz="Asia/Kolkata")
     return frame
+
+
+def test_configured_artifact_paths_use_defaults_when_unset(monkeypatch) -> None:
+    monkeypatch.delenv("AQI_MODEL_PATH", raising=False)
+    monkeypatch.delenv("AQI_MODEL_MANIFEST_PATH", raising=False)
+
+    assert configured_artifact_paths() == (
+        DEFAULT_MODEL_PATH,
+        DEFAULT_MANIFEST_PATH,
+    )
+
+
+def test_configured_artifact_paths_resolve_deployment_paths(monkeypatch, tmp_path) -> None:
+    model_path = tmp_path / DEFAULT_MODEL_PATH.name
+    manifest_path = tmp_path / DEFAULT_MANIFEST_PATH.name
+    monkeypatch.setenv("AQI_MODEL_PATH", str(model_path))
+    monkeypatch.setenv("AQI_MODEL_MANIFEST_PATH", str(manifest_path))
+
+    assert configured_artifact_paths() == (model_path, manifest_path)
 
 
 def test_candidate_definition_matches_recorded_feature_order_and_configuration() -> None:

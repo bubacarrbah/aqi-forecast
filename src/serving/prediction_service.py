@@ -83,6 +83,18 @@ class Candidate03PredictionService:
         self._predictor = predictor
         self._eligibility_policy = eligibility_policy
 
+    @property
+    def eligibility_policy(self) -> EligibilityPolicy:
+        return self._eligibility_policy
+
+    @property
+    def model_artifact_sha256(self) -> str:
+        artifact = getattr(self._predictor, "manifest", {}).get("artifact", {})
+        checksum = artifact.get("sha256") if isinstance(artifact, dict) else None
+        if not isinstance(checksum, str):
+            raise PredictionError("Candidate 03 artifact checksum is unavailable.")
+        return checksum
+
     @classmethod
     def from_artifacts(
         cls,
@@ -160,6 +172,33 @@ class Candidate03PredictionService:
             predictions.reset_index(drop=True),
             eligibility,
         )
+
+    def predict_manual(
+        self,
+        feature_values: dict[str, float],
+    ) -> float:
+        """Predict from an already-engineered 41-feature what-if vector."""
+        from src.models.candidate_03 import FEATURE_NAMES, validate_feature_order
+
+        if set(feature_values) != set(FEATURE_NAMES):
+            raise InvalidObservationInputError(
+                "Manual prediction requires exactly the Candidate 03 feature set."
+            )
+        frame = pd.DataFrame(
+            [{name: feature_values[name] for name in FEATURE_NAMES}],
+            columns=list(FEATURE_NAMES),
+        )
+        validate_feature_order(list(frame.columns))
+        try:
+            result = self._predictor.predict(frame)
+        except (TypeError, ValueError, RuntimeError, XGBoostError) as error:
+            raise PredictionError("Candidate 03 inference failed.") from error
+        if PREDICTION_COLUMN not in result or len(result) != 1:
+            raise PredictionError("Candidate 03 returned an invalid manual prediction.")
+        value = float(result.iloc[0][PREDICTION_COLUMN])
+        if not np.isfinite(value):
+            raise PredictionError("Candidate 03 returned a non-finite manual prediction.")
+        return value
 
     @staticmethod
     def _eligible_keys(eligibility: pd.DataFrame) -> pd.DataFrame:

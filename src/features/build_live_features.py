@@ -394,8 +394,14 @@ def build_live_features(
                     f"Live features contain infinite values for station "
                     f"{station_id}: {infinite_names}"
                 )
-            missing_predictor_count = int(np.isnan(row_features).sum())
+            missing_predictors = [
+                name
+                for name, value in zip(FEATURE_NAMES, row_features, strict=True)
+                if np.isnan(value)
+            ]
+            missing_predictor_count = len(missing_predictors)
         if station_id not in predictor_by_station:
+            missing_predictors = list(FEATURE_NAMES)
             missing_predictor_count = len(FEATURE_NAMES)
 
         if not reasons:
@@ -450,6 +456,7 @@ def build_live_features(
                     excluded_counts.get(station_id, 0)
                 ),
                 "missing_predictor_count": missing_predictor_count,
+                "missing_predictors": missing_predictors,
             }
         )
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from collections.abc import Mapping
 from pathlib import Path
@@ -30,6 +31,24 @@ DEFAULT_MANIFEST_PATH = PROJECT_ROOT / "models" / "candidate_03_manifest.json"
 METADATA_COLUMNS = ("station_id", "date")
 PREDICTION_COLUMN = "predicted_aqi"
 SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
+
+
+def configured_artifact_paths() -> tuple[Path, Path]:
+    """Resolve optional deployment paths while retaining local defaults."""
+    paths: list[Path] = []
+    for name, default in (
+        ("AQI_MODEL_PATH", DEFAULT_MODEL_PATH),
+        ("AQI_MODEL_MANIFEST_PATH", DEFAULT_MANIFEST_PATH),
+    ):
+        configured = os.environ.get(name)
+        if configured is None:
+            paths.append(default)
+            continue
+        if not configured.strip():
+            raise ValueError(f"{name} must not be blank.")
+        path = Path(configured).expanduser()
+        paths.append(path if path.is_absolute() else PROJECT_ROOT / path)
+    return paths[0], paths[1]
 
 
 def _read_manifest(path: Path) -> dict[str, object]:

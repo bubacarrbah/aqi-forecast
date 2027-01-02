@@ -2,6 +2,13 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# Project-local skill assets
+/.agents/
 
 # Virtual environments
 .venv/
@@ -19,11 +26,17 @@ data/**
 models/**
 !models/**/
 !models/**/.gitkeep
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
 
 # Local environment and common generated files
 .env
 .env.*
 !.env.example
+.streamlit/secrets.toml
 .DS_Store
 *.log
 
