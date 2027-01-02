@@ -33,19 +33,6 @@ forecast origin; they are not archived real-time forecasts.
   41-feature prediction form.
 - Shared-cohort model evaluation and SHAP-based model-behavior summaries.
 
-## Screenshots
-
-Screenshots have not yet been captured for this release. These named
-placeholders identify the views to add after deployment; they are not image
-assets.
-
-| View | Screenshot |
-| --- | --- |
-| Overview | _Screenshot placeholder — Overview_ |
-| Forecasts and station eligibility | _Screenshot placeholder — Forecasts_ |
-| Scenario Explorer | _Screenshot placeholder — Scenario Explorer_ |
-| Model evaluation | _Screenshot placeholder — Model Insights_ |
-
 ## Architecture
 
 The Streamlit process calls FastAPI over HTTP. It does not load model artifacts
