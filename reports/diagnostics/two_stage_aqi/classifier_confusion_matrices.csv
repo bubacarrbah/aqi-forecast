@@ -1,0 +1,181 @@
+period,actual_category,predicted_category,observations
+fold_1,Good,Good,19
+fold_1,Good,Satisfactory,198
+fold_1,Good,Moderate,19
+fold_1,Good,Poor,3
+fold_1,Good,Very Poor,6
+fold_1,Good,Severe,0
+fold_1,Satisfactory,Good,14
+fold_1,Satisfactory,Satisfactory,1553
+fold_1,Satisfactory,Moderate,651
+fold_1,Satisfactory,Poor,15
+fold_1,Satisfactory,Very Poor,9
+fold_1,Satisfactory,Severe,0
+fold_1,Moderate,Good,0
+fold_1,Moderate,Satisfactory,436
+fold_1,Moderate,Moderate,3133
+fold_1,Moderate,Poor,319
+fold_1,Moderate,Very Poor,209
+fold_1,Moderate,Severe,5
+fold_1,Poor,Good,0
+fold_1,Poor,Satisfactory,9
+fold_1,Poor,Moderate,589
+fold_1,Poor,Poor,367
+fold_1,Poor,Very Poor,454
+fold_1,Poor,Severe,21
+fold_1,Very Poor,Good,0
+fold_1,Very Poor,Satisfactory,13
+fold_1,Very Poor,Moderate,175
+fold_1,Very Poor,Poor,212
+fold_1,Very Poor,Very Poor,2248
+fold_1,Very Poor,Severe,275
+fold_1,Severe,Good,0
+fold_1,Severe,Satisfactory,5
+fold_1,Severe,Moderate,12
+fold_1,Severe,Poor,7
+fold_1,Severe,Very Poor,402
+fold_1,Severe,Severe,726
+fold_2,Good,Good,35
+fold_2,Good,Satisfactory,238
+fold_2,Good,Moderate,24
+fold_2,Good,Poor,1
+fold_2,Good,Very Poor,1
+fold_2,Good,Severe,0
+fold_2,Satisfactory,Good,16
+fold_2,Satisfactory,Satisfactory,1298
+fold_2,Satisfactory,Moderate,575
+fold_2,Satisfactory,Poor,15
+fold_2,Satisfactory,Very Poor,35
+fold_2,Satisfactory,Severe,0
+fold_2,Moderate,Good,1
+fold_2,Moderate,Satisfactory,408
+fold_2,Moderate,Moderate,2808
+fold_2,Moderate,Poor,342
+fold_2,Moderate,Very Poor,252
+fold_2,Moderate,Severe,3
+fold_2,Poor,Good,0
+fold_2,Poor,Satisfactory,3
+fold_2,Poor,Moderate,831
+fold_2,Poor,Poor,778
+fold_2,Poor,Very Poor,708
+fold_2,Poor,Severe,14
+fold_2,Very Poor,Good,0
+fold_2,Very Poor,Satisfactory,2
+fold_2,Very Poor,Moderate,202
+fold_2,Very Poor,Poor,349
+fold_2,Very Poor,Very Poor,2533
+fold_2,Very Poor,Severe,235
+fold_2,Severe,Good,0
+fold_2,Severe,Satisfactory,0
+fold_2,Severe,Moderate,11
+fold_2,Severe,Poor,20
+fold_2,Severe,Very Poor,309
+fold_2,Severe,Severe,363
+fold_3,Good,Good,29
+fold_3,Good,Satisfactory,126
+fold_3,Good,Moderate,15
+fold_3,Good,Poor,0
+fold_3,Good,Very Poor,0
+fold_3,Good,Severe,0
+fold_3,Satisfactory,Good,17
+fold_3,Satisfactory,Satisfactory,1198
+fold_3,Satisfactory,Moderate,648
+fold_3,Satisfactory,Poor,6
+fold_3,Satisfactory,Very Poor,5
+fold_3,Satisfactory,Severe,0
+fold_3,Moderate,Good,1
+fold_3,Moderate,Satisfactory,402
+fold_3,Moderate,Moderate,3889
+fold_3,Moderate,Poor,322
+fold_3,Moderate,Very Poor,204
+fold_3,Moderate,Severe,6
+fold_3,Poor,Good,0
+fold_3,Poor,Satisfactory,5
+fold_3,Poor,Moderate,665
+fold_3,Poor,Poor,417
+fold_3,Poor,Very Poor,496
+fold_3,Poor,Severe,14
+fold_3,Very Poor,Good,0
+fold_3,Very Poor,Satisfactory,1
+fold_3,Very Poor,Moderate,151
+fold_3,Very Poor,Poor,209
+fold_3,Very Poor,Very Poor,2050
+fold_3,Very Poor,Severe,279
+fold_3,Severe,Good,0
+fold_3,Severe,Satisfactory,0
+fold_3,Severe,Moderate,26
+fold_3,Severe,Poor,8
+fold_3,Severe,Very Poor,459
+fold_3,Severe,Severe,588
+cv_pooled,Good,Good,83
+cv_pooled,Good,Satisfactory,562
+cv_pooled,Good,Moderate,58
+cv_pooled,Good,Poor,4
+cv_pooled,Good,Very Poor,7
+cv_pooled,Good,Severe,0
+cv_pooled,Satisfactory,Good,47
+cv_pooled,Satisfactory,Satisfactory,4049
+cv_pooled,Satisfactory,Moderate,1874
+cv_pooled,Satisfactory,Poor,36
+cv_pooled,Satisfactory,Very Poor,49
+cv_pooled,Satisfactory,Severe,0
+cv_pooled,Moderate,Good,2
+cv_pooled,Moderate,Satisfactory,1246
+cv_pooled,Moderate,Moderate,9830
+cv_pooled,Moderate,Poor,983
+cv_pooled,Moderate,Very Poor,665
+cv_pooled,Moderate,Severe,14
+cv_pooled,Poor,Good,0
+cv_pooled,Poor,Satisfactory,17
+cv_pooled,Poor,Moderate,2085
+cv_pooled,Poor,Poor,1562
+cv_pooled,Poor,Very Poor,1658
+cv_pooled,Poor,Severe,49
+cv_pooled,Very Poor,Good,0
+cv_pooled,Very Poor,Satisfactory,16
+cv_pooled,Very Poor,Moderate,528
+cv_pooled,Very Poor,Poor,770
+cv_pooled,Very Poor,Very Poor,6831
+cv_pooled,Very Poor,Severe,789
+cv_pooled,Severe,Good,0
+cv_pooled,Severe,Satisfactory,5
+cv_pooled,Severe,Moderate,49
+cv_pooled,Severe,Poor,35
+cv_pooled,Severe,Very Poor,1170
+cv_pooled,Severe,Severe,1677
+2024,Good,Good,40
+2024,Good,Satisfactory,195
+2024,Good,Moderate,12
+2024,Good,Poor,0
+2024,Good,Very Poor,0
+2024,Good,Severe,0
+2024,Satisfactory,Good,31
+2024,Satisfactory,Satisfactory,1558
+2024,Satisfactory,Moderate,420
+2024,Satisfactory,Poor,8
+2024,Satisfactory,Very Poor,10
+2024,Satisfactory,Severe,0
+2024,Moderate,Good,0
+2024,Moderate,Satisfactory,363
+2024,Moderate,Moderate,3648
+2024,Moderate,Poor,332
+2024,Moderate,Very Poor,196
+2024,Moderate,Severe,1
+2024,Poor,Good,0
+2024,Poor,Satisfactory,5
+2024,Poor,Moderate,865
+2024,Poor,Poor,516
+2024,Poor,Very Poor,510
+2024,Poor,Severe,7
+2024,Very Poor,Good,0
+2024,Very Poor,Satisfactory,1
+2024,Very Poor,Moderate,133
+2024,Very Poor,Poor,217
+2024,Very Poor,Very Poor,2201
+2024,Very Poor,Severe,277
+2024,Severe,Good,0
+2024,Severe,Satisfactory,0
+2024,Severe,Moderate,3
+2024,Severe,Poor,13
+2024,Severe,Very Poor,429
+2024,Severe,Severe,576

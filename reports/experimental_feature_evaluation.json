@@ -1,0 +1,564 @@
+{
+  "training_period": "2018\u20132023",
+  "validation_period": "2024",
+  "partition_rows": {
+    "training": {
+      "total_rows": 78876,
+      "valid_target_rows": 71669
+    },
+    "validation": {
+      "total_rows": 13176,
+      "valid_target_rows": 12567
+    }
+  },
+  "test_2025_used_for_feature_selection_or_evaluation": false,
+  "forward_2026_used_for_feature_selection_or_evaluation": false,
+  "hyperparameters_changed": false,
+  "preprocessing_fit_scope": "Training rows only, separately for each feature set.",
+  "feature_sets": {
+    "baseline": {
+      "predictor_count": 20,
+      "predictors": [
+        "aqi_current_day",
+        "aqi_lag_1d",
+        "aqi_lag_2d",
+        "aqi_lag_3d",
+        "aqi_lag_7d",
+        "aqi_rolling_mean_3d",
+        "aqi_rolling_mean_7d",
+        "pm25_mean_origin_day",
+        "pm10_mean_origin_day",
+        "no2_mean_origin_day",
+        "so2_mean_origin_day",
+        "co_mean_origin_day",
+        "ozone_mean_origin_day",
+        "nh3_mean_origin_day",
+        "temperature_mean_origin_day",
+        "humidity_mean_origin_day",
+        "wind_speed_mean_origin_day",
+        "month",
+        "day_of_week",
+        "day_of_year"
+      ]
+    },
+    "experimental": {
+      "predictor_count": 41,
+      "added_predictors": [
+        "aqi_change_1d",
+        "aqi_change_from_rolling_mean_3d",
+        "aqi_relative_change_1d",
+        "pm25_change_1d",
+        "pm25_change_from_rolling_mean_3d",
+        "pm10_change_1d",
+        "pm10_change_from_rolling_mean_3d",
+        "no2_change_1d",
+        "no2_change_from_rolling_mean_3d",
+        "so2_change_1d",
+        "so2_change_from_rolling_mean_3d",
+        "co_change_1d",
+        "co_change_from_rolling_mean_3d",
+        "ozone_change_1d",
+        "ozone_change_from_rolling_mean_3d",
+        "pm25_std_origin_day",
+        "pm10_std_origin_day",
+        "no2_std_origin_day",
+        "so2_std_origin_day",
+        "co_std_origin_day",
+        "ozone_std_origin_day"
+      ],
+      "predictors": [
+        "aqi_current_day",
+        "aqi_lag_1d",
+        "aqi_lag_2d",
+        "aqi_lag_3d",
+        "aqi_lag_7d",
+        "aqi_rolling_mean_3d",
+        "aqi_rolling_mean_7d",
+        "pm25_mean_origin_day",
+        "pm10_mean_origin_day",
+        "no2_mean_origin_day",
+        "so2_mean_origin_day",
+        "co_mean_origin_day",
+        "ozone_mean_origin_day",
+        "nh3_mean_origin_day",
+        "temperature_mean_origin_day",
+        "humidity_mean_origin_day",
+        "wind_speed_mean_origin_day",
+        "month",
+        "day_of_week",
+        "day_of_year",
+        "aqi_change_1d",
+        "aqi_change_from_rolling_mean_3d",
+        "aqi_relative_change_1d",
+        "pm25_change_1d",
+        "pm25_change_from_rolling_mean_3d",
+        "pm10_change_1d",
+        "pm10_change_from_rolling_mean_3d",
+        "no2_change_1d",
+        "no2_change_from_rolling_mean_3d",
+        "so2_change_1d",
+        "so2_change_from_rolling_mean_3d",
+        "co_change_1d",
+        "co_change_from_rolling_mean_3d",
+        "ozone_change_1d",
+        "ozone_change_from_rolling_mean_3d",
+        "pm25_std_origin_day",
+        "pm10_std_origin_day",
+        "no2_std_origin_day",
+        "so2_std_origin_day",
+        "co_std_origin_day",
+        "ozone_std_origin_day"
+      ]
+    }
+  },
+  "validation_cohorts": {
+    "full_valid_target": {
+      "total_rows": 13176,
+      "valid_target_rows": 12567,
+      "evaluated_rows": 12567,
+      "coverage_percent": 100.0,
+      "meaning": "All 2024 rows with a valid aqi_next_day target."
+    },
+    "persistence_comparison_identical": {
+      "valid_target_rows": 12567,
+      "evaluated_rows": 12337,
+      "excluded_rows": 230,
+      "coverage_percent": 98.16980981936818,
+      "meaning": "Valid target and valid aqi_current_day; same station/date/actual observations for baseline and experimental feature sets."
+    }
+  },
+  "models": {
+    "linear_regression": {
+      "model_configuration": {
+        "estimator": "sklearn.linear_model.LinearRegression",
+        "fit_intercept": true
+      },
+      "validation": {
+        "baseline": {
+          "full_valid_target_cohort": {
+            "total_rows": 13176,
+            "valid_target_rows": 12567,
+            "evaluated_rows": 12567,
+            "excluded_rows": 609,
+            "evaluation_coverage_percent": 100.0,
+            "metrics": {
+              "mae": 40.561909381941874,
+              "rmse": 57.097705841856,
+              "r2": 0.801264211551793
+            }
+          },
+          "persistence_comparison_identical_cohort": {
+            "total_rows": 12567,
+            "valid_target_rows": 12567,
+            "evaluated_rows": 12337,
+            "excluded_rows": 230,
+            "evaluation_coverage_percent": 98.16980981936818,
+            "metrics": {
+              "mae": 40.19719804261968,
+              "rmse": 56.75743150187326,
+              "r2": 0.8044707366706576
+            }
+          },
+          "predictor_count": 20
+        },
+        "experimental": {
+          "full_valid_target_cohort": {
+            "total_rows": 13176,
+            "valid_target_rows": 12567,
+            "evaluated_rows": 12567,
+            "excluded_rows": 609,
+            "evaluation_coverage_percent": 100.0,
+            "metrics": {
+              "mae": 40.380322392282935,
+              "rmse": 57.14793781109896,
+              "r2": 0.8009143802893194
+            }
+          },
+          "persistence_comparison_identical_cohort": {
+            "total_rows": 12567,
+            "valid_target_rows": 12567,
+            "evaluated_rows": 12337,
+            "excluded_rows": 230,
+            "evaluation_coverage_percent": 98.16980981936818,
+            "metrics": {
+              "mae": 40.206409136866384,
+              "rmse": 56.98323015167097,
+              "r2": 0.802911890043525
+            }
+          },
+          "predictor_count": 41
+        },
+        "full_valid_target_cohort_experimental_minus_baseline": {
+          "metric_differences": {
+            "mae": -0.18158698965893905,
+            "rmse": 0.050231969242965135,
+            "r2": -0.00034983126247356555
+          },
+          "mae_improvement_aqi_points": 0.18158698965893905,
+          "mae_improvement_percent": 0.44767860395591097
+        },
+        "persistence_comparison_identical_cohort_experimental_minus_baseline": {
+          "metric_differences": {
+            "mae": 0.009211094246701634,
+            "rmse": 0.22579864979771003,
+            "r2": -0.0015588466271325707
+          },
+          "mae_improvement_aqi_points": -0.009211094246701634,
+          "mae_improvement_percent": -0.02291476693707714
+        }
+      }
+    },
+    "random_forest": {
+      "model_configuration": {
+        "estimator": "sklearn.ensemble.RandomForestRegressor",
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "random_state": 42,
+        "n_jobs": -1
+      },
+      "validation": {
+        "baseline": {
+          "full_valid_target_cohort": {
+            "total_rows": 13176,
+            "valid_target_rows": 12567,
+            "evaluated_rows": 12567,
+            "excluded_rows": 609,
+            "evaluation_coverage_percent": 100.0,
+            "metrics": {
+              "mae": 39.68479101338367,
+              "rmse": 55.31224026867535,
+              "r2": 0.8134989583158376
+            }
+          },
+          "persistence_comparison_identical_cohort": {
+            "total_rows": 12567,
+            "valid_target_rows": 12567,
+            "evaluated_rows": 12337,
+            "excluded_rows": 230,
+            "evaluation_coverage_percent": 98.16980981936818,
+            "metrics": {
+              "mae": 39.555837548924316,
+              "rmse": 55.111429041649,
+              "r2": 0.8156472410133468
+            }
+          },
+          "predictor_count": 20
+        },
+        "experimental": {
+          "full_valid_target_cohort": {
+            "total_rows": 13176,
+            "valid_target_rows": 12567,
+            "evaluated_rows": 12567,
+            "excluded_rows": 609,
+            "evaluation_coverage_percent": 100.0,
+            "metrics": {
+              "mae": 39.022781692154794,
+              "rmse": 54.73131222403806,
+              "r2": 0.8173959161738859
+            }
+          },
+          "persistence_comparison_identical_cohort": {
+            "total_rows": 12567,
+            "valid_target_rows": 12567,
+            "evaluated_rows": 12337,
+            "excluded_rows": 230,
+            "evaluation_coverage_percent": 98.16980981936818,
+            "metrics": {
+              "mae": 38.90061434610671,
+              "rmse": 54.54745999287035,
+              "r2": 0.8194009915599453
+            }
+          },
+          "predictor_count": 41
+        },
+        "full_valid_target_cohort_experimental_minus_baseline": {
+          "metric_differences": {
+            "mae": -0.6620093212288793,
+            "rmse": -0.5809280446372966,
+            "r2": 0.0038969578580482223
+          },
+          "mae_improvement_aqi_points": 0.6620093212288793,
+          "mae_improvement_percent": 1.6681688483772463
+        },
+        "persistence_comparison_identical_cohort_experimental_minus_baseline": {
+          "metric_differences": {
+            "mae": -0.6552232028176093,
+            "rmse": -0.5639690487786453,
+            "r2": 0.0037537505465984333
+          },
+          "mae_improvement_aqi_points": 0.6552232028176093,
+          "mae_improvement_percent": 1.6564513442730209
+        }
+      }
+    }
+  },
+  "experimental_feature_importance": {
+    "linear_regression": {
+      "baseline": [],
+      "experimental": [
+        {
+          "feature": "aqi_change_from_rolling_mean_3d",
+          "coefficient": 18.509562499536834,
+          "absolute_coefficient": 18.509562499536834,
+          "importance": 18.509562499536834,
+          "rank": 1
+        },
+        {
+          "feature": "pm10_change_from_rolling_mean_3d",
+          "coefficient": 8.775304207134626,
+          "absolute_coefficient": 8.775304207134626,
+          "importance": 8.775304207134626,
+          "rank": 2
+        },
+        {
+          "feature": "pm25_change_1d",
+          "coefficient": 6.698918741063581,
+          "absolute_coefficient": 6.698918741063581,
+          "importance": 6.698918741063581,
+          "rank": 3
+        },
+        {
+          "feature": "co_std_origin_day",
+          "coefficient": 6.489473908459702,
+          "absolute_coefficient": 6.489473908459702,
+          "importance": 6.489473908459702,
+          "rank": 4
+        },
+        {
+          "feature": "pm25_change_from_rolling_mean_3d",
+          "coefficient": -6.373972133965648,
+          "absolute_coefficient": 6.373972133965648,
+          "importance": 6.373972133965648,
+          "rank": 5
+        },
+        {
+          "feature": "ozone_std_origin_day",
+          "coefficient": 5.1349765673474925,
+          "absolute_coefficient": 5.1349765673474925,
+          "importance": 5.1349765673474925,
+          "rank": 6
+        },
+        {
+          "feature": "no2_change_1d",
+          "coefficient": 5.055688407008014,
+          "absolute_coefficient": 5.055688407008014,
+          "importance": 5.055688407008014,
+          "rank": 7
+        },
+        {
+          "feature": "co_change_1d",
+          "coefficient": 4.867547481269593,
+          "absolute_coefficient": 4.867547481269593,
+          "importance": 4.867547481269593,
+          "rank": 8
+        },
+        {
+          "feature": "no2_std_origin_day",
+          "coefficient": 2.983860270442768,
+          "absolute_coefficient": 2.983860270442768,
+          "importance": 2.983860270442768,
+          "rank": 9
+        },
+        {
+          "feature": "aqi_relative_change_1d",
+          "coefficient": -2.3707239901801493,
+          "absolute_coefficient": 2.3707239901801493,
+          "importance": 2.3707239901801493,
+          "rank": 10
+        },
+        {
+          "feature": "pm10_change_1d",
+          "coefficient": 2.2496009793203853,
+          "absolute_coefficient": 2.2496009793203853,
+          "importance": 2.2496009793203853,
+          "rank": 11
+        },
+        {
+          "feature": "pm25_std_origin_day",
+          "coefficient": -1.699590202202275,
+          "absolute_coefficient": 1.699590202202275,
+          "importance": 1.699590202202275,
+          "rank": 12
+        },
+        {
+          "feature": "pm10_std_origin_day",
+          "coefficient": -1.3166454717846827,
+          "absolute_coefficient": 1.3166454717846827,
+          "importance": 1.3166454717846827,
+          "rank": 13
+        },
+        {
+          "feature": "ozone_change_1d",
+          "coefficient": 1.24117456919556,
+          "absolute_coefficient": 1.24117456919556,
+          "importance": 1.24117456919556,
+          "rank": 14
+        },
+        {
+          "feature": "co_change_from_rolling_mean_3d",
+          "coefficient": -1.0058844817374912,
+          "absolute_coefficient": 1.0058844817374912,
+          "importance": 1.0058844817374912,
+          "rank": 15
+        },
+        {
+          "feature": "so2_std_origin_day",
+          "coefficient": -0.968625904483434,
+          "absolute_coefficient": 0.968625904483434,
+          "importance": 0.968625904483434,
+          "rank": 16
+        },
+        {
+          "feature": "so2_change_from_rolling_mean_3d",
+          "coefficient": 0.8130288108592149,
+          "absolute_coefficient": 0.8130288108592149,
+          "importance": 0.8130288108592149,
+          "rank": 17
+        },
+        {
+          "feature": "ozone_change_from_rolling_mean_3d",
+          "coefficient": 0.7893900591802973,
+          "absolute_coefficient": 0.7893900591802973,
+          "importance": 0.7893900591802973,
+          "rank": 18
+        },
+        {
+          "feature": "aqi_change_1d",
+          "coefficient": -0.7522934937961923,
+          "absolute_coefficient": 0.7522934937961923,
+          "importance": 0.7522934937961923,
+          "rank": 19
+        },
+        {
+          "feature": "so2_change_1d",
+          "coefficient": 0.25444026808246795,
+          "absolute_coefficient": 0.25444026808246795,
+          "importance": 0.25444026808246795,
+          "rank": 20
+        },
+        {
+          "feature": "no2_change_from_rolling_mean_3d",
+          "coefficient": -0.014292884883444344,
+          "absolute_coefficient": 0.014292884883444344,
+          "importance": 0.014292884883444344,
+          "rank": 21
+        }
+      ]
+    },
+    "random_forest": {
+      "baseline": [],
+      "experimental": [
+        {
+          "feature": "no2_change_1d",
+          "importance": 0.008773188555418818,
+          "rank": 1
+        },
+        {
+          "feature": "pm25_std_origin_day",
+          "importance": 0.0083027132424319,
+          "rank": 2
+        },
+        {
+          "feature": "pm10_std_origin_day",
+          "importance": 0.007640654660936087,
+          "rank": 3
+        },
+        {
+          "feature": "co_change_1d",
+          "importance": 0.007568105368417432,
+          "rank": 4
+        },
+        {
+          "feature": "co_std_origin_day",
+          "importance": 0.007233508404767282,
+          "rank": 5
+        },
+        {
+          "feature": "pm10_change_1d",
+          "importance": 0.005357690724049766,
+          "rank": 6
+        },
+        {
+          "feature": "pm25_change_1d",
+          "importance": 0.005098555427483427,
+          "rank": 7
+        },
+        {
+          "feature": "no2_change_from_rolling_mean_3d",
+          "importance": 0.004926334523701017,
+          "rank": 8
+        },
+        {
+          "feature": "ozone_change_1d",
+          "importance": 0.004898816439301141,
+          "rank": 9
+        },
+        {
+          "feature": "ozone_change_from_rolling_mean_3d",
+          "importance": 0.0048401822011980115,
+          "rank": 10
+        },
+        {
+          "feature": "no2_std_origin_day",
+          "importance": 0.0047785422677484235,
+          "rank": 11
+        },
+        {
+          "feature": "pm25_change_from_rolling_mean_3d",
+          "importance": 0.0044357529768113725,
+          "rank": 12
+        },
+        {
+          "feature": "co_change_from_rolling_mean_3d",
+          "importance": 0.004334539289953489,
+          "rank": 13
+        },
+        {
+          "feature": "pm10_change_from_rolling_mean_3d",
+          "importance": 0.004000694310042015,
+          "rank": 14
+        },
+        {
+          "feature": "ozone_std_origin_day",
+          "importance": 0.003953266987224848,
+          "rank": 15
+        },
+        {
+          "feature": "so2_change_1d",
+          "importance": 0.0034968023975858356,
+          "rank": 16
+        },
+        {
+          "feature": "so2_change_from_rolling_mean_3d",
+          "importance": 0.003345411569101828,
+          "rank": 17
+        },
+        {
+          "feature": "so2_std_origin_day",
+          "importance": 0.0033268020266079847,
+          "rank": 18
+        },
+        {
+          "feature": "aqi_change_from_rolling_mean_3d",
+          "importance": 0.003007217015634415,
+          "rank": 19
+        },
+        {
+          "feature": "aqi_relative_change_1d",
+          "importance": 0.002631412053037898,
+          "rank": 20
+        },
+        {
+          "feature": "aqi_change_1d",
+          "importance": 0.002271131492759484,
+          "rank": 21
+        }
+      ]
+    }
+  },
+  "importance_interpretation": "Importance and standardized linear coefficient magnitude are model-specific predictive diagnostics, not causal effects. They do not establish that an individual feature improves generalization.",
+  "evaluation_scope": "Validation-only comparisons are diagnostic. No feature or model selection was performed using 2025 test or 2026 forward data."
+}

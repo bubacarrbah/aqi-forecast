@@ -1,0 +1,13 @@
+period,aqi_category,paired_observations,xgboost_lower_absolute_error,persistence_lower_absolute_error,ties_within_1e-12,mean_xgboost_minus_persistence_absolute_error
+2024,Good,241,31,210,0,8.42625564
+2024,Moderate,4441,2439,2002,0,-2.38191342
+2024,Poor,1868,1229,639,0,-10.29754058
+2024,Satisfactory,1984,1058,926,0,-1.27653889
+2024,Severe,1015,267,748,0,23.27969753
+2024,Very Poor,2788,1390,1398,0,-5.87095223
+cv,Good,687,85,602,0,11.87360697
+cv,Moderate,12417,6648,5769,0,-2.44209467
+cv,Poor,5240,3597,1643,0,-15.28668546
+cv,Satisfactory,5896,2889,3007,0,1.30327908
+cv,Severe,2900,828,2072,0,23.09780869
+cv,Very Poor,8780,4613,4167,0,-6.67804851

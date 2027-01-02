@@ -1,0 +1,106 @@
+{
+  "model": "RandomForestRegressor",
+  "importance_interpretation": "Feature importance describes predictive contribution in this fitted model and does not establish causation or scientific importance.",
+  "features": [
+    {
+      "feature": "aqi_current_day",
+      "importance": 0.0,
+      "rank": 1
+    },
+    {
+      "feature": "aqi_lag_1d",
+      "importance": 0.0,
+      "rank": 2
+    },
+    {
+      "feature": "aqi_lag_2d",
+      "importance": 0.0,
+      "rank": 3
+    },
+    {
+      "feature": "aqi_lag_3d",
+      "importance": 0.0,
+      "rank": 4
+    },
+    {
+      "feature": "aqi_lag_7d",
+      "importance": 0.0,
+      "rank": 5
+    },
+    {
+      "feature": "aqi_rolling_mean_3d",
+      "importance": 0.0,
+      "rank": 6
+    },
+    {
+      "feature": "aqi_rolling_mean_7d",
+      "importance": 0.0,
+      "rank": 7
+    },
+    {
+      "feature": "co_mean_origin_day",
+      "importance": 0.0,
+      "rank": 8
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.0,
+      "rank": 9
+    },
+    {
+      "feature": "day_of_year",
+      "importance": 0.0,
+      "rank": 10
+    },
+    {
+      "feature": "humidity_mean_origin_day",
+      "importance": 0.0,
+      "rank": 11
+    },
+    {
+      "feature": "month",
+      "importance": 0.0,
+      "rank": 12
+    },
+    {
+      "feature": "nh3_mean_origin_day",
+      "importance": 0.0,
+      "rank": 13
+    },
+    {
+      "feature": "no2_mean_origin_day",
+      "importance": 0.0,
+      "rank": 14
+    },
+    {
+      "feature": "ozone_mean_origin_day",
+      "importance": 0.0,
+      "rank": 15
+    },
+    {
+      "feature": "pm10_mean_origin_day",
+      "importance": 0.0,
+      "rank": 16
+    },
+    {
+      "feature": "pm25_mean_origin_day",
+      "importance": 0.0,
+      "rank": 17
+    },
+    {
+      "feature": "so2_mean_origin_day",
+      "importance": 0.0,
+      "rank": 18
+    },
+    {
+      "feature": "temperature_mean_origin_day",
+      "importance": 0.0,
+      "rank": 19
+    },
+    {
+      "feature": "wind_speed_mean_origin_day",
+      "importance": 0.0,
+      "rank": 20
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "model": "RandomForestRegressor",
+  "model_configuration": {
+    "estimator": "sklearn.ensemble.RandomForestRegressor",
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_split": 2,
+    "min_samples_leaf": 2,
+    "max_features": 1.0,
+    "random_state": 42,
+    "n_jobs": -1,
+    "sklearn_version": "1.10.0"
+  },
+  "target_column": "aqi_next_day",
+  "predictor_columns": [
+    "aqi_current_day",
+    "aqi_lag_1d",
+    "aqi_lag_2d",
+    "aqi_lag_3d",
+    "aqi_lag_7d",
+    "aqi_rolling_mean_3d",
+    "aqi_rolling_mean_7d",
+    "pm25_mean_origin_day",
+    "pm10_mean_origin_day",
+    "no2_mean_origin_day",
+    "so2_mean_origin_day",
+    "co_mean_origin_day",
+    "ozone_mean_origin_day",
+    "nh3_mean_origin_day",
+    "temperature_mean_origin_day",
+    "humidity_mean_origin_day",
+    "wind_speed_mean_origin_day",
+    "month",
+    "day_of_week",
+    "day_of_year"
+  ],
+  "preprocessing": {
+    "transformer": "ColumnTransformer",
+    "numerical_pipeline": [
+      "SimpleImputer(strategy='median', keep_empty_features=True)"
+    ],
+    "scaling": false,
+    "fit_scope": "training partition only (2018\u20132023)",
+    "target_imputation": false
+  },
+  "missing_value_handling": "Missing numerical predictors are median-imputed using training-only statistics. Missing targets are excluded. The source Parquet is unchanged.",
+  "date_ranges": {
+    "training": {
+      "start": "2018-01-01",
+      "end": "2023-12-31"
+    },
+    "validation": {
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+    },
+    "testing": {
+      "start": "2025-01-01",
+      "end": "2025-12-31"
+    }
+  },
+  "row_counts": {
+    "training": {
+      "total_rows": 78876,
+      "valid_target_rows": 71669
+    },
+    "validation": {
+      "total_rows": 13176,
+      "valid_target_rows": 12567
+    },
+    "testing": {
+      "total_rows": 13140,
+      "valid_target_rows": 12729
+    }
+  },
+  "training_rows": 71669,
+  "forward_evaluation": {
+    "date_range": {
+      "start": "2026-01-01",
+      "end": "2026-09-30"
+    },
+    "used_for_training_tuning_or_model_selection": false
+  },
+  "evaluations": {
+    "validation": {
+      "full_model_evaluation": {
+        "total_rows": 13176,
+        "valid_target_rows": 12567,
+        "evaluated_rows": 12567,
+        "excluded_rows": 609,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 39.68479101338367,
+          "rmse": 55.31224026867535,
+          "r2": 0.8134989583158376
+        }
+      },
+      "identical_cohort_comparison": {
+        "evaluated_rows": 12337,
+        "evaluation_coverage_percent": 98.16980981936818,
+        "cohort": "Valid next-day target and valid current-day AQI; station/date keys match persistence and Linear Regression prediction files.",
+        "metrics_by_model": {
+          "persistence": {
+            "mae": 40.53371442977629,
+            "rmse": 61.834447482616106,
+            "r2": 0.7679255842785686
+          },
+          "linear_regression": {
+            "mae": 40.19719804261968,
+            "rmse": 56.75743150187326,
+            "r2": 0.8044707366706576
+          },
+          "random_forest": {
+            "mae": 39.555837548924316,
+            "rmse": 55.111429041649,
+            "r2": 0.8156472410133468
+          }
+        },
+        "random_forest_vs_persistence_mae": {
+          "mae_improvement_aqi_points": 0.9778768808519729,
+          "mae_improvement_percent": 2.4125025170000685,
+          "result": "improvement"
+        },
+        "random_forest_vs_linear_regression_mae": {
+          "mae_improvement_aqi_points": 0.6413604936953661,
+          "mae_improvement_percent": 1.5955353231719136,
+          "result": "improvement"
+        },
+        "random_forest_minus_persistence_metrics": {
+          "mae": -0.9778768808519729,
+          "rmse": -6.72301844096711,
+          "r2": 0.04772165673477824
+        },
+        "random_forest_minus_linear_regression_metrics": {
+          "mae": -0.6413604936953661,
+          "rmse": -1.6460024602242669,
+          "r2": 0.011176504342689242
+        },
+        "prediction_keys_match_all_models": true
+      }
+    },
+    "testing": {
+      "full_model_evaluation": {
+        "total_rows": 13140,
+        "valid_target_rows": 12729,
+        "evaluated_rows": 12729,
+        "excluded_rows": 411,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 38.23680123547671,
+          "rmse": 53.80697245202747,
+          "r2": 0.8260178499162145
+        }
+      },
+      "identical_cohort_comparison": {
+        "evaluated_rows": 12506,
+        "evaluation_coverage_percent": 98.24809490140623,
+        "cohort": "Valid next-day target and valid current-day AQI; station/date keys match persistence and Linear Regression prediction files.",
+        "metrics_by_model": {
+          "persistence": {
+            "mae": 38.322597413775604,
+            "rmse": 59.3289146750983,
+            "r2": 0.7889600427479811
+          },
+          "linear_regression": {
+            "mae": 37.83855650972043,
+            "rmse": 54.16106661361229,
+            "r2": 0.8241241133882364
+          },
+          "random_forest": {
+            "mae": 38.32443443339154,
+            "rmse": 53.9126644159497,
+            "r2": 0.8257336744662367
+          }
+        },
+        "random_forest_vs_persistence_mae": {
+          "mae_improvement_aqi_points": -0.0018370196159338548,
+          "mae_improvement_percent": -0.004793567607381205,
+          "result": "deterioration"
+        },
+        "random_forest_vs_linear_regression_mae": {
+          "mae_improvement_aqi_points": -0.4858779236711044,
+          "mae_improvement_percent": -1.2840815519648223,
+          "result": "deterioration"
+        },
+        "random_forest_minus_persistence_metrics": {
+          "mae": 0.0018370196159338548,
+          "rmse": -5.4162502591485975,
+          "r2": 0.03677363171825554
+        },
+        "random_forest_minus_linear_regression_metrics": {
+          "mae": 0.4858779236711044,
+          "rmse": -0.24840219766259253,
+          "r2": 0.0016095610780002545
+        },
+        "prediction_keys_match_all_models": true
+      }
+    }
+  },
+  "prediction_file_cohort": "Prediction files contain valid-target rows with valid aqi_current_day, matching the persistence and Linear Regression files. Full-model metrics also include valid-target rows with missing aqi_current_day.",
+  "feature_importance_report": "./reports/random_forest_feature_importance.json",
+  "top_10_feature_importances": [
+    {
+      "feature": "pm25_mean_origin_day",
+      "importance": 0.514608314699656,
+      "rank": 1
+    },
+    {
+      "feature": "aqi_current_day",
+      "importance": 0.27363421776927355,
+      "rank": 2
+    },
+    {
+      "feature": "day_of_year",
+      "importance": 0.03581064267800019,
+      "rank": 3
+    },
+    {
+      "feature": "aqi_rolling_mean_7d",
+      "importance": 0.021595602442766006,
+      "rank": 4
+    },
+    {
+      "feature": "pm10_mean_origin_day",
+      "importance": 0.019672859493641972,
+      "rank": 5
+    },
+    {
+      "feature": "aqi_lag_1d",
+      "importance": 0.013073931636120162,
+      "rank": 6
+    },
+    {
+      "feature": "aqi_lag_7d",
+      "importance": 0.011617334955880259,
+      "rank": 7
+    },
+    {
+      "feature": "humidity_mean_origin_day",
+      "importance": 0.010700537868419995,
+      "rank": 8
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.010256718615198597,
+      "rank": 9
+    },
+    {
+      "feature": "aqi_lag_3d",
+      "importance": 0.01013591117057459,
+      "rank": 10
+    }
+  ],
+  "warnings_and_limitations": [
+    "Feature importance describes model-specific predictive contribution, not causation or scientific importance.",
+    "The 2026 forward-evaluation partition was not used for training, tuning, or model selection.",
+    "Prediction artifacts contain the identical persistence/Linear Regression comparison cohort; full-cohort predictions with missing current AQI are summarized in this report but not written to those artifacts.",
+    "Random Forest feature importance can be biased toward features with many possible split points and should not be interpreted causally."
+  ]
+}

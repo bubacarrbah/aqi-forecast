@@ -1,0 +1,171 @@
+{
+  "model": "RidgeRegression",
+  "model_configuration": {
+    "estimator": "sklearn.linear_model.Ridge",
+    "alpha": 1.0,
+    "fit_intercept": true,
+    "solver": "auto",
+    "scikit_learn_version": "1.10.0"
+  },
+  "target_column": "aqi_next_day",
+  "predictor_columns": [
+    "aqi_current_day",
+    "aqi_lag_1d",
+    "aqi_lag_2d",
+    "aqi_lag_3d",
+    "aqi_lag_7d",
+    "aqi_rolling_mean_3d",
+    "aqi_rolling_mean_7d",
+    "pm25_mean_origin_day",
+    "pm10_mean_origin_day",
+    "no2_mean_origin_day",
+    "so2_mean_origin_day",
+    "co_mean_origin_day",
+    "ozone_mean_origin_day",
+    "nh3_mean_origin_day",
+    "temperature_mean_origin_day",
+    "humidity_mean_origin_day",
+    "wind_speed_mean_origin_day",
+    "month",
+    "day_of_week",
+    "day_of_year"
+  ],
+  "preprocessing": {
+    "transformer": "ColumnTransformer",
+    "numerical_pipeline": [
+      "SimpleImputer(strategy='median', keep_empty_features=True)",
+      "StandardScaler()"
+    ],
+    "fit_scope": "training partition only (2018\u20132023)",
+    "target_imputation": false
+  },
+  "missing_value_handling": "Missing numeric predictors are median-imputed and standardized using training-only statistics. Missing targets are excluded from fitting and evaluation. No source dataset values are changed.",
+  "date_ranges": {
+    "training": {
+      "start": "2018-01-01",
+      "end": "2023-12-31"
+    },
+    "validation": {
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+    }
+  },
+  "row_counts": {
+    "training": {
+      "total_rows": 78876,
+      "valid_target_rows": 71669
+    },
+    "validation": {
+      "total_rows": 13176,
+      "valid_target_rows": 12567
+    }
+  },
+  "partition_usage": {
+    "training": "2018\u20132023",
+    "validation": "2024",
+    "test_2025_used": false,
+    "forward_2026_used": false,
+    "validation_used_for_alpha_tuning": false
+  },
+  "evaluations": {
+    "validation": {
+      "full_valid_target_cohort": {
+        "total_rows": 13176,
+        "valid_target_rows": 12567,
+        "evaluated_rows": 12567,
+        "excluded_rows": 609,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 40.56185231078467,
+          "rmse": 57.09734018974339,
+          "r2": 0.8012667569405136
+        }
+      },
+      "persistence_comparison_identical_cohort": {
+        "valid_target_rows": 12567,
+        "evaluated_rows": 12337,
+        "excluded_rows": 230,
+        "evaluation_coverage_percent": 98.16980981936818,
+        "cohort": "Valid next-day target and valid current-day AQI; identical station/date/actual rows across all five models.",
+        "metrics_by_model": {
+          "persistence": {
+            "mae": 40.53371442977629,
+            "rmse": 61.834447482616106,
+            "r2": 0.7679255842785686
+          },
+          "linear_regression": {
+            "mae": 40.19719804261968,
+            "rmse": 56.75743150187326,
+            "r2": 0.8044707366706576
+          },
+          "random_forest": {
+            "mae": 39.555837548924316,
+            "rmse": 55.111429041649,
+            "r2": 0.8156472410133468
+          },
+          "xgboost": {
+            "mae": 40.621540682914386,
+            "rmse": 56.385414652373754,
+            "r2": 0.8070255313709808
+          },
+          "ridge_regression": {
+            "mae": 40.19715165983682,
+            "rmse": 56.75707527920261,
+            "r2": 0.8044731910360492
+          }
+        },
+        "ridge_minus_existing_model_metrics": {
+          "ridge_minus_persistence": {
+            "mae": -0.3365627699394693,
+            "rmse": -5.077372203413496,
+            "r2": 0.03654760675748059
+          },
+          "ridge_minus_linear_regression": {
+            "mae": -4.638278286250852e-05,
+            "rmse": -0.00035622267065349433,
+            "r2": 2.4543653915909402e-06
+          },
+          "ridge_minus_random_forest": {
+            "mae": 0.6413141109125036,
+            "rmse": 1.6456462375536134,
+            "r2": -0.011174049977297651
+          },
+          "ridge_minus_xgboost": {
+            "mae": -0.4243890230775662,
+            "rmse": 0.3716606268288558,
+            "r2": -0.0025523403349315688
+          }
+        },
+        "ridge_mae_comparisons": {
+          "ridge_vs_persistence": {
+            "mae_improvement_aqi_points": 0.3365627699394693,
+            "mae_improvement_percent": 0.8303279743151999,
+            "result": "improvement"
+          },
+          "ridge_vs_linear_regression": {
+            "mae_improvement_aqi_points": 4.638278286250852e-05,
+            "mae_improvement_percent": 0.00011538809947233257,
+            "result": "improvement"
+          },
+          "ridge_vs_random_forest": {
+            "mae_improvement_aqi_points": -0.6413141109125036,
+            "mae_improvement_percent": -1.6212881603614115,
+            "result": "deterioration"
+          },
+          "ridge_vs_xgboost": {
+            "mae_improvement_aqi_points": 0.4243890230775662,
+            "mae_improvement_percent": 1.0447388650033804,
+            "result": "improvement"
+          }
+        },
+        "prediction_keys_match_all_models": true
+      }
+    }
+  },
+  "prediction_output": "./data/processed/ridge_regression_validation_predictions.parquet",
+  "warnings_and_limitations": [
+    "Alpha was fixed at 1.0; validation was not used for hyperparameter tuning.",
+    "2025 test and January\u2013September 2026 forward-evaluation data were not used for fitting or model selection.",
+    "The prediction Parquet follows the established persistence comparison cohort; full valid-target validation metrics are reported separately."
+  ]
+}

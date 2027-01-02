@@ -1,0 +1,698 @@
+{
+  "title": "Controlled residual-learning AQI forecasting experiment",
+  "scope": {
+    "training_origin_period": "2018\u20132023",
+    "chronological_validation": "2021, 2022, 2023 existing expanding-window folds",
+    "final_evaluation": "2024",
+    "no_2025_or_2026_origin_rows_loaded": true,
+    "target_date_convention": "Origin date D forecasts exact next calendar date D+1.",
+    "2024_december_31_target_boundary": "The existing 2024 origin partition includes 2024-12-31, whose next-day target date is 2025-01-01. No 2025 origin rows are loaded.",
+    "ordered_predictors": [
+      "aqi_current_day",
+      "aqi_lag_1d",
+      "aqi_lag_2d",
+      "aqi_lag_3d",
+      "aqi_lag_7d",
+      "aqi_rolling_mean_3d",
+      "aqi_rolling_mean_7d",
+      "pm25_mean_origin_day",
+      "pm10_mean_origin_day",
+      "no2_mean_origin_day",
+      "so2_mean_origin_day",
+      "co_mean_origin_day",
+      "ozone_mean_origin_day",
+      "nh3_mean_origin_day",
+      "temperature_mean_origin_day",
+      "humidity_mean_origin_day",
+      "wind_speed_mean_origin_day",
+      "month",
+      "day_of_week",
+      "day_of_year",
+      "aqi_change_1d",
+      "aqi_change_from_rolling_mean_3d",
+      "aqi_relative_change_1d",
+      "pm25_change_1d",
+      "pm25_change_from_rolling_mean_3d",
+      "pm10_change_1d",
+      "pm10_change_from_rolling_mean_3d",
+      "no2_change_1d",
+      "no2_change_from_rolling_mean_3d",
+      "so2_change_1d",
+      "so2_change_from_rolling_mean_3d",
+      "co_change_1d",
+      "co_change_from_rolling_mean_3d",
+      "ozone_change_1d",
+      "ozone_change_from_rolling_mean_3d",
+      "pm25_std_origin_day",
+      "pm10_std_origin_day",
+      "no2_std_origin_day",
+      "so2_std_origin_day",
+      "co_std_origin_day",
+      "ozone_std_origin_day"
+    ],
+    "predictor_count": 41,
+    "target_and_target_derived_predictors_excluded": true,
+    "xgboost_native_missing_predictor_handling": true
+  },
+  "residual_definition": {
+    "name": "aqi_change_next_day",
+    "formula": "aqi_next_day - aqi_current_day",
+    "forecast_reconstruction": "aqi_current_day + predicted_aqi_change = predicted_next_day_aqi",
+    "training_rows_require_valid_current_day_aqi": true,
+    "observations_with_missing_current_aqi_are_not_imputed": true
+  },
+  "model_configuration": {
+    "selected_candidate_id": "candidate_03",
+    "selected_hyperparameters": {
+      "subsample": 0.7,
+      "reg_lambda": 10,
+      "reg_alpha": 0.5,
+      "min_child_weight": 8,
+      "max_depth": 5,
+      "learning_rate": 0.02,
+      "gamma": 0,
+      "colsample_bytree": 0.6
+    },
+    "boosting_rounds": 336,
+    "parameters": {
+      "n_estimators": 336,
+      "learning_rate": 0.02,
+      "max_depth": 5,
+      "min_child_weight": 8,
+      "subsample": 0.7,
+      "colsample_bytree": 0.6,
+      "reg_lambda": 10,
+      "objective": "reg:squarederror",
+      "eval_metric": "mae",
+      "tree_method": "hist",
+      "random_state": 42,
+      "n_jobs": -1,
+      "reg_alpha": 0.5,
+      "gamma": 0
+    },
+    "xgboost_version": "3.5.0",
+    "scikit_learn_version": "1.10.0"
+  },
+  "temporal_integrity": {
+    "folds": {
+      "fold_1": {
+        "training_origin_date_range": [
+          "2018-01-01",
+          "2020-12-30"
+        ],
+        "validation_origin_date_range": [
+          "2021-01-01",
+          "2021-12-31"
+        ],
+        "training_target_date_range": [
+          "2018-01-02",
+          "2020-12-31"
+        ],
+        "validation_target_date_range": [
+          "2021-01-02",
+          "2022-01-01"
+        ],
+        "target_date_purge_verified": true,
+        "station_date_overlap": false,
+        "training_valid_target_rows": 34884,
+        "training_rows_with_valid_current_aqi": 34195,
+        "validation_valid_target_rows": 12104,
+        "validation_rows_with_valid_current_aqi": 11814
+      },
+      "fold_2": {
+        "training_origin_date_range": [
+          "2018-01-01",
+          "2021-12-30"
+        ],
+        "validation_origin_date_range": [
+          "2022-01-01",
+          "2022-12-31"
+        ],
+        "training_target_date_range": [
+          "2018-01-02",
+          "2021-12-31"
+        ],
+        "validation_target_date_range": [
+          "2022-01-02",
+          "2023-01-01"
+        ],
+        "target_date_purge_verified": true,
+        "station_date_overlap": false,
+        "training_valid_target_rows": 46989,
+        "training_rows_with_valid_current_aqi": 46012,
+        "validation_valid_target_rows": 12410,
+        "validation_rows_with_valid_current_aqi": 12121
+      },
+      "fold_3": {
+        "training_origin_date_range": [
+          "2018-01-01",
+          "2022-12-30"
+        ],
+        "validation_origin_date_range": [
+          "2023-01-01",
+          "2023-12-31"
+        ],
+        "training_target_date_range": [
+          "2018-01-02",
+          "2022-12-31"
+        ],
+        "validation_target_date_range": [
+          "2023-01-02",
+          "2024-01-01"
+        ],
+        "target_date_purge_verified": true,
+        "station_date_overlap": false,
+        "training_valid_target_rows": 59399,
+        "training_rows_with_valid_current_aqi": 58131,
+        "validation_valid_target_rows": 12236,
+        "validation_rows_with_valid_current_aqi": 11985
+      }
+    },
+    "final_training_period": [
+      "2018-01-01",
+      "2023-12-31"
+    ],
+    "final_validation_period": [
+      "2024-01-01",
+      "2024-12-31"
+    ],
+    "final_training_target_date_precedes_validation_target_date": true,
+    "station_grouping_verified": true,
+    "target_used_as_predictor": false
+  },
+  "chronological_validation": {
+    "folds": {
+      "fold_1": {
+        "training_origin_date_range": [
+          "2018-01-01",
+          "2020-12-30"
+        ],
+        "validation_origin_date_range": [
+          "2021-01-01",
+          "2021-12-31"
+        ],
+        "training_target_date_range": [
+          "2018-01-02",
+          "2020-12-31"
+        ],
+        "validation_target_date_range": [
+          "2021-01-02",
+          "2022-01-01"
+        ],
+        "target_date_purge_verified": true,
+        "station_date_overlap": false,
+        "training_valid_target_rows": 34884,
+        "training_rows_with_valid_current_aqi": 34195,
+        "validation_valid_target_rows": 12104,
+        "validation_rows_with_valid_current_aqi": 11814,
+        "regression": {
+          "valid_target_rows": 12104,
+          "valid_current_day_aqi_rows": 11814,
+          "missing_current_day_aqi_rows": 290,
+          "residual_model_coverage_percent": 97.60409781890284,
+          "full_valid_target_cohort": {
+            "residual_xgboost": {
+              "valid_target_rows": 12104,
+              "valid_current_day_aqi_rows": 11814,
+              "evaluated_rows": 11814,
+              "coverage_percent_of_valid_targets": 97.60409781890284,
+              "mae": 40.78297822319211,
+              "rmse": 58.6795974349111,
+              "r2": 0.8122739530146705,
+              "mean_signed_error": -0.8965102674349615
+            },
+            "direct_tuned_xgboost": {
+              "valid_target_rows": 12104,
+              "valid_current_day_aqi_rows": 11814,
+              "evaluated_rows": 12104,
+              "coverage_percent_of_valid_targets": 100.0,
+              "mae": 41.23864258859815,
+              "rmse": 58.9165215700081,
+              "r2": 0.8098586123119038,
+              "mean_signed_error": -1.0008912631150302
+            },
+            "experimental_random_forest": {
+              "valid_target_rows": 12104,
+              "valid_current_day_aqi_rows": 11814,
+              "evaluated_rows": 12104,
+              "coverage_percent_of_valid_targets": 100.0,
+              "mae": 42.24947451016536,
+              "rmse": 60.17938927408957,
+              "r2": 0.8016199411272912,
+              "mean_signed_error": 0.3274821773748907
+            },
+            "persistence": {
+              "valid_target_rows": 12104,
+              "valid_current_day_aqi_rows": 11814,
+              "evaluated_rows": 11814,
+              "coverage_percent_of_valid_targets": 97.60409781890284,
+              "mae": 42.312658971622945,
+              "rmse": 66.78890727526894,
+              "r2": 0.7568025819686588,
+              "mean_signed_error": 0.05975223042535799
+            }
+          },
+          "common_all_model_cohort": {
+            "evaluated_rows": 11814,
+            "station_date_and_actual_aqi_alignment_verified": true,
+            "models": {
+              "residual_xgboost": {
+                "evaluated_rows": 11814,
+                "mae": 40.78297822319211,
+                "rmse": 58.6795974349111,
+                "r2": 0.8122739530146705,
+                "mean_signed_error": -0.8965102674349615
+              },
+              "direct_tuned_xgboost": {
+                "evaluated_rows": 11814,
+                "mae": 41.07356385427399,
+                "rmse": 58.67354254734379,
+                "r2": 0.8123126922533217,
+                "mean_signed_error": -0.9891850428013222
+              },
+              "experimental_random_forest": {
+                "evaluated_rows": 11814,
+                "mae": 42.07953944913474,
+                "rmse": 59.893382147265626,
+                "r2": 0.8044274222811894,
+                "mean_signed_error": 0.4002181712481107
+              },
+              "persistence": {
+                "evaluated_rows": 11814,
+                "mae": 42.312658971622945,
+                "rmse": 66.78890727526894,
+                "r2": 0.7568025819686588,
+                "mean_signed_error": 0.05975223042535799
+              }
+            }
+          }
+        }
+      },
+      "fold_2": {
+        "training_origin_date_range": [
+          "2018-01-01",
+          "2021-12-30"
+        ],
+        "validation_origin_date_range": [
+          "2022-01-01",
+          "2022-12-31"
+        ],
+        "training_target_date_range": [
+          "2018-01-02",
+          "2021-12-31"
+        ],
+        "validation_target_date_range": [
+          "2022-01-02",
+          "2023-01-01"
+        ],
+        "target_date_purge_verified": true,
+        "station_date_overlap": false,
+        "training_valid_target_rows": 46989,
+        "training_rows_with_valid_current_aqi": 46012,
+        "validation_valid_target_rows": 12410,
+        "validation_rows_with_valid_current_aqi": 12121,
+        "regression": {
+          "valid_target_rows": 12410,
+          "valid_current_day_aqi_rows": 12121,
+          "missing_current_day_aqi_rows": 289,
+          "residual_model_coverage_percent": 97.67123287671234,
+          "full_valid_target_cohort": {
+            "residual_xgboost": {
+              "valid_target_rows": 12410,
+              "valid_current_day_aqi_rows": 12121,
+              "evaluated_rows": 12121,
+              "coverage_percent_of_valid_targets": 97.67123287671234,
+              "mae": 39.98753355902581,
+              "rmse": 56.611800260684674,
+              "r2": 0.7826666082095664,
+              "mean_signed_error": 1.2072199547496973
+            },
+            "direct_tuned_xgboost": {
+              "valid_target_rows": 12410,
+              "valid_current_day_aqi_rows": 12121,
+              "evaluated_rows": 12410,
+              "coverage_percent_of_valid_targets": 100.0,
+              "mae": 40.126088414441746,
+              "rmse": 56.33564287532094,
+              "r2": 0.7840710144931018,
+              "mean_signed_error": 1.6720961166004344
+            },
+            "experimental_random_forest": {
+              "valid_target_rows": 12410,
+              "valid_current_day_aqi_rows": 12121,
+              "evaluated_rows": 12410,
+              "coverage_percent_of_valid_targets": 100.0,
+              "mae": 40.86457537464505,
+              "rmse": 57.357393295400875,
+              "r2": 0.7761674477622311,
+              "mean_signed_error": 2.059949442419935
+            },
+            "persistence": {
+              "valid_target_rows": 12410,
+              "valid_current_day_aqi_rows": 12121,
+              "evaluated_rows": 12121,
+              "coverage_percent_of_valid_targets": 97.67123287671234,
+              "mae": 42.66419100966791,
+              "rmse": 64.39614824486388,
+              "r2": 0.7187889970151957,
+              "mean_signed_error": 0.3128205269415713
+            }
+          },
+          "common_all_model_cohort": {
+            "evaluated_rows": 12121,
+            "station_date_and_actual_aqi_alignment_verified": true,
+            "models": {
+              "residual_xgboost": {
+                "evaluated_rows": 12121,
+                "mae": 39.98753355902581,
+                "rmse": 56.611800260684674,
+                "r2": 0.7826666082095664,
+                "mean_signed_error": 1.2072199547496973
+              },
+              "direct_tuned_xgboost": {
+                "evaluated_rows": 12121,
+                "mae": 39.96805861396047,
+                "rmse": 56.14950192624559,
+                "r2": 0.7862016531372396,
+                "mean_signed_error": 1.4954624084876482
+              },
+              "experimental_random_forest": {
+                "evaluated_rows": 12121,
+                "mae": 40.763009340868386,
+                "rmse": 57.22727732538729,
+                "r2": 0.7779152719369443,
+                "mean_signed_error": 1.9454403700230007
+              },
+              "persistence": {
+                "evaluated_rows": 12121,
+                "mae": 42.66419100966791,
+                "rmse": 64.39614824486388,
+                "r2": 0.7187889970151957,
+                "mean_signed_error": 0.3128205269415713
+              }
+            }
+          }
+        }
+      },
+      "fold_3": {
+        "training_origin_date_range": [
+          "2018-01-01",
+          "2022-12-30"
+        ],
+        "validation_origin_date_range": [
+          "2023-01-01",
+          "2023-12-31"
+        ],
+        "training_target_date_range": [
+          "2018-01-02",
+          "2022-12-31"
+        ],
+        "validation_target_date_range": [
+          "2023-01-02",
+          "2024-01-01"
+        ],
+        "target_date_purge_verified": true,
+        "station_date_overlap": false,
+        "training_valid_target_rows": 59399,
+        "training_rows_with_valid_current_aqi": 58131,
+        "validation_valid_target_rows": 12236,
+        "validation_rows_with_valid_current_aqi": 11985,
+        "regression": {
+          "valid_target_rows": 12236,
+          "valid_current_day_aqi_rows": 11985,
+          "missing_current_day_aqi_rows": 251,
+          "residual_model_coverage_percent": 97.94867603792089,
+          "full_valid_target_cohort": {
+            "residual_xgboost": {
+              "valid_target_rows": 12236,
+              "valid_current_day_aqi_rows": 11985,
+              "evaluated_rows": 11985,
+              "coverage_percent_of_valid_targets": 97.94867603792089,
+              "mae": 39.755142794319056,
+              "rmse": 57.303565643080304,
+              "r2": 0.806237585312343,
+              "mean_signed_error": 0.7065187511471509
+            },
+            "direct_tuned_xgboost": {
+              "valid_target_rows": 12236,
+              "valid_current_day_aqi_rows": 11985,
+              "evaluated_rows": 12236,
+              "coverage_percent_of_valid_targets": 100.0,
+              "mae": 39.43770525805407,
+              "rmse": 56.53931752585419,
+              "r2": 0.8109861072557746,
+              "mean_signed_error": 0.04599711241162009
+            },
+            "experimental_random_forest": {
+              "valid_target_rows": 12236,
+              "valid_current_day_aqi_rows": 11985,
+              "evaluated_rows": 12236,
+              "coverage_percent_of_valid_targets": 100.0,
+              "mae": 40.02368166801249,
+              "rmse": 57.413504146211295,
+              "r2": 0.8050960184677737,
+              "mean_signed_error": 1.4674766598110973
+            },
+            "persistence": {
+              "valid_target_rows": 12236,
+              "valid_current_day_aqi_rows": 11985,
+              "evaluated_rows": 11985,
+              "coverage_percent_of_valid_targets": 97.94867603792089,
+              "mae": 42.70253420251243,
+              "rmse": 65.8079171704191,
+              "r2": 0.7444578545630628,
+              "mean_signed_error": -0.08966205494845707
+            }
+          },
+          "common_all_model_cohort": {
+            "evaluated_rows": 11985,
+            "station_date_and_actual_aqi_alignment_verified": true,
+            "models": {
+              "residual_xgboost": {
+                "evaluated_rows": 11985,
+                "mae": 39.755142794319056,
+                "rmse": 57.303565643080304,
+                "r2": 0.806237585312343,
+                "mean_signed_error": 0.7065187511471509
+              },
+              "direct_tuned_xgboost": {
+                "evaluated_rows": 11985,
+                "mae": 39.45551291202187,
+                "rmse": 56.56440789477436,
+                "r2": 0.8112040227741251,
+                "mean_signed_error": 0.05446122202859741
+              },
+              "experimental_random_forest": {
+                "evaluated_rows": 11985,
+                "mae": 40.041982018241505,
+                "rmse": 57.433155550579464,
+                "r2": 0.8053602212114114,
+                "mean_signed_error": 1.5310014657490816
+              },
+              "persistence": {
+                "evaluated_rows": 11985,
+                "mae": 42.70253420251243,
+                "rmse": 65.8079171704191,
+                "r2": 0.7444578545630628,
+                "mean_signed_error": -0.08966205494845707
+              }
+            }
+          }
+        }
+      }
+    },
+    "pooled_validation": {
+      "valid_target_rows": 36750,
+      "valid_current_day_aqi_rows": 35920,
+      "missing_current_day_aqi_rows": 830,
+      "residual_model_coverage_percent": 97.74149659863946,
+      "full_valid_target_cohort": {
+        "residual_xgboost": {
+          "valid_target_rows": 36750,
+          "valid_current_day_aqi_rows": 35920,
+          "evaluated_rows": 35920,
+          "coverage_percent_of_valid_targets": 97.74149659863946,
+          "mae": 40.17161429252945,
+          "rmse": 57.52910579813451,
+          "r2": 0.8014032946550524,
+          "mean_signed_error": 0.3482452117077688
+        },
+        "direct_tuned_xgboost": {
+          "valid_target_rows": 36750,
+          "valid_current_day_aqi_rows": 35920,
+          "evaluated_rows": 36750,
+          "coverage_percent_of_valid_targets": 100.0,
+          "mae": 40.26332105178676,
+          "rmse": 57.2654176732314,
+          "r2": 0.802557857914445,
+          "mean_signed_error": 0.250306003421378
+        },
+        "experimental_random_forest": {
+          "valid_target_rows": 36750,
+          "valid_current_day_aqi_rows": 35920,
+          "evaluated_rows": 36750,
+          "coverage_percent_of_valid_targets": 100.0,
+          "mae": 41.04072894585544,
+          "rmse": 58.32032057005067,
+          "r2": 0.7952165789908503,
+          "mean_signed_error": 1.2920778575462764
+        },
+        "persistence": {
+          "valid_target_rows": 36750,
+          "valid_current_day_aqi_rows": 35920,
+          "evaluated_rows": 35920,
+          "coverage_percent_of_valid_targets": 97.74149659863946,
+          "mae": 42.56136650156041,
+          "rmse": 65.6615209893375,
+          "r2": 0.7412867514557072,
+          "mean_signed_error": 0.09529539890720232
+        }
+      },
+      "common_all_model_cohort": {
+        "evaluated_rows": 35920,
+        "station_date_and_actual_aqi_alignment_verified": true,
+        "models": {
+          "residual_xgboost": {
+            "evaluated_rows": 35920,
+            "mae": 40.17161429252945,
+            "rmse": 57.52910579813451,
+            "r2": 0.8014032946550524,
+            "mean_signed_error": 0.3482452117077688
+          },
+          "direct_tuned_xgboost": {
+            "evaluated_rows": 35920,
+            "mae": 40.16064153910885,
+            "rmse": 57.12872091499929,
+            "r2": 0.8041580191436692,
+            "mean_signed_error": 0.19746618885402845
+          },
+          "experimental_random_forest": {
+            "evaluated_rows": 35920,
+            "mae": 40.95543624057261,
+            "rmse": 58.18537489183598,
+            "r2": 0.7968464265874713,
+            "mean_signed_error": 1.2989396650104876
+          },
+          "persistence": {
+            "evaluated_rows": 35920,
+            "mae": 42.56136650156041,
+            "rmse": 65.6615209893375,
+            "r2": 0.7412867514557072,
+            "mean_signed_error": 0.09529539890720232
+          }
+        }
+      }
+    }
+  },
+  "2024_evaluation": {
+    "training_period": "2018\u20132023",
+    "validation_year": 2024,
+    "2024_used_for_tuning_or_selection": false,
+    "experimental_random_forest_training_rows": 71669,
+    "valid_target_rows": 12567,
+    "valid_current_day_aqi_rows": 12337,
+    "missing_current_day_aqi_rows": 230,
+    "residual_model_coverage_percent": 98.16980981936818,
+    "full_valid_target_cohort": {
+      "residual_xgboost": {
+        "valid_target_rows": 12567,
+        "valid_current_day_aqi_rows": 12337,
+        "evaluated_rows": 12337,
+        "coverage_percent_of_valid_targets": 98.16980981936818,
+        "mae": 38.86255347954497,
+        "rmse": 54.68254574372755,
+        "r2": 0.8185053839105745,
+        "mean_signed_error": 0.7485374859908202
+      },
+      "direct_tuned_xgboost": {
+        "valid_target_rows": 12567,
+        "valid_current_day_aqi_rows": 12337,
+        "evaluated_rows": 12567,
+        "coverage_percent_of_valid_targets": 100.0,
+        "mae": 38.7833664307993,
+        "rmse": 54.276368377968865,
+        "r2": 0.8204190241444203,
+        "mean_signed_error": 1.356446067245161
+      },
+      "experimental_random_forest": {
+        "valid_target_rows": 12567,
+        "valid_current_day_aqi_rows": 12337,
+        "evaluated_rows": 12567,
+        "coverage_percent_of_valid_targets": 100.0,
+        "mae": 39.02494860521267,
+        "rmse": 54.70486489866894,
+        "r2": 0.8175723498310002,
+        "mean_signed_error": 1.0922443376808477
+      },
+      "persistence": {
+        "valid_target_rows": 12567,
+        "valid_current_day_aqi_rows": 12337,
+        "evaluated_rows": 12337,
+        "coverage_percent_of_valid_targets": 98.16980981936818,
+        "mae": 40.533714429776296,
+        "rmse": 61.83444748261611,
+        "r2": 0.7679255842785686,
+        "mean_signed_error": -0.15640157606930966
+      }
+    },
+    "common_all_model_cohort": {
+      "evaluated_rows": 12337,
+      "station_date_and_actual_aqi_alignment_verified": true,
+      "models": {
+        "residual_xgboost": {
+          "evaluated_rows": 12337,
+          "mae": 38.86255347954497,
+          "rmse": 54.68254574372755,
+          "r2": 0.8185053839105745,
+          "mean_signed_error": 0.7485374859908202
+        },
+        "direct_tuned_xgboost": {
+          "evaluated_rows": 12337,
+          "mae": 38.66493509581482,
+          "rmse": 54.11990437230455,
+          "r2": 0.822221049623868,
+          "mean_signed_error": 1.1943440005303099
+        },
+        "experimental_random_forest": {
+          "evaluated_rows": 12337,
+          "mae": 38.89859552711459,
+          "rmse": 54.51203353889756,
+          "r2": 0.8196354994486892,
+          "mean_signed_error": 0.9494583837556032
+        },
+        "persistence": {
+          "evaluated_rows": 12337,
+          "mae": 40.533714429776296,
+          "rmse": 61.83444748261611,
+          "r2": 0.7679255842785686,
+          "mean_signed_error": -0.15640157606930966
+        }
+      }
+    }
+  },
+  "comparison_policy": {
+    "full_valid_target_cohort_and_common_cohort_both_reported": true,
+    "common_cohort_requires_predictions_from_all_four_methods": true,
+    "station_date_actual_aqi_alignment_verified": true,
+    "missing_current_aqi_does_not_receive_fallback_prediction": true,
+    "prediction_bias_sign_convention": "predicted_aqi - actual_aqi; negative values underpredict."
+  },
+  "diagnostics": {
+    "csv_files": {
+      "cv_aqi_category_performance.csv": "./reports/diagnostics/residual_learning/cv_aqi_category_performance.csv",
+      "2024_aqi_category_performance.csv": "./reports/diagnostics/residual_learning/2024_aqi_category_performance.csv",
+      "cv_station_performance.csv": "./reports/diagnostics/residual_learning/cv_station_performance.csv",
+      "2024_station_performance.csv": "./reports/diagnostics/residual_learning/2024_station_performance.csv",
+      "cv_target_month_performance.csv": "./reports/diagnostics/residual_learning/cv_target_month_performance.csv",
+      "2024_target_month_performance.csv": "./reports/diagnostics/residual_learning/2024_target_month_performance.csv",
+      "cv_aqi_change_range_performance.csv": "./reports/diagnostics/residual_learning/cv_aqi_change_range_performance.csv",
+      "2024_aqi_change_range_performance.csv": "./reports/diagnostics/residual_learning/2024_aqi_change_range_performance.csv",
+      "cv_severe_performance.csv": "./reports/diagnostics/residual_learning/cv_severe_performance.csv",
+      "2024_severe_performance.csv": "./reports/diagnostics/residual_learning/2024_severe_performance.csv",
+      "cv_actual_aqi_change_distribution.csv": "./reports/diagnostics/residual_learning/cv_actual_aqi_change_distribution.csv",
+      "2024_actual_aqi_change_distribution.csv": "./reports/diagnostics/residual_learning/2024_actual_aqi_change_distribution.csv"
+    },
+    "cv_predictions": "./data/processed/residual_learning_cv_predictions.parquet",
+    "2024_predictions": "./data/processed/residual_learning_2024_predictions.parquet"
+  }
+}

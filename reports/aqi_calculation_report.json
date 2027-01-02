@@ -1,6 +1,6 @@
 {
-  "source": "/home/b-bah/Projects/aqi-forecast/data/processed/hourly_observations.parquet",
-  "output": "/home/b-bah/Projects/aqi-forecast/data/processed/daily_station_aqi.parquet",
+  "source": "./data/processed/hourly_observations.parquet",
+  "output": "./data/processed/daily_station_aqi.parquet",
   "daily_rows": 151515,
   "hourly_rows_read": 3636360,
   "unique_station_ids": [

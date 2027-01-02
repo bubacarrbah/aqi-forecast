@@ -1,0 +1,384 @@
+{
+  "model": "XGBRegressor",
+  "model_configuration": {
+    "estimator": "xgboost.XGBRegressor",
+    "n_estimators": 600,
+    "learning_rate": 0.05,
+    "max_depth": 6,
+    "min_child_weight": 3,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "objective": "reg:squarederror",
+    "eval_metric": "mae",
+    "tree_method": "hist",
+    "random_state": 42,
+    "n_jobs": -1,
+    "xgboost_version": "3.5.0",
+    "scikit_learn_version": "1.10.0"
+  },
+  "target_column": "aqi_next_day",
+  "predictor_columns": [
+    "aqi_current_day",
+    "aqi_lag_1d",
+    "aqi_lag_2d",
+    "aqi_lag_3d",
+    "aqi_lag_7d",
+    "aqi_rolling_mean_3d",
+    "aqi_rolling_mean_7d",
+    "pm25_mean_origin_day",
+    "pm10_mean_origin_day",
+    "no2_mean_origin_day",
+    "so2_mean_origin_day",
+    "co_mean_origin_day",
+    "ozone_mean_origin_day",
+    "nh3_mean_origin_day",
+    "temperature_mean_origin_day",
+    "humidity_mean_origin_day",
+    "wind_speed_mean_origin_day",
+    "month",
+    "day_of_week",
+    "day_of_year"
+  ],
+  "preprocessing": {
+    "transformer": "ColumnTransformer",
+    "numerical_pipeline": [
+      "passthrough; XGBoost handles NaN natively"
+    ],
+    "missing_predictor_imputation": false,
+    "scaling": false,
+    "fit_scope": "training partition only (2018\u20132023)",
+    "target_imputation": false
+  },
+  "missing_value_handling": "Predictor NaN values are preserved for native XGBoost handling. Infinite predictor values, if any, are converted to NaN on in-memory partition copies and counted below. Non-finite targets are excluded.",
+  "infinite_value_handling": {
+    "training": {
+      "non_finite_targets_excluded": 0,
+      "infinite_predictor_values_converted_to_missing": {
+        "aqi_current_day": 0,
+        "aqi_lag_1d": 0,
+        "aqi_lag_2d": 0,
+        "aqi_lag_3d": 0,
+        "aqi_lag_7d": 0,
+        "aqi_rolling_mean_3d": 0,
+        "aqi_rolling_mean_7d": 0,
+        "pm25_mean_origin_day": 0,
+        "pm10_mean_origin_day": 0,
+        "no2_mean_origin_day": 0,
+        "so2_mean_origin_day": 0,
+        "co_mean_origin_day": 0,
+        "ozone_mean_origin_day": 0,
+        "nh3_mean_origin_day": 0,
+        "temperature_mean_origin_day": 0,
+        "humidity_mean_origin_day": 0,
+        "wind_speed_mean_origin_day": 0,
+        "month": 0,
+        "day_of_week": 0,
+        "day_of_year": 0
+      },
+      "infinite_predictor_values_converted_count": 0
+    },
+    "validation": {
+      "non_finite_targets_excluded": 0,
+      "infinite_predictor_values_converted_to_missing": {
+        "aqi_current_day": 0,
+        "aqi_lag_1d": 0,
+        "aqi_lag_2d": 0,
+        "aqi_lag_3d": 0,
+        "aqi_lag_7d": 0,
+        "aqi_rolling_mean_3d": 0,
+        "aqi_rolling_mean_7d": 0,
+        "pm25_mean_origin_day": 0,
+        "pm10_mean_origin_day": 0,
+        "no2_mean_origin_day": 0,
+        "so2_mean_origin_day": 0,
+        "co_mean_origin_day": 0,
+        "ozone_mean_origin_day": 0,
+        "nh3_mean_origin_day": 0,
+        "temperature_mean_origin_day": 0,
+        "humidity_mean_origin_day": 0,
+        "wind_speed_mean_origin_day": 0,
+        "month": 0,
+        "day_of_week": 0,
+        "day_of_year": 0
+      },
+      "infinite_predictor_values_converted_count": 0
+    },
+    "testing": {
+      "non_finite_targets_excluded": 0,
+      "infinite_predictor_values_converted_to_missing": {
+        "aqi_current_day": 0,
+        "aqi_lag_1d": 0,
+        "aqi_lag_2d": 0,
+        "aqi_lag_3d": 0,
+        "aqi_lag_7d": 0,
+        "aqi_rolling_mean_3d": 0,
+        "aqi_rolling_mean_7d": 0,
+        "pm25_mean_origin_day": 0,
+        "pm10_mean_origin_day": 0,
+        "no2_mean_origin_day": 0,
+        "so2_mean_origin_day": 0,
+        "co_mean_origin_day": 0,
+        "ozone_mean_origin_day": 0,
+        "nh3_mean_origin_day": 0,
+        "temperature_mean_origin_day": 0,
+        "humidity_mean_origin_day": 0,
+        "wind_speed_mean_origin_day": 0,
+        "month": 0,
+        "day_of_week": 0,
+        "day_of_year": 0
+      },
+      "infinite_predictor_values_converted_count": 0
+    }
+  },
+  "date_ranges": {
+    "training": {
+      "start": "2018-01-01",
+      "end": "2023-12-31"
+    },
+    "validation": {
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+    },
+    "testing": {
+      "start": "2025-01-01",
+      "end": "2025-12-31"
+    }
+  },
+  "row_counts": {
+    "training": {
+      "total_rows": 78876,
+      "valid_target_rows": 71669
+    },
+    "validation": {
+      "total_rows": 13176,
+      "valid_target_rows": 12567
+    },
+    "testing": {
+      "total_rows": 13140,
+      "valid_target_rows": 12729
+    }
+  },
+  "training_rows": 71669,
+  "forward_evaluation": {
+    "date_range": {
+      "start": "2026-01-01",
+      "end": "2026-09-30"
+    },
+    "used_for_training_tuning_or_model_selection": false
+  },
+  "evaluations": {
+    "validation": {
+      "full_model_evaluation": {
+        "total_rows": 13176,
+        "valid_target_rows": 12567,
+        "evaluated_rows": 12567,
+        "excluded_rows": 609,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 40.73138233126038,
+          "rmse": 56.61060486479686,
+          "r2": 0.804640581084476
+        }
+      },
+      "identical_cohort_comparison": {
+        "evaluated_rows": 12337,
+        "evaluation_coverage_percent": 98.16980981936818,
+        "cohort": "Valid target and valid current-day AQI; station/date keys match persistence, Linear Regression and Random Forest.",
+        "metrics_by_model": {
+          "persistence": {
+            "mae": 40.53371442977629,
+            "rmse": 61.834447482616106,
+            "r2": 0.7679255842785686
+          },
+          "linear_regression": {
+            "mae": 40.19719804261968,
+            "rmse": 56.75743150187326,
+            "r2": 0.8044707366706576
+          },
+          "random_forest": {
+            "mae": 39.555837548924316,
+            "rmse": 55.111429041649,
+            "r2": 0.8156472410133468
+          },
+          "xgboost": {
+            "mae": 40.621540682914386,
+            "rmse": 56.385414652373754,
+            "r2": 0.8070255313709808
+          }
+        },
+        "mae_improvements": {
+          "xgboost_vs_persistence_mae": {
+            "mae_improvement_aqi_points": -0.08782625313809689,
+            "mae_improvement_percent": -0.2166745741751692,
+            "result": "deterioration"
+          },
+          "xgboost_vs_linear_regression_mae": {
+            "mae_improvement_aqi_points": -0.4243426402947037,
+            "mae_improvement_percent": -1.05565228662154,
+            "result": "deterioration"
+          },
+          "xgboost_vs_random_forest_mae": {
+            "mae_improvement_aqi_points": -1.0657031339900698,
+            "mae_improvement_percent": -2.694174109376305,
+            "result": "deterioration"
+          }
+        },
+        "metric_differences": {
+          "xgboost_minus_persistence": {
+            "mae": 0.08782625313809689,
+            "rmse": -5.449032830242352,
+            "r2": 0.03909994709241216
+          },
+          "xgboost_minus_linear_regression": {
+            "mae": 0.4243426402947037,
+            "rmse": -0.3720168494995093,
+            "r2": 0.0025547947003231597
+          },
+          "xgboost_minus_random_forest": {
+            "mae": 1.0657031339900698,
+            "rmse": 1.2739856107247576,
+            "r2": -0.008621709642366082
+          }
+        },
+        "prediction_keys_match_all_models": true
+      }
+    },
+    "testing": {
+      "full_model_evaluation": {
+        "total_rows": 13140,
+        "valid_target_rows": 12729,
+        "evaluated_rows": 12729,
+        "excluded_rows": 411,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 38.91772358201774,
+          "rmse": 55.023461097153536,
+          "r2": 0.8180620106631131
+        }
+      },
+      "identical_cohort_comparison": {
+        "evaluated_rows": 12506,
+        "evaluation_coverage_percent": 98.24809490140623,
+        "cohort": "Valid target and valid current-day AQI; station/date keys match persistence, Linear Regression and Random Forest.",
+        "metrics_by_model": {
+          "persistence": {
+            "mae": 38.322597413775604,
+            "rmse": 59.3289146750983,
+            "r2": 0.7889600427479811
+          },
+          "linear_regression": {
+            "mae": 37.83855650972043,
+            "rmse": 54.16106661361229,
+            "r2": 0.8241241133882364
+          },
+          "random_forest": {
+            "mae": 38.32443443339154,
+            "rmse": 53.9126644159497,
+            "r2": 0.8257336744662367
+          },
+          "xgboost": {
+            "mae": 38.974612668692686,
+            "rmse": 55.12420840246005,
+            "r2": 0.8178133229508224
+          }
+        },
+        "mae_improvements": {
+          "xgboost_vs_persistence_mae": {
+            "mae_improvement_aqi_points": -0.6520152549170817,
+            "mae_improvement_percent": -1.701385863481961,
+            "result": "deterioration"
+          },
+          "xgboost_vs_linear_regression_mae": {
+            "mae_improvement_aqi_points": -1.1360561589722522,
+            "mae_improvement_percent": -3.002377108863569,
+            "result": "deterioration"
+          },
+          "xgboost_vs_random_forest_mae": {
+            "mae_improvement_aqi_points": -0.6501782353011478,
+            "mae_improvement_percent": -1.6965109724741474,
+            "result": "deterioration"
+          }
+        },
+        "metric_differences": {
+          "xgboost_minus_persistence": {
+            "mae": 0.6520152549170817,
+            "rmse": -4.204706272638248,
+            "r2": 0.02885328020284128
+          },
+          "xgboost_minus_linear_regression": {
+            "mae": 1.1360561589722522,
+            "rmse": 0.9631417888477571,
+            "r2": -0.0063107904374140045
+          },
+          "xgboost_minus_random_forest": {
+            "mae": 0.6501782353011478,
+            "rmse": 1.2115439865103497,
+            "r2": -0.007920351515414259
+          }
+        },
+        "prediction_keys_match_all_models": true
+      }
+    }
+  },
+  "prediction_file_cohort": "Valid-target rows with valid aqi_current_day, matching all three existing model prediction files. Full-cohort results are separately reported above.",
+  "feature_importance_report": "./reports/xgboost_feature_importance.json",
+  "top_10_feature_importances": [
+    {
+      "feature": "pm25_mean_origin_day",
+      "gain_importance": 2148327.5,
+      "rank": 1
+    },
+    {
+      "feature": "aqi_current_day",
+      "gain_importance": 1768363.25,
+      "rank": 2
+    },
+    {
+      "feature": "aqi_rolling_mean_7d",
+      "gain_importance": 220746.34375,
+      "rank": 3
+    },
+    {
+      "feature": "pm10_mean_origin_day",
+      "gain_importance": 158928.78125,
+      "rank": 4
+    },
+    {
+      "feature": "day_of_year",
+      "gain_importance": 89500.34375,
+      "rank": 5
+    },
+    {
+      "feature": "month",
+      "gain_importance": 75081.765625,
+      "rank": 6
+    },
+    {
+      "feature": "day_of_week",
+      "gain_importance": 66408.6015625,
+      "rank": 7
+    },
+    {
+      "feature": "aqi_rolling_mean_3d",
+      "gain_importance": 48421.234375,
+      "rank": 8
+    },
+    {
+      "feature": "aqi_lag_1d",
+      "gain_importance": 46433.71875,
+      "rank": 9
+    },
+    {
+      "feature": "humidity_mean_origin_day",
+      "gain_importance": 40337.9375,
+      "rank": 10
+    }
+  ],
+  "warnings_and_limitations": [
+    "Gain feature importance describes predictive contribution, not causation or scientific importance.",
+    "The 2026 forward-evaluation partition was not used for training or model selection.",
+    "Prediction artifacts contain only the shared persistence/Linear Regression/Random Forest cohort; full-cohort predictions with missing current AQI are summarized separately.",
+    "No infinite predictor values were found in training, validation, or test data."
+  ]
+}

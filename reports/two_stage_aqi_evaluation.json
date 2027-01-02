@@ -1,0 +1,1708 @@
+{
+  "title": "Controlled two-stage AQI forecasting experiment",
+  "scope": {
+    "training_period": "2018\u20132023 only",
+    "chronological_validation": "2021\u20132023 existing expanding-window folds",
+    "final_evaluation": "2024 only; no tuning or selection based on 2024",
+    "target": "aqi_next_day",
+    "target_date_convention": "Origin date D predicts exact next calendar date D+1.",
+    "predictor_count": 41,
+    "ordered_predictors": [
+      "aqi_current_day",
+      "aqi_lag_1d",
+      "aqi_lag_2d",
+      "aqi_lag_3d",
+      "aqi_lag_7d",
+      "aqi_rolling_mean_3d",
+      "aqi_rolling_mean_7d",
+      "pm25_mean_origin_day",
+      "pm10_mean_origin_day",
+      "no2_mean_origin_day",
+      "so2_mean_origin_day",
+      "co_mean_origin_day",
+      "ozone_mean_origin_day",
+      "nh3_mean_origin_day",
+      "temperature_mean_origin_day",
+      "humidity_mean_origin_day",
+      "wind_speed_mean_origin_day",
+      "month",
+      "day_of_week",
+      "day_of_year",
+      "aqi_change_1d",
+      "aqi_change_from_rolling_mean_3d",
+      "aqi_relative_change_1d",
+      "pm25_change_1d",
+      "pm25_change_from_rolling_mean_3d",
+      "pm10_change_1d",
+      "pm10_change_from_rolling_mean_3d",
+      "no2_change_1d",
+      "no2_change_from_rolling_mean_3d",
+      "so2_change_1d",
+      "so2_change_from_rolling_mean_3d",
+      "co_change_1d",
+      "co_change_from_rolling_mean_3d",
+      "ozone_change_1d",
+      "ozone_change_from_rolling_mean_3d",
+      "pm25_std_origin_day",
+      "pm10_std_origin_day",
+      "no2_std_origin_day",
+      "so2_std_origin_day",
+      "co_std_origin_day",
+      "ozone_std_origin_day"
+    ],
+    "target_and_target_category_excluded_from_predictors": true,
+    "missing_predictors": "Native XGBoost missing-value handling; no imputation.",
+    "no_2025_or_2026_origin_rows_loaded": true,
+    "target_date_boundary_note": "The 2024-12-31 origin is retained under the existing 2024 partition convention; its exact D+1 target falls on 2025-01-01. No 2025-origin predictor rows are loaded or used."
+  },
+  "model_configuration": {
+    "selected_regression_candidate": "candidate_03",
+    "selected_regression_hyperparameters": {
+      "subsample": 0.7,
+      "reg_lambda": 10,
+      "reg_alpha": 0.5,
+      "min_child_weight": 8,
+      "max_depth": 5,
+      "learning_rate": 0.02,
+      "gamma": 0,
+      "colsample_bytree": 0.6
+    },
+    "boosting_rounds": 336,
+    "direct_and_category_aware_regressors": {
+      "n_estimators": 336,
+      "learning_rate": 0.02,
+      "max_depth": 5,
+      "min_child_weight": 8,
+      "subsample": 0.7,
+      "colsample_bytree": 0.6,
+      "reg_lambda": 10,
+      "objective": "reg:squarederror",
+      "eval_metric": "mae",
+      "tree_method": "hist",
+      "random_state": 42,
+      "n_jobs": -1,
+      "reg_alpha": 0.5,
+      "gamma": 0
+    },
+    "classifier": {
+      "learning_rate": 0.02,
+      "max_depth": 5,
+      "min_child_weight": 8,
+      "subsample": 0.7,
+      "colsample_bytree": 0.6,
+      "reg_lambda": 10,
+      "tree_method": "hist",
+      "random_state": 42,
+      "n_jobs": -1,
+      "reg_alpha": 0.5,
+      "gamma": 0,
+      "n_estimators": 336,
+      "objective": "multi:softprob",
+      "eval_metric": "mlogloss",
+      "num_class": 6
+    },
+    "classifier_uses_same_tree_settings_without_classifier_specific_tuning": true,
+    "classifier_target": "CPCB AQI category derived from aqi_next_day.",
+    "category_order": [
+      "Good",
+      "Satisfactory",
+      "Moderate",
+      "Poor",
+      "Very Poor",
+      "Severe"
+    ],
+    "probability_features": [
+      "probability_good",
+      "probability_satisfactory",
+      "probability_moderate",
+      "probability_poor",
+      "probability_very_poor",
+      "probability_severe"
+    ],
+    "xgboost_version": "3.5.0",
+    "scikit_learn_version": "1.10.0"
+  },
+  "training_category_oof": {
+    "method": "Expanding-window category probabilities: each origin-year row is predicted by an XGBoost classifier fit only on earlier origin years, with the existing one-day target-date purge.",
+    "folds": [
+      {
+        "validation_year": 2019,
+        "training_origin_date_range": [
+          "2018-01-01",
+          "2018-12-30"
+        ],
+        "validation_origin_date_range": [
+          "2019-01-01",
+          "2019-12-31"
+        ],
+        "training_target_date_precedes_validation_target_date": true,
+        "evaluated_rows": 12329
+      },
+      {
+        "validation_year": 2020,
+        "training_origin_date_range": [
+          "2018-01-01",
+          "2019-12-30"
+        ],
+        "validation_origin_date_range": [
+          "2020-01-01",
+          "2020-12-31"
+        ],
+        "training_target_date_precedes_validation_target_date": true,
+        "evaluated_rows": 11968
+      },
+      {
+        "validation_year": 2021,
+        "training_origin_date_range": [
+          "2018-01-01",
+          "2020-12-30"
+        ],
+        "validation_origin_date_range": [
+          "2021-01-01",
+          "2021-12-31"
+        ],
+        "training_target_date_precedes_validation_target_date": true,
+        "evaluated_rows": 12104
+      },
+      {
+        "validation_year": 2022,
+        "training_origin_date_range": [
+          "2018-01-01",
+          "2021-12-30"
+        ],
+        "validation_origin_date_range": [
+          "2022-01-01",
+          "2022-12-31"
+        ],
+        "training_target_date_precedes_validation_target_date": true,
+        "evaluated_rows": 12410
+      },
+      {
+        "validation_year": 2023,
+        "training_origin_date_range": [
+          "2018-01-01",
+          "2022-12-30"
+        ],
+        "validation_origin_date_range": [
+          "2023-01-01",
+          "2023-12-31"
+        ],
+        "training_target_date_precedes_validation_target_date": true,
+        "evaluated_rows": 12236
+      }
+    ],
+    "rows_by_year": {
+      "2019": 12329,
+      "2020": 11968,
+      "2021": 12104,
+      "2022": 12410,
+      "2023": 12236
+    },
+    "first_origin_year_omitted_from_regression_training": 2018,
+    "reason": "No strictly prior-year classifier can generate out-of-fold probabilities for the first available origin year.",
+    "regressors_share_identical_training_rows": true,
+    "fold_training_row_counts": {
+      "fold_1": {
+        "regression_training_rows": 24262,
+        "training_origin_date_range": [
+          "2019-01-01",
+          "2020-12-30"
+        ],
+        "chronological_oof_probability_rows": 24262,
+        "first_training_year_excluded_without_prior_oof_model": 2018,
+        "direct_and_category_aware_regressors_use_identical_training_rows": true
+      },
+      "fold_2": {
+        "regression_training_rows": 36367,
+        "training_origin_date_range": [
+          "2019-01-01",
+          "2021-12-30"
+        ],
+        "chronological_oof_probability_rows": 36367,
+        "first_training_year_excluded_without_prior_oof_model": 2018,
+        "direct_and_category_aware_regressors_use_identical_training_rows": true
+      },
+      "fold_3": {
+        "regression_training_rows": 48777,
+        "training_origin_date_range": [
+          "2019-01-01",
+          "2022-12-30"
+        ],
+        "chronological_oof_probability_rows": 48777,
+        "first_training_year_excluded_without_prior_oof_model": 2018,
+        "direct_and_category_aware_regressors_use_identical_training_rows": true
+      }
+    },
+    "actual_target_categories_used_as_regression_predictors": false
+  },
+  "selection_policy": {
+    "metric": "Pooled chronological validation MAE across 2021\u20132023.",
+    "rule": "Select the lower pooled MAE between direct and category-aware regression; exact ties select direct regression.",
+    "selected_approach": "two_stage_direct_regression",
+    "direct_regression_pooled_cv_mae": 40.55360429727405,
+    "category_aware_regression_pooled_cv_mae": 40.74534338264355,
+    "severe_event_metrics_used_for_selection": false
+  },
+  "chronological_validation": {
+    "fold_1": {
+      "validation_origin_date_range": [
+        "2021-01-01",
+        "2021-12-31"
+      ],
+      "validation_target_date_range": [
+        "2021-01-02",
+        "2022-01-01"
+      ],
+      "training_target_date_precedes_validation_target_date": true,
+      "station_date_observations_are_separated": true,
+      "classification": {
+        "observations": 12104,
+        "accuracy": 0.664738929279577,
+        "macro_f1": 0.5419603867129102,
+        "severe_recall": 0.6302083333333334,
+        "severe_precision": 0.7069133398247323,
+        "confusion_matrix_labels": [
+          "Good",
+          "Satisfactory",
+          "Moderate",
+          "Poor",
+          "Very Poor",
+          "Severe"
+        ],
+        "confusion_matrix": [
+          [
+            19,
+            198,
+            19,
+            3,
+            6,
+            0
+          ],
+          [
+            14,
+            1553,
+            651,
+            15,
+            9,
+            0
+          ],
+          [
+            0,
+            436,
+            3133,
+            319,
+            209,
+            5
+          ],
+          [
+            0,
+            9,
+            589,
+            367,
+            454,
+            21
+          ],
+          [
+            0,
+            13,
+            175,
+            212,
+            2248,
+            275
+          ],
+          [
+            0,
+            5,
+            12,
+            7,
+            402,
+            726
+          ]
+        ]
+      },
+      "regression": {
+        "full_valid_target_cohort": {
+          "two_stage_direct_regression": {
+            "valid_target_rows": 12104,
+            "evaluated_rows": 12104,
+            "coverage_percent": 100.0,
+            "mae": 41.320896841435975,
+            "rmse": 58.75996824320339,
+            "r2": 0.8108677593944418,
+            "mean_signed_error": -3.4230887317517067
+          },
+          "two_stage_category_aware_regression": {
+            "valid_target_rows": 12104,
+            "evaluated_rows": 12104,
+            "coverage_percent": 100.0,
+            "mae": 41.678441369716815,
+            "rmse": 59.993002198850476,
+            "r2": 0.8028468800956069,
+            "mean_signed_error": -7.869405473813567
+          },
+          "existing_tuned_xgboost": {
+            "valid_target_rows": 12104,
+            "evaluated_rows": 12104,
+            "coverage_percent": 100.0,
+            "mae": 41.23864258859815,
+            "rmse": 58.9165215700081,
+            "r2": 0.8098586123119038,
+            "mean_signed_error": -1.0008912631150302
+          },
+          "existing_experimental_random_forest": {
+            "valid_target_rows": 12104,
+            "evaluated_rows": 12104,
+            "coverage_percent": 100.0,
+            "mae": 42.24947451016536,
+            "rmse": 60.17938927408957,
+            "r2": 0.8016199411272912,
+            "mean_signed_error": 0.3274821773748907
+          },
+          "persistence": {
+            "valid_target_rows": 12104,
+            "evaluated_rows": 11814,
+            "coverage_percent": 97.60409781890284,
+            "mae": 42.312658971622945,
+            "rmse": 66.78890727526894,
+            "r2": 0.7568025819686588,
+            "mean_signed_error": 0.05975223042535799
+          }
+        },
+        "shared_all_model_cohort": {
+          "evaluated_rows": 11814,
+          "station_date_and_actual_values_verified": true,
+          "models": {
+            "two_stage_direct_regression": {
+              "evaluated_rows": 11814,
+              "mae": 41.180649820599776,
+              "rmse": 58.54587002015553,
+              "r2": 0.8131286116906979,
+              "mean_signed_error": -3.330585418566732
+            },
+            "two_stage_category_aware_regression": {
+              "evaluated_rows": 11814,
+              "mae": 41.53663321669907,
+              "rmse": 59.736606176480265,
+              "r2": 0.8054499376460866,
+              "mean_signed_error": -7.655121127158032
+            },
+            "existing_tuned_xgboost": {
+              "evaluated_rows": 11814,
+              "mae": 41.07356385427399,
+              "rmse": 58.67354254734379,
+              "r2": 0.8123126922533217,
+              "mean_signed_error": -0.9891850428013222
+            },
+            "existing_experimental_random_forest": {
+              "evaluated_rows": 11814,
+              "mae": 42.07953944913474,
+              "rmse": 59.893382147265626,
+              "r2": 0.8044274222811894,
+              "mean_signed_error": 0.4002181712481107
+            },
+            "persistence": {
+              "evaluated_rows": 11814,
+              "mae": 42.312658971622945,
+              "rmse": 66.78890727526894,
+              "r2": 0.7568025819686588,
+              "mean_signed_error": 0.05975223042535799
+            }
+          }
+        }
+      },
+      "severe_regression": [
+        {
+          "period": "fold_1",
+          "cohort": "full_valid_target_cohort",
+          "model": "two_stage_direct_regression",
+          "valid_severe_targets": 1152,
+          "cohort_severe_targets": 1152,
+          "evaluated_rows": 1152,
+          "mae": 82.67597673998938,
+          "rmse": 103.67175564258542,
+          "r2": 0.0,
+          "mean_signed_error": -82.54520679844751
+        },
+        {
+          "period": "fold_1",
+          "cohort": "full_valid_target_cohort",
+          "model": "two_stage_category_aware_regression",
+          "valid_severe_targets": 1152,
+          "cohort_severe_targets": 1152,
+          "evaluated_rows": 1152,
+          "mae": 87.20149159431458,
+          "rmse": 109.4256705460678,
+          "r2": 0.0,
+          "mean_signed_error": -87.15183260705736
+        },
+        {
+          "period": "fold_1",
+          "cohort": "full_valid_target_cohort",
+          "model": "existing_tuned_xgboost",
+          "valid_severe_targets": 1152,
+          "cohort_severe_targets": 1152,
+          "evaluated_rows": 1152,
+          "mae": 80.50810839068576,
+          "rmse": 101.63577176511934,
+          "r2": 0.0,
+          "mean_signed_error": -80.4173890616927
+        },
+        {
+          "period": "fold_1",
+          "cohort": "full_valid_target_cohort",
+          "model": "existing_experimental_random_forest",
+          "valid_severe_targets": 1152,
+          "cohort_severe_targets": 1152,
+          "evaluated_rows": 1152,
+          "mae": 80.54323367875,
+          "rmse": 101.57830751912786,
+          "r2": 0.0,
+          "mean_signed_error": -80.54323367875
+        },
+        {
+          "period": "fold_1",
+          "cohort": "full_valid_target_cohort",
+          "model": "persistence",
+          "valid_severe_targets": 1152,
+          "cohort_severe_targets": 1152,
+          "evaluated_rows": 1140,
+          "mae": 54.695359278719295,
+          "rmse": 96.62752630340209,
+          "r2": 0.0,
+          "mean_signed_error": -54.695359278719295
+        },
+        {
+          "period": "fold_1",
+          "cohort": "shared_all_model_cohort",
+          "model": "two_stage_direct_regression",
+          "valid_severe_targets": 1152,
+          "cohort_severe_targets": 1140,
+          "evaluated_rows": 1140,
+          "mae": 82.207699437727,
+          "rmse": 103.13165964289851,
+          "r2": 0.0,
+          "mean_signed_error": -82.07555297048468
+        },
+        {
+          "period": "fold_1",
+          "cohort": "shared_all_model_cohort",
+          "model": "two_stage_category_aware_regression",
+          "valid_severe_targets": 1152,
+          "cohort_severe_targets": 1140,
+          "evaluated_rows": 1140,
+          "mae": 86.67927266171104,
+          "rmse": 108.85239443459719,
+          "r2": 0.0,
+          "mean_signed_error": -86.62909094827216
+        },
+        {
+          "period": "fold_1",
+          "cohort": "shared_all_model_cohort",
+          "model": "existing_tuned_xgboost",
+          "valid_severe_targets": 1152,
+          "cohort_severe_targets": 1140,
+          "evaluated_rows": 1140,
+          "mae": 80.12989999869298,
+          "rmse": 101.19561487092106,
+          "r2": 0.0,
+          "mean_signed_error": -80.03822572939472
+        },
+        {
+          "period": "fold_1",
+          "cohort": "shared_all_model_cohort",
+          "model": "existing_experimental_random_forest",
+          "valid_severe_targets": 1152,
+          "cohort_severe_targets": 1140,
+          "evaluated_rows": 1140,
+          "mae": 80.32778482677193,
+          "rmse": 101.27844365155762,
+          "r2": 0.0,
+          "mean_signed_error": -80.32778482677193
+        },
+        {
+          "period": "fold_1",
+          "cohort": "shared_all_model_cohort",
+          "model": "persistence",
+          "valid_severe_targets": 1152,
+          "cohort_severe_targets": 1140,
+          "evaluated_rows": 1140,
+          "mae": 54.695359278719295,
+          "rmse": 96.62752630340209,
+          "r2": 0.0,
+          "mean_signed_error": -54.695359278719295
+        }
+      ]
+    },
+    "fold_2": {
+      "validation_origin_date_range": [
+        "2022-01-01",
+        "2022-12-31"
+      ],
+      "validation_target_date_range": [
+        "2022-01-02",
+        "2023-01-01"
+      ],
+      "training_target_date_precedes_validation_target_date": true,
+      "station_date_observations_are_separated": true,
+      "classification": {
+        "observations": 12410,
+        "accuracy": 0.6297340854149879,
+        "macro_f1": 0.5350677865595609,
+        "severe_recall": 0.5163584637268848,
+        "severe_precision": 0.5902439024390244,
+        "confusion_matrix_labels": [
+          "Good",
+          "Satisfactory",
+          "Moderate",
+          "Poor",
+          "Very Poor",
+          "Severe"
+        ],
+        "confusion_matrix": [
+          [
+            35,
+            238,
+            24,
+            1,
+            1,
+            0
+          ],
+          [
+            16,
+            1298,
+            575,
+            15,
+            35,
+            0
+          ],
+          [
+            1,
+            408,
+            2808,
+            342,
+            252,
+            3
+          ],
+          [
+            0,
+            3,
+            831,
+            778,
+            708,
+            14
+          ],
+          [
+            0,
+            2,
+            202,
+            349,
+            2533,
+            235
+          ],
+          [
+            0,
+            0,
+            11,
+            20,
+            309,
+            363
+          ]
+        ]
+      },
+      "regression": {
+        "full_valid_target_cohort": {
+          "two_stage_direct_regression": {
+            "valid_target_rows": 12410,
+            "evaluated_rows": 12410,
+            "coverage_percent": 100.0,
+            "mae": 40.788181020972836,
+            "rmse": 57.04187685106717,
+            "r2": 0.7786232290611592,
+            "mean_signed_error": 0.39658718896055106
+          },
+          "two_stage_category_aware_regression": {
+            "valid_target_rows": 12410,
+            "evaluated_rows": 12410,
+            "coverage_percent": 100.0,
+            "mae": 41.22097147889874,
+            "rmse": 58.06907436501143,
+            "r2": 0.7705784330304051,
+            "mean_signed_error": -1.3587626033477798
+          },
+          "existing_tuned_xgboost": {
+            "valid_target_rows": 12410,
+            "evaluated_rows": 12410,
+            "coverage_percent": 100.0,
+            "mae": 40.126088414441746,
+            "rmse": 56.33564287532094,
+            "r2": 0.7840710144931018,
+            "mean_signed_error": 1.6720961166004344
+          },
+          "existing_experimental_random_forest": {
+            "valid_target_rows": 12410,
+            "evaluated_rows": 12410,
+            "coverage_percent": 100.0,
+            "mae": 40.86457537464505,
+            "rmse": 57.357393295400875,
+            "r2": 0.7761674477622311,
+            "mean_signed_error": 2.059949442419935
+          },
+          "persistence": {
+            "valid_target_rows": 12410,
+            "evaluated_rows": 12121,
+            "coverage_percent": 97.67123287671234,
+            "mae": 42.66419100966791,
+            "rmse": 64.39614824486388,
+            "r2": 0.7187889970151957,
+            "mean_signed_error": 0.3128205269415713
+          }
+        },
+        "shared_all_model_cohort": {
+          "evaluated_rows": 12121,
+          "station_date_and_actual_values_verified": true,
+          "models": {
+            "two_stage_direct_regression": {
+              "evaluated_rows": 12121,
+              "mae": 40.610058394221795,
+              "rmse": 56.80593608440115,
+              "r2": 0.7811734728361677,
+              "mean_signed_error": 0.24925702392005003
+            },
+            "two_stage_category_aware_regression": {
+              "evaluated_rows": 12121,
+              "mae": 41.08091187951884,
+              "rmse": 57.89447362686814,
+              "r2": 0.7727066415172987,
+              "mean_signed_error": -1.44951899050882
+            },
+            "existing_tuned_xgboost": {
+              "evaluated_rows": 12121,
+              "mae": 39.96805861396047,
+              "rmse": 56.14950192624559,
+              "r2": 0.7862016531372396,
+              "mean_signed_error": 1.4954624084876482
+            },
+            "existing_experimental_random_forest": {
+              "evaluated_rows": 12121,
+              "mae": 40.763009340868386,
+              "rmse": 57.22727732538729,
+              "r2": 0.7779152719369443,
+              "mean_signed_error": 1.9454403700230007
+            },
+            "persistence": {
+              "evaluated_rows": 12121,
+              "mae": 42.66419100966791,
+              "rmse": 64.39614824486388,
+              "r2": 0.7187889970151957,
+              "mean_signed_error": 0.3128205269415713
+            }
+          }
+        }
+      },
+      "severe_regression": [
+        {
+          "period": "fold_2",
+          "cohort": "full_valid_target_cohort",
+          "model": "two_stage_direct_regression",
+          "valid_severe_targets": 703,
+          "cohort_severe_targets": 703,
+          "evaluated_rows": 703,
+          "mae": 90.19059803340038,
+          "rmse": 109.29874529216207,
+          "r2": 0.0,
+          "mean_signed_error": -89.88731356060522
+        },
+        {
+          "period": "fold_2",
+          "cohort": "full_valid_target_cohort",
+          "model": "two_stage_category_aware_regression",
+          "valid_severe_targets": 703,
+          "cohort_severe_targets": 703,
+          "evaluated_rows": 703,
+          "mae": 89.67032845769803,
+          "rmse": 111.33882459208223,
+          "r2": 0.0,
+          "mean_signed_error": -89.56924746691078
+        },
+        {
+          "period": "fold_2",
+          "cohort": "full_valid_target_cohort",
+          "model": "existing_tuned_xgboost",
+          "valid_severe_targets": 703,
+          "cohort_severe_targets": 703,
+          "evaluated_rows": 703,
+          "mae": 89.6518893289047,
+          "rmse": 107.76482451960027,
+          "r2": 0.0,
+          "mean_signed_error": -89.59996586193458
+        },
+        {
+          "period": "fold_2",
+          "cohort": "full_valid_target_cohort",
+          "model": "existing_experimental_random_forest",
+          "valid_severe_targets": 703,
+          "cohort_severe_targets": 703,
+          "evaluated_rows": 703,
+          "mae": 91.52137788401139,
+          "rmse": 109.86738767862361,
+          "r2": 0.0,
+          "mean_signed_error": -91.52137788401139
+        },
+        {
+          "period": "fold_2",
+          "cohort": "full_valid_target_cohort",
+          "model": "persistence",
+          "valid_severe_targets": 703,
+          "cohort_severe_targets": 703,
+          "evaluated_rows": 691,
+          "mae": 64.38853554683068,
+          "rmse": 102.02984961820763,
+          "r2": 0.0,
+          "mean_signed_error": -64.38853554683068
+        },
+        {
+          "period": "fold_2",
+          "cohort": "shared_all_model_cohort",
+          "model": "two_stage_direct_regression",
+          "valid_severe_targets": 703,
+          "cohort_severe_targets": 691,
+          "evaluated_rows": 691,
+          "mae": 89.02145743473567,
+          "rmse": 108.15039881569956,
+          "r2": 0.0,
+          "mean_signed_error": -88.71290608252872
+        },
+        {
+          "period": "fold_2",
+          "cohort": "shared_all_model_cohort",
+          "model": "two_stage_category_aware_regression",
+          "valid_severe_targets": 703,
+          "cohort_severe_targets": 691,
+          "evaluated_rows": 691,
+          "mae": 88.60090171272951,
+          "rmse": 110.41525599515617,
+          "r2": 0.0,
+          "mean_signed_error": -88.49806533570573
+        },
+        {
+          "period": "fold_2",
+          "cohort": "shared_all_model_cohort",
+          "model": "existing_tuned_xgboost",
+          "valid_severe_targets": 703,
+          "cohort_severe_targets": 691,
+          "evaluated_rows": 691,
+          "mae": 88.64625608936325,
+          "rmse": 106.85611832873988,
+          "r2": 0.0,
+          "mean_signed_error": -88.59343091240233
+        },
+        {
+          "period": "fold_2",
+          "cohort": "shared_all_model_cohort",
+          "model": "existing_experimental_random_forest",
+          "valid_severe_targets": 703,
+          "cohort_severe_targets": 691,
+          "evaluated_rows": 691,
+          "mae": 90.59568615164979,
+          "rmse": 109.03773491288669,
+          "r2": 0.0,
+          "mean_signed_error": -90.59568615164979
+        },
+        {
+          "period": "fold_2",
+          "cohort": "shared_all_model_cohort",
+          "model": "persistence",
+          "valid_severe_targets": 703,
+          "cohort_severe_targets": 691,
+          "evaluated_rows": 691,
+          "mae": 64.38853554683068,
+          "rmse": 102.02984961820763,
+          "r2": 0.0,
+          "mean_signed_error": -64.38853554683068
+        }
+      ]
+    },
+    "fold_3": {
+      "validation_origin_date_range": [
+        "2023-01-01",
+        "2023-12-31"
+      ],
+      "validation_target_date_range": [
+        "2023-01-02",
+        "2024-01-01"
+      ],
+      "training_target_date_precedes_validation_target_date": true,
+      "station_date_observations_are_separated": true,
+      "classification": {
+        "observations": 12236,
+        "accuracy": 0.6677835894083034,
+        "macro_f1": 0.5518081569108721,
+        "severe_recall": 0.543940795559667,
+        "severe_precision": 0.6629086809470124,
+        "confusion_matrix_labels": [
+          "Good",
+          "Satisfactory",
+          "Moderate",
+          "Poor",
+          "Very Poor",
+          "Severe"
+        ],
+        "confusion_matrix": [
+          [
+            29,
+            126,
+            15,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            1198,
+            648,
+            6,
+            5,
+            0
+          ],
+          [
+            1,
+            402,
+            3889,
+            322,
+            204,
+            6
+          ],
+          [
+            0,
+            5,
+            665,
+            417,
+            496,
+            14
+          ],
+          [
+            0,
+            1,
+            151,
+            209,
+            2050,
+            279
+          ],
+          [
+            0,
+            0,
+            26,
+            8,
+            459,
+            588
+          ]
+        ]
+      },
+      "regression": {
+        "full_valid_target_cohort": {
+          "two_stage_direct_regression": {
+            "valid_target_rows": 12236,
+            "evaluated_rows": 12236,
+            "coverage_percent": 100.0,
+            "mae": 39.55667669874202,
+            "rmse": 56.900779780605774,
+            "r2": 0.8085616074905929,
+            "mean_signed_error": -0.9179095604976629
+          },
+          "two_stage_category_aware_regression": {
+            "valid_target_rows": 12236,
+            "evaluated_rows": 12236,
+            "coverage_percent": 100.0,
+            "mae": 39.33991982019979,
+            "rmse": 57.05772740961609,
+            "r2": 0.8075040740396848,
+            "mean_signed_error": -2.8617739754148346
+          },
+          "existing_tuned_xgboost": {
+            "valid_target_rows": 12236,
+            "evaluated_rows": 12236,
+            "coverage_percent": 100.0,
+            "mae": 39.43770525805407,
+            "rmse": 56.53931752585419,
+            "r2": 0.8109861072557746,
+            "mean_signed_error": 0.04599711241162009
+          },
+          "existing_experimental_random_forest": {
+            "valid_target_rows": 12236,
+            "evaluated_rows": 12236,
+            "coverage_percent": 100.0,
+            "mae": 40.02368166801249,
+            "rmse": 57.413504146211295,
+            "r2": 0.8050960184677737,
+            "mean_signed_error": 1.4674766598110973
+          },
+          "persistence": {
+            "valid_target_rows": 12236,
+            "evaluated_rows": 11985,
+            "coverage_percent": 97.94867603792089,
+            "mae": 42.70253420251243,
+            "rmse": 65.8079171704191,
+            "r2": 0.7444578545630628,
+            "mean_signed_error": -0.08966205494845707
+          }
+        },
+        "shared_all_model_cohort": {
+          "evaluated_rows": 11985,
+          "station_date_and_actual_values_verified": true,
+          "models": {
+            "two_stage_direct_regression": {
+              "evaluated_rows": 11985,
+              "mae": 39.563216419233,
+              "rmse": 56.91008414671447,
+              "r2": 0.8088894329613887,
+              "mean_signed_error": -0.8621589613944411
+            },
+            "two_stage_category_aware_regression": {
+              "evaluated_rows": 11985,
+              "mae": 39.337996042094645,
+              "rmse": 57.06491871878272,
+              "r2": 0.8078481139545095,
+              "mean_signed_error": -2.7460712499153903
+            },
+            "existing_tuned_xgboost": {
+              "evaluated_rows": 11985,
+              "mae": 39.45551291202187,
+              "rmse": 56.56440789477436,
+              "r2": 0.8112040227741251,
+              "mean_signed_error": 0.05446122202859741
+            },
+            "existing_experimental_random_forest": {
+              "evaluated_rows": 11985,
+              "mae": 40.041982018241505,
+              "rmse": 57.433155550579464,
+              "r2": 0.8053602212114114,
+              "mean_signed_error": 1.5310014657490816
+            },
+            "persistence": {
+              "evaluated_rows": 11985,
+              "mae": 42.70253420251243,
+              "rmse": 65.8079171704191,
+              "r2": 0.7444578545630628,
+              "mean_signed_error": -0.08966205494845707
+            }
+          }
+        }
+      },
+      "severe_regression": [
+        {
+          "period": "fold_3",
+          "cohort": "full_valid_target_cohort",
+          "model": "two_stage_direct_regression",
+          "valid_severe_targets": 1081,
+          "cohort_severe_targets": 1081,
+          "evaluated_rows": 1081,
+          "mae": 82.77451627239047,
+          "rmse": 105.53950077449328,
+          "r2": 0.0,
+          "mean_signed_error": -82.68005558829083
+        },
+        {
+          "period": "fold_3",
+          "cohort": "full_valid_target_cohort",
+          "model": "two_stage_category_aware_regression",
+          "valid_severe_targets": 1081,
+          "cohort_severe_targets": 1081,
+          "evaluated_rows": 1081,
+          "mae": 82.67432827733381,
+          "rmse": 106.33914905075167,
+          "r2": 0.0,
+          "mean_signed_error": -82.64703765784448
+        },
+        {
+          "period": "fold_3",
+          "cohort": "full_valid_target_cohort",
+          "model": "existing_tuned_xgboost",
+          "valid_severe_targets": 1081,
+          "cohort_severe_targets": 1081,
+          "evaluated_rows": 1081,
+          "mae": 81.72474520771507,
+          "rmse": 104.17635133222606,
+          "r2": 0.0,
+          "mean_signed_error": -81.61100633520815
+        },
+        {
+          "period": "fold_3",
+          "cohort": "full_valid_target_cohort",
+          "model": "existing_experimental_random_forest",
+          "valid_severe_targets": 1081,
+          "cohort_severe_targets": 1081,
+          "evaluated_rows": 1081,
+          "mae": 81.22045559723404,
+          "rmse": 102.65704286028156,
+          "r2": 0.0,
+          "mean_signed_error": -81.22045559723404
+        },
+        {
+          "period": "fold_3",
+          "cohort": "full_valid_target_cohort",
+          "model": "persistence",
+          "valid_severe_targets": 1081,
+          "cohort_severe_targets": 1081,
+          "evaluated_rows": 1069,
+          "mae": 61.51480458613658,
+          "rmse": 103.27197530431349,
+          "r2": 0.0,
+          "mean_signed_error": -61.51480458613658
+        },
+        {
+          "period": "fold_3",
+          "cohort": "shared_all_model_cohort",
+          "model": "two_stage_direct_regression",
+          "valid_severe_targets": 1081,
+          "cohort_severe_targets": 1069,
+          "evaluated_rows": 1069,
+          "mae": 82.32135459393179,
+          "rmse": 105.03928430581507,
+          "r2": 0.0,
+          "mean_signed_error": -82.22583354668042
+        },
+        {
+          "period": "fold_3",
+          "cohort": "shared_all_model_cohort",
+          "model": "two_stage_category_aware_regression",
+          "valid_severe_targets": 1081,
+          "cohort_severe_targets": 1069,
+          "evaluated_rows": 1069,
+          "mae": 82.20558490521223,
+          "rmse": 105.83823953594009,
+          "r2": 0.0,
+          "mean_signed_error": -82.1779879363928
+        },
+        {
+          "period": "fold_3",
+          "cohort": "shared_all_model_cohort",
+          "model": "existing_tuned_xgboost",
+          "valid_severe_targets": 1081,
+          "cohort_severe_targets": 1069,
+          "evaluated_rows": 1069,
+          "mae": 81.37091672506081,
+          "rmse": 103.79358456892673,
+          "r2": 0.0,
+          "mean_signed_error": -81.2559010831712
+        },
+        {
+          "period": "fold_3",
+          "cohort": "shared_all_model_cohort",
+          "model": "existing_experimental_random_forest",
+          "valid_severe_targets": 1081,
+          "cohort_severe_targets": 1069,
+          "evaluated_rows": 1069,
+          "mae": 80.81409950955097,
+          "rmse": 102.21410884011316,
+          "r2": 0.0,
+          "mean_signed_error": -80.81409950955097
+        },
+        {
+          "period": "fold_3",
+          "cohort": "shared_all_model_cohort",
+          "model": "persistence",
+          "valid_severe_targets": 1081,
+          "cohort_severe_targets": 1069,
+          "evaluated_rows": 1069,
+          "mae": 61.51480458613658,
+          "rmse": 103.27197530431349,
+          "r2": 0.0,
+          "mean_signed_error": -61.51480458613658
+        }
+      ]
+    },
+    "pooled_validation": {
+      "classification": {
+        "observations": 36750,
+        "accuracy": 0.6539319727891156,
+        "macro_f1": 0.5458821588073945,
+        "severe_recall": 0.5711852861035422,
+        "severe_precision": 0.6631079478054567,
+        "confusion_matrix_labels": [
+          "Good",
+          "Satisfactory",
+          "Moderate",
+          "Poor",
+          "Very Poor",
+          "Severe"
+        ],
+        "confusion_matrix": [
+          [
+            83,
+            562,
+            58,
+            4,
+            7,
+            0
+          ],
+          [
+            47,
+            4049,
+            1874,
+            36,
+            49,
+            0
+          ],
+          [
+            2,
+            1246,
+            9830,
+            983,
+            665,
+            14
+          ],
+          [
+            0,
+            17,
+            2085,
+            1562,
+            1658,
+            49
+          ],
+          [
+            0,
+            16,
+            528,
+            770,
+            6831,
+            789
+          ],
+          [
+            0,
+            5,
+            49,
+            35,
+            1170,
+            1677
+          ]
+        ]
+      },
+      "regression": {
+        "full_valid_target_cohort": {
+          "two_stage_direct_regression": {
+            "valid_target_rows": 36750,
+            "evaluated_rows": 36750,
+            "coverage_percent": 100.0,
+            "mae": 40.55360429727405,
+            "rmse": 57.56693333156993,
+            "r2": 0.8004732272777009,
+            "mean_signed_error": -1.2991281735067108
+          },
+          "two_stage_category_aware_regression": {
+            "valid_target_rows": 36750,
+            "evaluated_rows": 36750,
+            "coverage_percent": 100.0,
+            "mae": 40.74534338264355,
+            "rmse": 58.37861441011005,
+            "r2": 0.7948069935163461,
+            "mean_signed_error": -4.003542697299626
+          },
+          "existing_tuned_xgboost": {
+            "valid_target_rows": 36750,
+            "evaluated_rows": 36750,
+            "coverage_percent": 100.0,
+            "mae": 40.26332105178676,
+            "rmse": 57.2654176732314,
+            "r2": 0.802557857914445,
+            "mean_signed_error": 0.250306003421378
+          },
+          "existing_experimental_random_forest": {
+            "valid_target_rows": 36750,
+            "evaluated_rows": 36750,
+            "coverage_percent": 100.0,
+            "mae": 41.04072894585544,
+            "rmse": 58.32032057005067,
+            "r2": 0.7952165789908503,
+            "mean_signed_error": 1.2920778575462764
+          },
+          "persistence": {
+            "valid_target_rows": 36750,
+            "evaluated_rows": 35920,
+            "coverage_percent": 97.74149659863946,
+            "mae": 42.56136650156041,
+            "rmse": 65.6615209893375,
+            "r2": 0.7412867514557072,
+            "mean_signed_error": 0.09529539890720232
+          }
+        },
+        "shared_all_model_cohort": {
+          "evaluated_rows": 35920,
+          "station_date_and_actual_values_verified": true,
+          "models": {
+            "two_stage_direct_regression": {
+              "evaluated_rows": 35920,
+              "mae": 40.448437181554446,
+              "rmse": 57.41843967211621,
+              "r2": 0.8021666226694655,
+              "mean_signed_error": -1.298977363594789
+            },
+            "two_stage_category_aware_regression": {
+              "evaluated_rows": 35920,
+              "mae": 40.6492594732248,
+              "rmse": 58.2341841849129,
+              "r2": 0.7965054494504633,
+              "mean_signed_error": -3.9231315314710007
+            },
+            "existing_tuned_xgboost": {
+              "evaluated_rows": 35920,
+              "mae": 40.16064153910885,
+              "rmse": 57.12872091499929,
+              "r2": 0.8041580191436692,
+              "mean_signed_error": 0.19746618885402845
+            },
+            "existing_experimental_random_forest": {
+              "evaluated_rows": 35920,
+              "mae": 40.95543624057261,
+              "rmse": 58.18537489183598,
+              "r2": 0.7968464265874713,
+              "mean_signed_error": 1.2989396650104876
+            },
+            "persistence": {
+              "evaluated_rows": 35920,
+              "mae": 42.56136650156041,
+              "rmse": 65.6615209893375,
+              "r2": 0.7412867514557072,
+              "mean_signed_error": 0.09529539890720232
+            }
+          }
+        }
+      },
+      "severe_regression": [
+        {
+          "period": "pooled_validation",
+          "cohort": "full_valid_target_cohort",
+          "model": "two_stage_direct_regression",
+          "valid_severe_targets": 2936,
+          "cohort_severe_targets": 2936,
+          "evaluated_rows": 2936,
+          "mae": 84.51156938433323,
+          "rmse": 105.72911650567886,
+          "r2": 0.0,
+          "mean_signed_error": -84.35286095226817
+        },
+        {
+          "period": "pooled_validation",
+          "cohort": "full_valid_target_cohort",
+          "model": "two_stage_category_aware_regression",
+          "valid_severe_targets": 2936,
+          "cohort_severe_targets": 2936,
+          "evaluated_rows": 2936,
+          "mae": 86.1257861342677,
+          "rmse": 108.76537826244093,
+          "r2": 0.0,
+          "mean_signed_error": -86.07205035446125
+        },
+        {
+          "period": "pooled_validation",
+          "cohort": "full_valid_target_cohort",
+          "model": "existing_tuned_xgboost",
+          "valid_severe_targets": 2936,
+          "cohort_severe_targets": 2936,
+          "evaluated_rows": 2936,
+          "mae": 83.14545934394755,
+          "rmse": 104.06562672090006,
+          "r2": 0.0,
+          "mean_signed_error": -83.0555538311887
+        },
+        {
+          "period": "pooled_validation",
+          "cohort": "full_valid_target_cohort",
+          "model": "existing_experimental_random_forest",
+          "valid_severe_targets": 2936,
+          "cohort_severe_targets": 2936,
+          "evaluated_rows": 2936,
+          "mae": 83.42120107322548,
+          "rmse": 104.01411866060602,
+          "r2": 0.0,
+          "mean_signed_error": -83.42120107322548
+        },
+        {
+          "period": "pooled_validation",
+          "cohort": "full_valid_target_cohort",
+          "model": "persistence",
+          "valid_severe_targets": 2936,
+          "cohort_severe_targets": 2936,
+          "evaluated_rows": 2900,
+          "mae": 59.51879784247586,
+          "rmse": 100.41020531061545,
+          "r2": 0.0,
+          "mean_signed_error": -59.51879784247586
+        },
+        {
+          "period": "pooled_validation",
+          "cohort": "shared_all_model_cohort",
+          "model": "two_stage_direct_regression",
+          "valid_severe_targets": 2936,
+          "cohort_severe_targets": 2900,
+          "evaluated_rows": 2900,
+          "mae": 83.87314914045663,
+          "rmse": 105.04848117379397,
+          "r2": 0.0,
+          "mean_signed_error": -83.71247053475216
+        },
+        {
+          "period": "pooled_validation",
+          "cohort": "shared_all_model_cohort",
+          "model": "two_stage_category_aware_regression",
+          "valid_severe_targets": 2936,
+          "cohort_severe_targets": 2900,
+          "evaluated_rows": 2900,
+          "mae": 85.48805661431675,
+          "rmse": 108.12936185299456,
+          "r2": 0.0,
+          "mean_signed_error": -85.43365376965752
+        },
+        {
+          "period": "pooled_validation",
+          "cohort": "shared_all_model_cohort",
+          "model": "existing_tuned_xgboost",
+          "valid_severe_targets": 2936,
+          "cohort_severe_targets": 2900,
+          "evaluated_rows": 2900,
+          "mae": 82.61660652943104,
+          "rmse": 103.52524167441862,
+          "r2": 0.0,
+          "mean_signed_error": -82.52558494823792
+        },
+        {
+          "period": "pooled_validation",
+          "cohort": "shared_all_model_cohort",
+          "model": "existing_experimental_random_forest",
+          "valid_severe_targets": 2936,
+          "cohort_severe_targets": 2900,
+          "evaluated_rows": 2900,
+          "mae": 82.95364352035172,
+          "rmse": 103.51981601100019,
+          "r2": 0.0,
+          "mean_signed_error": -82.95364352035172
+        },
+        {
+          "period": "pooled_validation",
+          "cohort": "shared_all_model_cohort",
+          "model": "persistence",
+          "valid_severe_targets": 2936,
+          "cohort_severe_targets": 2900,
+          "evaluated_rows": 2900,
+          "mae": 59.51879784247586,
+          "rmse": 100.41020531061545,
+          "r2": 0.0,
+          "mean_signed_error": -59.51879784247586
+        }
+      ]
+    }
+  },
+  "final_2024_evaluation": {
+    "classification": {
+      "observations": 12567,
+      "accuracy": 0.6794779979310893,
+      "macro_f1": 0.5718655066215653,
+      "severe_recall": 0.564152791380999,
+      "severe_precision": 0.6689895470383276,
+      "confusion_matrix_labels": [
+        "Good",
+        "Satisfactory",
+        "Moderate",
+        "Poor",
+        "Very Poor",
+        "Severe"
+      ],
+      "confusion_matrix": [
+        [
+          40,
+          195,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          31,
+          1558,
+          420,
+          8,
+          10,
+          0
+        ],
+        [
+          0,
+          363,
+          3648,
+          332,
+          196,
+          1
+        ],
+        [
+          0,
+          5,
+          865,
+          516,
+          510,
+          7
+        ],
+        [
+          0,
+          1,
+          133,
+          217,
+          2201,
+          277
+        ],
+        [
+          0,
+          0,
+          3,
+          13,
+          429,
+          576
+        ]
+      ]
+    },
+    "regression": {
+      "full_valid_target_cohort": {
+        "two_stage_direct_regression": {
+          "valid_target_rows": 12567,
+          "evaluated_rows": 12567,
+          "coverage_percent": 100.0,
+          "mae": 38.81223703500408,
+          "rmse": 54.17680129754701,
+          "r2": 0.8210772831151446,
+          "mean_signed_error": 0.6889377290764171
+        },
+        "two_stage_category_aware_regression": {
+          "valid_target_rows": 12567,
+          "evaluated_rows": 12567,
+          "coverage_percent": 100.0,
+          "mae": 38.77700684663039,
+          "rmse": 54.22895899805858,
+          "r2": 0.8207326082928025,
+          "mean_signed_error": -0.6801114624838703
+        },
+        "existing_tuned_xgboost": {
+          "valid_target_rows": 12567,
+          "evaluated_rows": 12567,
+          "coverage_percent": 100.0,
+          "mae": 38.7833664307993,
+          "rmse": 54.276368377968865,
+          "r2": 0.8204190241444203,
+          "mean_signed_error": 1.356446067245161
+        },
+        "existing_experimental_random_forest": {
+          "valid_target_rows": 12567,
+          "evaluated_rows": 12567,
+          "coverage_percent": 100.0,
+          "mae": 39.02494860521267,
+          "rmse": 54.70486489866894,
+          "r2": 0.8175723498310002,
+          "mean_signed_error": 1.0922443376808475
+        },
+        "persistence": {
+          "valid_target_rows": 12567,
+          "evaluated_rows": 12337,
+          "coverage_percent": 98.16980981936818,
+          "mae": 40.533714429776296,
+          "rmse": 61.83444748261611,
+          "r2": 0.7679255842785686,
+          "mean_signed_error": -0.15640157606930966
+        }
+      },
+      "shared_all_model_cohort": {
+        "evaluated_rows": 12337,
+        "station_date_and_actual_values_verified": true,
+        "models": {
+          "two_stage_direct_regression": {
+            "evaluated_rows": 12337,
+            "mae": 38.70055398737025,
+            "rmse": 54.03452177606552,
+            "r2": 0.8227815552165785,
+            "mean_signed_error": 0.5476605785415605
+          },
+          "two_stage_category_aware_regression": {
+            "evaluated_rows": 12337,
+            "mae": 38.685284233959095,
+            "rmse": 54.09942114993517,
+            "r2": 0.8223555951927588,
+            "mean_signed_error": -0.785715535450224
+          },
+          "existing_tuned_xgboost": {
+            "evaluated_rows": 12337,
+            "mae": 38.66493509581482,
+            "rmse": 54.11990437230455,
+            "r2": 0.822221049623868,
+            "mean_signed_error": 1.1943440005303099
+          },
+          "existing_experimental_random_forest": {
+            "evaluated_rows": 12337,
+            "mae": 38.898595527114594,
+            "rmse": 54.51203353889756,
+            "r2": 0.8196354994486892,
+            "mean_signed_error": 0.9494583837556033
+          },
+          "persistence": {
+            "evaluated_rows": 12337,
+            "mae": 40.533714429776296,
+            "rmse": 61.83444748261611,
+            "r2": 0.7679255842785686,
+            "mean_signed_error": -0.15640157606930966
+          }
+        }
+      }
+    },
+    "severe_regression": [
+      {
+        "period": "2024",
+        "cohort": "full_valid_target_cohort",
+        "model": "two_stage_direct_regression",
+        "valid_severe_targets": 1021,
+        "cohort_severe_targets": 1021,
+        "evaluated_rows": 1021,
+        "mae": 81.81522975402294,
+        "rmse": 97.9099020685739,
+        "r2": 0.0,
+        "mean_signed_error": -81.77377151952551
+      },
+      {
+        "period": "2024",
+        "cohort": "full_valid_target_cohort",
+        "model": "two_stage_category_aware_regression",
+        "valid_severe_targets": 1021,
+        "cohort_severe_targets": 1021,
+        "evaluated_rows": 1021,
+        "mae": 80.60481144141964,
+        "rmse": 97.30745779217679,
+        "r2": 0.0,
+        "mean_signed_error": -80.59634010845487
+      },
+      {
+        "period": "2024",
+        "cohort": "full_valid_target_cohort",
+        "model": "existing_tuned_xgboost",
+        "valid_severe_targets": 1021,
+        "cohort_severe_targets": 1021,
+        "evaluated_rows": 1021,
+        "mae": 80.97931000861786,
+        "rmse": 97.51908502625297,
+        "r2": 0.0,
+        "mean_signed_error": -80.94707848439604
+      },
+      {
+        "period": "2024",
+        "cohort": "full_valid_target_cohort",
+        "model": "existing_experimental_random_forest",
+        "valid_severe_targets": 1021,
+        "cohort_severe_targets": 1021,
+        "evaluated_rows": 1021,
+        "mae": 81.73936517164542,
+        "rmse": 98.22190815399836,
+        "r2": 0.0,
+        "mean_signed_error": -81.73936517164542
+      },
+      {
+        "period": "2024",
+        "cohort": "full_valid_target_cohort",
+        "model": "persistence",
+        "valid_severe_targets": 1021,
+        "cohort_severe_targets": 1021,
+        "evaluated_rows": 1015,
+        "mae": 57.43095194463977,
+        "rmse": 93.3517128293509,
+        "r2": 0.0,
+        "mean_signed_error": -57.43095194463977
+      },
+      {
+        "period": "2024",
+        "cohort": "shared_all_model_cohort",
+        "model": "two_stage_direct_regression",
+        "valid_severe_targets": 1021,
+        "cohort_severe_targets": 1015,
+        "evaluated_rows": 1015,
+        "mae": 81.52728545090248,
+        "rmse": 97.5482558545365,
+        "r2": 0.0,
+        "mean_signed_error": -81.48558214309767
+      },
+      {
+        "period": "2024",
+        "cohort": "shared_all_model_cohort",
+        "model": "two_stage_category_aware_regression",
+        "valid_severe_targets": 1021,
+        "cohort_severe_targets": 1015,
+        "evaluated_rows": 1015,
+        "mae": 80.30567655516376,
+        "rmse": 96.94043717985352,
+        "r2": 0.0,
+        "mean_signed_error": -80.29715514535387
+      },
+      {
+        "period": "2024",
+        "cohort": "shared_all_model_cohort",
+        "model": "existing_tuned_xgboost",
+        "valid_severe_targets": 1021,
+        "cohort_severe_targets": 1015,
+        "evaluated_rows": 1015,
+        "mae": 80.71064947720231,
+        "rmse": 97.1787767770117,
+        "r2": 0.0,
+        "mean_signed_error": -80.67822742180284
+      },
+      {
+        "period": "2024",
+        "cohort": "shared_all_model_cohort",
+        "model": "existing_experimental_random_forest",
+        "valid_severe_targets": 1021,
+        "cohort_severe_targets": 1015,
+        "evaluated_rows": 1015,
+        "mae": 81.54324798943955,
+        "rmse": 97.92881289517673,
+        "r2": 0.0,
+        "mean_signed_error": -81.54324798943955
+      },
+      {
+        "period": "2024",
+        "cohort": "shared_all_model_cohort",
+        "model": "persistence",
+        "valid_severe_targets": 1021,
+        "cohort_severe_targets": 1015,
+        "evaluated_rows": 1015,
+        "mae": 57.43095194463977,
+        "rmse": 93.3517128293509,
+        "r2": 0.0,
+        "mean_signed_error": -57.43095194463977
+      }
+    ],
+    "selected_approach": "two_stage_direct_regression",
+    "selected_approach_metrics": {
+      "valid_target_rows": 12567,
+      "evaluated_rows": 12567,
+      "coverage_percent": 100.0,
+      "mae": 38.81223703500408,
+      "rmse": 54.17680129754701,
+      "r2": 0.8210772831151446,
+      "mean_signed_error": 0.6889377290764171
+    },
+    "training_period": "2018\u20132023",
+    "validation_year": 2024,
+    "validation_examined_for_selection": false,
+    "experimental_random_forest_source": "Trained with the existing experimental 41-feature Random Forest implementation on 2018\u20132023 because no 2024 prediction artifact exists.",
+    "experimental_random_forest_training_rows": 71669,
+    "2024_previously_examined_in_project_evaluations": true
+  },
+  "comparison_cohort_policy": {
+    "full_valid_target_rows_reported_separately": true,
+    "all_model_shared_cohort_requires_finite_persistence": true,
+    "station_date_and_actual_aqi_alignment_verified": true,
+    "persistence_missing_current_aqi_not_imputed": true
+  },
+  "diagnostics": {
+    "csv_files": {
+      "cv_regression_by_station.csv": "./reports/diagnostics/two_stage_aqi/cv_regression_by_station.csv",
+      "cv_regression_by_target_month.csv": "./reports/diagnostics/two_stage_aqi/cv_regression_by_target_month.csv",
+      "classifier_by_station.csv": "./reports/diagnostics/two_stage_aqi/classifier_by_station.csv",
+      "classifier_by_target_month.csv": "./reports/diagnostics/two_stage_aqi/classifier_by_target_month.csv",
+      "severe_regression_metrics.csv": "./reports/diagnostics/two_stage_aqi/severe_regression_metrics.csv",
+      "classifier_confusion_matrices.csv": "./reports/diagnostics/two_stage_aqi/classifier_confusion_matrices.csv",
+      "pooled_model_comparison.csv": "./reports/diagnostics/two_stage_aqi/pooled_model_comparison.csv"
+    },
+    "cv_prediction_file": "./data/processed/two_stage_aqi_cv_predictions.parquet",
+    "2024_prediction_file": "./data/processed/two_stage_aqi_2024_predictions.parquet"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "evaluation_type": "Frozen-model forward chronological evaluation.",
+  "evaluation_period": {
+    "partition": "forward_evaluation",
+    "date_semantics": "Prediction-file date is forecast-origin date D. The actual aqi_next_day target is matched to exact calendar date D+1.",
+    "origin_date_range": {
+      "start": "2026-01-01",
+      "end": "2026-09-29"
+    },
+    "target_date_range": {
+      "start": "2026-01-02",
+      "end": "2026-09-30"
+    },
+    "matches_existing_partition_report": true,
+    "partition_report_check": {
+      "training": {
+        "rows_with_valid_targets": 71669,
+        "date_range": {
+          "start": "2018-01-01",
+          "end": "2023-12-31"
+        },
+        "matches_model_data_audit": true
+      },
+      "forward_evaluation": {
+        "rows_with_valid_targets": 9409,
+        "date_range": {
+          "start": "2026-01-01",
+          "end": "2026-09-29"
+        },
+        "matches_model_data_audit": true
+      }
+    }
+  },
+  "training": {
+    "period": "2018\u20132023 only",
+    "baseline_valid_target_rows": 71669,
+    "experimental_valid_target_rows": 71669,
+    "training_date_range": {
+      "start": "2018-01-01",
+      "end": "2023-12-31"
+    },
+    "predictor_count_baseline": 20,
+    "predictor_count_experimental": 41,
+    "baseline_predictors": [
+      "aqi_current_day",
+      "aqi_lag_1d",
+      "aqi_lag_2d",
+      "aqi_lag_3d",
+      "aqi_lag_7d",
+      "aqi_rolling_mean_3d",
+      "aqi_rolling_mean_7d",
+      "pm25_mean_origin_day",
+      "pm10_mean_origin_day",
+      "no2_mean_origin_day",
+      "so2_mean_origin_day",
+      "co_mean_origin_day",
+      "ozone_mean_origin_day",
+      "nh3_mean_origin_day",
+      "temperature_mean_origin_day",
+      "humidity_mean_origin_day",
+      "wind_speed_mean_origin_day",
+      "month",
+      "day_of_week",
+      "day_of_year"
+    ],
+    "experimental_predictors_added": [
+      "aqi_change_1d",
+      "aqi_change_from_rolling_mean_3d",
+      "aqi_relative_change_1d",
+      "pm25_change_1d",
+      "pm25_change_from_rolling_mean_3d",
+      "pm10_change_1d",
+      "pm10_change_from_rolling_mean_3d",
+      "no2_change_1d",
+      "no2_change_from_rolling_mean_3d",
+      "so2_change_1d",
+      "so2_change_from_rolling_mean_3d",
+      "co_change_1d",
+      "co_change_from_rolling_mean_3d",
+      "ozone_change_1d",
+      "ozone_change_from_rolling_mean_3d",
+      "pm25_std_origin_day",
+      "pm10_std_origin_day",
+      "no2_std_origin_day",
+      "so2_std_origin_day",
+      "co_std_origin_day",
+      "ozone_std_origin_day"
+    ],
+    "experimental_predictor_count_including_baseline": 41,
+    "random_forest_hyperparameters": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_split": 2,
+      "min_samples_leaf": 2,
+      "max_features": 1.0,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "median_imputer_fit_scope": "Training partition only; independently fitted inside each Random Forest pipeline.",
+    "validation_2024_used_for_training": false,
+    "test_2025_used_for_training": false,
+    "forward_2026_used_for_training_or_tuning": false
+  },
+  "forward_cohort": {
+    "valid_target_rows": 9409,
+    "unique_stations": 36,
+    "target_date_last_valid_day": "2026-09-30",
+    "row_count_and_date_range_match_audit": true
+  },
+  "full_valid_target_cohort": {
+    "definition": "All forward-partition rows with valid aqi_next_day targets. Persistence is scored only where current-day AQI is available.",
+    "models": {
+      "baseline_random_forest": {
+        "valid_target_rows": 9409,
+        "prediction_rows": 9409,
+        "evaluated_rows": 9409,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 35.268541602916564,
+          "rmse": 49.939987148118014,
+          "r2": 0.7196844547061227
+        },
+        "mean_prediction_error": 2.0630898876175783,
+        "mean_prediction_error_interpretation": "predicted_aqi - actual_aqi; positive means overprediction and negative means underprediction."
+      },
+      "experimental_random_forest": {
+        "valid_target_rows": 9409,
+        "prediction_rows": 9409,
+        "evaluated_rows": 9409,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 34.1964142661868,
+          "rmse": 48.19398126599502,
+          "r2": 0.7389426414786713
+        },
+        "mean_prediction_error": 3.521047994375074,
+        "mean_prediction_error_interpretation": "predicted_aqi - actual_aqi; positive means overprediction and negative means underprediction."
+      },
+      "persistence": {
+        "valid_target_rows": 9409,
+        "prediction_rows": 9210,
+        "evaluated_rows": 9210,
+        "missing_or_invalid_prediction_rows": 199,
+        "evaluation_coverage_percent": 97.8850037198427,
+        "metrics": {
+          "mae": 37.551498945864374,
+          "rmse": 55.71932797810065,
+          "r2": 0.6528924542664469
+        },
+        "mean_prediction_error": 0.6575429472017637,
+        "mean_prediction_error_interpretation": "predicted_aqi - actual_aqi; positive means overprediction and negative means underprediction."
+      }
+    },
+    "persistence_eligible_rows": 9210,
+    "persistence_rows_excluded_for_missing_current_aqi": 199
+  },
+  "shared_all_three_models_cohort": {
+    "definition": "Exact station/date keys where all three models have a finite prediction and the same valid actual target.",
+    "evaluated_rows": 9210,
+    "excluded_from_shared_cohort": 199,
+    "coverage_percent_of_full_valid_target_cohort": 97.8850037198427,
+    "station_date_and_actual_values_verified": true,
+    "models": {
+      "baseline_random_forest": {
+        "valid_target_rows": 9210,
+        "prediction_rows": 9210,
+        "evaluated_rows": 9210,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 35.40785904382525,
+          "rmse": 50.12044848184529,
+          "r2": 0.7191449662726137
+        },
+        "mean_prediction_error": 1.8950208171170118,
+        "mean_prediction_error_interpretation": "predicted_aqi - actual_aqi; positive means overprediction and negative means underprediction."
+      },
+      "experimental_random_forest": {
+        "valid_target_rows": 9210,
+        "prediction_rows": 9210,
+        "evaluated_rows": 9210,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 34.292339381262416,
+          "rmse": 48.3485468866646,
+          "r2": 0.738652008377306
+        },
+        "mean_prediction_error": 3.3114276147855812,
+        "mean_prediction_error_interpretation": "predicted_aqi - actual_aqi; positive means overprediction and negative means underprediction."
+      },
+      "persistence": {
+        "valid_target_rows": 9210,
+        "prediction_rows": 9210,
+        "evaluated_rows": 9210,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 37.551498945864374,
+          "rmse": 55.71932797810065,
+          "r2": 0.6528924542664469
+        },
+        "mean_prediction_error": 0.6575429472017637,
+        "mean_prediction_error_interpretation": "predicted_aqi - actual_aqi; positive means overprediction and negative means underprediction."
+      }
+    }
+  },
+  "paired_random_forest_absolute_error_comparison": {
+    "paired_observations": 9210,
+    "experimental_improves": 4894,
+    "experimental_worsens": 4316,
+    "ties_within_1e-12_aqi_points": 0,
+    "mean_absolute_error_change_experimental_minus_baseline": -1.1155196625628452,
+    "median_absolute_error_change_experimental_minus_baseline": -0.540591475204856,
+    "absolute_error_change_convention": "Negative means the experimental model has lower absolute error."
+  },
+  "paired_improvement_consistency": {
+    "by_station": {
+      "groups_with_lower_experimental_mae": 34,
+      "groups_with_higher_experimental_mae": 2,
+      "groups_with_equal_mae": 0,
+      "total_groups": 36,
+      "interpretation": "Descriptive count of station groups; it does not establish cause or consistent future generalization."
+    },
+    "by_target_month": {
+      "groups_with_lower_experimental_mae": 5,
+      "groups_with_higher_experimental_mae": 4,
+      "groups_with_equal_mae": 0,
+      "total_groups": 9,
+      "interpretation": "Descriptive count of target month groups; it does not establish cause or consistent future generalization."
+    },
+    "overall_mean_absolute_error_change_experimental_minus_baseline": -1.1155196625628452
+  },
+  "severe_events": {
+    "category_definition": "CPCB Severe continuous AQI interval: >400 and <=500; exact 400 belongs to Very Poor.",
+    "full_valid_target_severe_observations": 175,
+    "shared_cohort_severe_observations": 173,
+    "full_cohort_model_metrics": {
+      "baseline_random_forest": {
+        "valid_target_rows": 175,
+        "prediction_rows": 175,
+        "evaluated_rows": 175,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 107.77466998909536,
+          "rmse": 128.35328658858202,
+          "r2": 0.0
+        },
+        "mean_prediction_error": -107.77466998909536,
+        "mean_prediction_error_interpretation": "predicted_aqi - actual_aqi; positive means overprediction and negative means underprediction."
+      },
+      "experimental_random_forest": {
+        "valid_target_rows": 175,
+        "prediction_rows": 175,
+        "evaluated_rows": 175,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 101.66308388894748,
+          "rmse": 123.48211884978862,
+          "r2": 0.0
+        },
+        "mean_prediction_error": -101.66308388894748,
+        "mean_prediction_error_interpretation": "predicted_aqi - actual_aqi; positive means overprediction and negative means underprediction."
+      },
+      "persistence": {
+        "valid_target_rows": 175,
+        "prediction_rows": 173,
+        "evaluated_rows": 173,
+        "missing_or_invalid_prediction_rows": 2,
+        "evaluation_coverage_percent": 98.85714285714286,
+        "metrics": {
+          "mae": 83.09984844182962,
+          "rmse": 120.45247140989146,
+          "r2": 0.0
+        },
+        "mean_prediction_error": -83.09984844182962,
+        "mean_prediction_error_interpretation": "predicted_aqi - actual_aqi; positive means overprediction and negative means underprediction."
+      }
+    },
+    "shared_cohort_model_metrics": {
+      "baseline_random_forest": {
+        "valid_target_rows": 173,
+        "prediction_rows": 173,
+        "evaluated_rows": 173,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 107.95452200250907,
+          "rmse": 128.71163476214062,
+          "r2": 0.0
+        },
+        "mean_prediction_error": -107.95452200250907,
+        "mean_prediction_error_interpretation": "predicted_aqi - actual_aqi; positive means overprediction and negative means underprediction."
+      },
+      "experimental_random_forest": {
+        "valid_target_rows": 173,
+        "prediction_rows": 173,
+        "evaluated_rows": 173,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 101.864098620964,
+          "rmse": 123.81954218265776,
+          "r2": 0.0
+        },
+        "mean_prediction_error": -101.864098620964,
+        "mean_prediction_error_interpretation": "predicted_aqi - actual_aqi; positive means overprediction and negative means underprediction."
+      },
+      "persistence": {
+        "valid_target_rows": 173,
+        "prediction_rows": 173,
+        "evaluated_rows": 173,
+        "missing_or_invalid_prediction_rows": 0,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 83.09984844182962,
+          "rmse": 120.45247140989146,
+          "r2": 0.0
+        },
+        "mean_prediction_error": -83.09984844182962,
+        "mean_prediction_error_interpretation": "predicted_aqi - actual_aqi; positive means overprediction and negative means underprediction."
+      }
+    }
+  },
+  "diagnostic_csvs": {
+    "aqi_category_performance.csv": "./reports/diagnostics/experimental_rf_2026/aqi_category_performance.csv",
+    "station_performance.csv": "./reports/diagnostics/experimental_rf_2026/station_performance.csv",
+    "monthly_performance.csv": "./reports/diagnostics/experimental_rf_2026/monthly_performance.csv",
+    "paired_random_forest_errors.csv": "./reports/diagnostics/experimental_rf_2026/paired_random_forest_errors.csv",
+    "paired_improvement_by_station.csv": "./reports/diagnostics/experimental_rf_2026/paired_improvement_by_station.csv",
+    "paired_improvement_by_target_month.csv": "./reports/diagnostics/experimental_rf_2026/paired_improvement_by_target_month.csv"
+  },
+  "limitations": [
+    "2026 is treated as a forward chronological evaluation; results are not used to tune models, features, or hyperparameters.",
+    "Model training ends in 2023; validation 2024 and test 2025 are not used to fit either model.",
+    "Persistence predictions are unavailable where current-day AQI is missing; missing predictions are not imputed or scored as zero.",
+    "Group comparisons are descriptive and do not establish causal feature effects."
+  ]
+}

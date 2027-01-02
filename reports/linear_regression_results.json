@@ -1,0 +1,172 @@
+{
+  "model": "LinearRegression",
+  "model_configuration": {
+    "estimator": "sklearn.linear_model.LinearRegression",
+    "fit_intercept": true,
+    "copy_X": true,
+    "n_jobs": null,
+    "positive": false,
+    "sklearn_version": "1.10.0"
+  },
+  "target_column": "aqi_next_day",
+  "predictor_columns": [
+    "aqi_current_day",
+    "aqi_lag_1d",
+    "aqi_lag_2d",
+    "aqi_lag_3d",
+    "aqi_lag_7d",
+    "aqi_rolling_mean_3d",
+    "aqi_rolling_mean_7d",
+    "pm25_mean_origin_day",
+    "pm10_mean_origin_day",
+    "no2_mean_origin_day",
+    "so2_mean_origin_day",
+    "co_mean_origin_day",
+    "ozone_mean_origin_day",
+    "nh3_mean_origin_day",
+    "temperature_mean_origin_day",
+    "humidity_mean_origin_day",
+    "wind_speed_mean_origin_day",
+    "month",
+    "day_of_week",
+    "day_of_year"
+  ],
+  "predictors_skipped": {
+    "unavailable": [],
+    "non_numeric": [],
+    "excluded": []
+  },
+  "preprocessing": {
+    "transformer": "ColumnTransformer",
+    "numerical_pipeline": [
+      "SimpleImputer(strategy='median', keep_empty_features=True)",
+      "StandardScaler()"
+    ],
+    "remainder": "drop",
+    "fit_scope": "training partition only (2018\u20132023)",
+    "target_imputation": false
+  },
+  "missing_value_handling": "Missing numerical predictors are median-imputed and scaled using training-partition statistics only. Rows with missing targets are excluded. The source Parquet is not modified.",
+  "date_ranges": {
+    "training": {
+      "start": "2018-01-01",
+      "end": "2023-12-31"
+    },
+    "validation": {
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+    },
+    "testing": {
+      "start": "2025-01-01",
+      "end": "2025-12-31"
+    }
+  },
+  "row_counts": {
+    "training": {
+      "total_rows": 78876,
+      "valid_target_rows": 71669
+    },
+    "validation": {
+      "total_rows": 13176,
+      "valid_target_rows": 12567
+    },
+    "testing": {
+      "total_rows": 13140,
+      "valid_target_rows": 12729
+    }
+  },
+  "training_rows": 71669,
+  "forward_evaluation": {
+    "date_range": {
+      "start": "2026-01-01",
+      "end": "2026-09-30"
+    },
+    "used_for_training_or_model_selection": false
+  },
+  "evaluations": {
+    "validation": {
+      "full_model_evaluation": {
+        "total_rows": 13176,
+        "valid_target_rows": 12567,
+        "evaluated_rows": 12567,
+        "excluded_rows": 609,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 40.561909381941874,
+          "rmse": 57.097705841856,
+          "r2": 0.801264211551793
+        }
+      },
+      "persistence_comparison_identical_cohort": {
+        "total_valid_target_rows": 12567,
+        "evaluated_rows": 12337,
+        "excluded_rows": 230,
+        "evaluation_coverage_percent": 98.16980981936818,
+        "cohort": "valid target and valid aqi_current_day; identical to persistence",
+        "baseline_metrics": {
+          "mae": 40.53371442977629,
+          "rmse": 61.834447482616106,
+          "r2": 0.7679255842785686
+        },
+        "linear_regression_metrics": {
+          "mae": 40.19719804261968,
+          "rmse": 56.75743150187326,
+          "r2": 0.8044707366706576
+        },
+        "mae_comparison": {
+          "improvement_aqi_points": 0.3365163871566068,
+          "improvement_percent": 0.8302135441833577,
+          "result": "improvement"
+        },
+        "prediction_keys_match_baseline": true
+      }
+    },
+    "testing": {
+      "full_model_evaluation": {
+        "total_rows": 13140,
+        "valid_target_rows": 12729,
+        "evaluated_rows": 12729,
+        "excluded_rows": 411,
+        "evaluation_coverage_percent": 100.0,
+        "metrics": {
+          "mae": 38.212273957807724,
+          "rmse": 54.4828252095969,
+          "r2": 0.8216197285128726
+        }
+      },
+      "persistence_comparison_identical_cohort": {
+        "total_valid_target_rows": 12729,
+        "evaluated_rows": 12506,
+        "excluded_rows": 223,
+        "evaluation_coverage_percent": 98.24809490140623,
+        "cohort": "valid target and valid aqi_current_day; identical to persistence",
+        "baseline_metrics": {
+          "mae": 38.322597413775604,
+          "rmse": 59.3289146750983,
+          "r2": 0.7889600427479811
+        },
+        "linear_regression_metrics": {
+          "mae": 37.83855650972043,
+          "rmse": 54.16106661361229,
+          "r2": 0.8241241133882364
+        },
+        "mae_comparison": {
+          "improvement_aqi_points": 0.48404090405517053,
+          "improvement_percent": 1.2630691464591988,
+          "result": "improvement"
+        },
+        "prediction_keys_match_baseline": true
+      }
+    }
+  },
+  "prediction_file_cohort": "Rows with valid aqi_next_day and aqi_current_day, matching the persistence prediction files exactly. Full-model metrics also include target-valid rows with missing aqi_current_day.",
+  "prediction_outputs": {
+    "validation": "./data/processed/linear_regression_validation_predictions.parquet",
+    "testing": "./data/processed/linear_regression_test_predictions.parquet"
+  },
+  "warnings_and_limitations": [
+    "Linear Regression is unregularized; correlated predictors may make coefficients unstable.",
+    "The forward-evaluation partition was not used for fitting or model selection.",
+    "R\u00b2 is null for evaluation cohorts with fewer than two rows."
+  ]
+}

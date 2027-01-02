@@ -1,0 +1,30 @@
+{
+  "baseline": "persistence",
+  "prediction_rule": "prediction = aqi_current_day",
+  "dataset": "./data/processed/forecasting_dataset.parquet",
+  "model_data_audit": "./reports/model_data_audit.json",
+  "partitions": {
+    "validation": {
+      "total_valid_target_rows": 12567,
+      "rows_eligible_for_persistence_evaluation": 12337,
+      "rows_excluded_because_current_day_aqi_is_missing": 230,
+      "evaluation_coverage_percent": 98.16980981936818,
+      "metrics": {
+        "mae": 40.53371442977629,
+        "rmse": 61.834447482616106,
+        "r2": 0.7679255842785686
+      }
+    },
+    "testing": {
+      "total_valid_target_rows": 12729,
+      "rows_eligible_for_persistence_evaluation": 12506,
+      "rows_excluded_because_current_day_aqi_is_missing": 223,
+      "evaluation_coverage_percent": 98.24809490140623,
+      "metrics": {
+        "mae": 38.322597413775604,
+        "rmse": 59.3289146750983,
+        "r2": 0.7889600427479811
+      }
+    }
+  }
+}
